@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google tag (gtag.js) -->
+  
+  
+  <script>(function(){try{var k="lfx_attr",q=new URLSearchParams(location.search),o=JSON.parse(sessionStorage.getItem(k)||"{}"),ch=false;["gclid","gbraid","wbraid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(function(n){var v=q.get(n);if(v){o[n]=v.slice(0,200);ch=true}});if(ch)sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}})();</script>
+  <title>My Account | LADFOX</title>
+  <meta name="description" content="Sign in to follow your LADFOX ring's progress, request a design and message us." />
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:image" content="https://ladfox.com/Images/og-banner.jpg" />
+  <link rel="canonical" href="https://ladfox.com/account" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/Images/Logo%20Inverted.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="assets/site-common.css" />
+  <style>
+    :root{--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.07);--mute:rgba(255,255,255,.66)}
+    *{box-sizing:border-box}
+    html{background:#000}
+    body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+    a{color:#fff}
+    .top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;max-width:860px;width:100%;margin:0 auto}
+    .top img{width:150px;height:auto;filter:none;display:block}
+    .top button{background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-size:.85rem;cursor:pointer}
+    main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:10px 22px 60px}
+    h1{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:600;margin:14px 0 8px;line-height:1.15}
+    h2{font-size:1.15rem;margin:0 0 10px;font-weight:600}
+    p{color:var(--mute);line-height:1.6;margin:0 0 14px}
+    .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px}
+    label{display:block;font-size:.82rem;color:var(--mute);margin:14px 0 6px}
+    input,select,textarea{width:100%;background:#0b0b0b;border:1px solid var(--line);color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:1rem}
+    textarea{min-height:120px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:2px solid #fff;outline-offset:1px}
+    .btn{display:inline-block;background:#fff;color:#000;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:600;cursor:pointer;margin-top:18px;text-decoration:none}
+    .btn[disabled]{opacity:.55;cursor:wait}
+    .btn.busy,.btn.busy[disabled]{opacity:.9;cursor:progress}
+    .btn.busy::before{content:"";display:inline-block;width:.9em;height:.9em;margin:0 9px -2px 0;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:lfxspin .7s linear infinite}
+    @keyframes lfxspin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.btn.busy::before{animation-duration:2s}}
+    .btn.ghost{background:none;color:#fff;border:1px solid var(--line)}
+    .msg{margin-top:14px;font-size:.92rem;min-height:1.2em}
+    .msg.err{color:#ff9d9d}.msg.ok{color:#9fe3b0}
+    .hidden{display:none!important}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.row{grid-template-columns:1fr}}
+    .proj-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+    .badge{background:#fff;color:#000;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:600;white-space:nowrap}
+    ol.steps{list-style:none;margin:20px 0 6px;padding:0}
+    ol.steps li{position:relative;padding:0 0 16px 34px;color:var(--mute);font-size:.95rem}
+    ol.steps li::before{content:"";position:absolute;left:8px;top:22px;bottom:0;width:2px;background:var(--line)}
+    ol.steps li:last-child::before{display:none}
+    ol.steps li .dot{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:#000}
+    ol.steps li.done{color:#fff}
+    ol.steps li.done .dot{background:#fff;border-color:#fff}
+    ol.steps li.current{color:#fff;font-weight:600}
+    ol.steps li.current .dot{background:#000;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+    .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 6px;align-items:start}
+    .files figure{margin:0;background:#0b0b0b;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .files img{display:block;width:100%;height:auto;background:#000}
+    .files a{display:block;cursor:zoom-in}
+    .lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;cursor:zoom-out}
+    .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#000}
+    .lb-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:2.4rem;line-height:1;padding:4px 10px;cursor:pointer}
+    .lb-o{position:absolute;top:20px;left:18px;color:#dfe3ea;font-size:.9rem;text-decoration:underline}
+    .files figcaption{padding:8px 10px;font-size:.78rem;color:var(--mute);word-break:break-word}
+    .files a.pdf{display:flex;align-items:center;justify-content:center;aspect-ratio:1;color:#fff;font-weight:600;text-decoration:none;background:#111;cursor:pointer}
+    .box{background:#0b0b0b;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0 0}
+    .box h3{margin:0 0 6px;font-size:1rem}
+    .banner{background:#10261a;border:1px solid #2f6b47;color:#bff0cf;border-radius:14px;padding:14px 16px;margin:14px 0}
+    .thread{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+    .bubble{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:88%;font-size:.93rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+    .bubble.ladfox{background:#fff;color:#000}
+    .bubble.customer{background:#1b1b1b;border:1px solid var(--line);margin-left:auto}
+    .bubble small{display:block;opacity:.6;font-size:.72rem;margin-top:4px}
+    .reply{display:flex;gap:10px;margin-top:10px}
+    .reply input{flex:1}
+    .reply .btn{margin:0;padding:12px 18px}
+    footer{padding:26px 22px 40px;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:rgba(255,255,255,.6);font-size:.82rem}
+    footer a{color:#fff}
+  </style>
+<link rel="stylesheet" href="/assets/lfx-polish.css" />
+<style>
+/* no boxes: sections sit straight on the black page */
+.card,.box,.welcome{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.card{padding:6px 0!important}
+.welcome{padding:10px 0 22px!important}
+.cg{background:none!important}
+</style>
+<style>/* Animated stage icons for the customer account timeline. Silver line art on black. */
+.sp{text-align:center;margin:20px 0 10px}
+.sp h3{margin:10px 0 6px;font-size:1.3rem}
+.sp p{margin:0 auto 14px;max-width:30em;color:#d6d9df;line-height:1.55}
+.sp .btn{display:inline-block;margin-top:4px}
+.ico{width:230px;max-width:72%;height:auto;fill:none;stroke:#dfe3ea;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico .fb{transform-box:fill-box}
+.ico .solid{fill:#000}
+.ico .soft{stroke:#6b707a}
+.ico .glow{fill:#dfe3ea;stroke:none}
+
+/* 0 enquiry: letter slides out of the envelope */
+.a0 .paper{animation:a0p 2.8s ease-in-out infinite}
+@keyframes a0p{0%,15%{transform:translateY(0)}50%,70%{transform:translateY(-20px)}100%{transform:translateY(0)}}
+.a0 .tw{animation:tw 2.8s ease-in-out infinite;transform-origin:center}
+/* 1 initial design: pencil draws the ring */
+.a1 .draw{stroke-dasharray:150;stroke-dashoffset:150;animation:a1d 3.2s ease-in-out infinite}
+@keyframes a1d{0%{stroke-dashoffset:150}70%,100%{stroke-dashoffset:0}}
+.a1 .pencil{offset-path:circle(24px at 80px 56px);offset-rotate:0deg;animation:a1m 3.2s ease-in-out infinite}
+@keyframes a1m{0%{offset-distance:0%}70%,100%{offset-distance:100%}}
+/* 2 payment received: card, tick draws, pulse */
+.a2 .tick{stroke-dasharray:44;stroke-dashoffset:44;animation:a2t 2.6s ease-out infinite}
+@keyframes a2t{0%,20%{stroke-dashoffset:44}55%,100%{stroke-dashoffset:0}}
+.a2 .pulse{animation:a2p 2.6s ease-out infinite;transform-origin:center}
+@keyframes a2p{0%,40%{opacity:0;transform:scale(.7)}60%{opacity:.8}100%{opacity:0;transform:scale(1.5)}}
+/* 3 CAD in progress: wireframe gem turning */
+.a3 .turn{animation:a3t 3.4s ease-in-out infinite;transform-origin:80px 60px}
+@keyframes a3t{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.18)}}
+.a3 .scan{animation:a3s 3.4s ease-in-out infinite}
+@keyframes a3s{0%,100%{transform:translateX(-46px);opacity:.2}50%{transform:translateX(46px);opacity:.9}}
+/* 4 CAD approved: seal pops with tick */
+.a4 .seal{animation:a4s 2.4s ease-in-out infinite;transform-origin:80px 60px}
+@keyframes a4s{0%,100%{transform:scale(.94)}45%{transform:scale(1.06)}}
+.a4 .tick{stroke-dasharray:50;stroke-dashoffset:50;animation:a4t 2.4s ease-out infinite}
+@keyframes a4t{0%,10%{stroke-dashoffset:50}50%,100%{stroke-dashoffset:0}}
+/* 5 production: hammer taps the ring, sparks fly */
+.a5 .hammer{animation:a5h 1.1s cubic-bezier(.5,0,.8,.6) infinite}
+@keyframes a5h{0%{transform:rotate(36deg)}42%{transform:rotate(0)}52%{transform:rotate(0)}100%{transform:rotate(36deg)}}
+.a5 .spark{animation:a5s 1.1s ease-out infinite;opacity:0}
+.a5 .spark.s2{animation-delay:.02s}
+@keyframes a5s{0%,40%{opacity:0;transform:translate(0,0)}46%{opacity:1}100%{opacity:0;transform:translate(var(--dx,10px),var(--dy,-12px))}}
+/* 6 quality check: magnifier sweeps over the gem */
+.a6 .lens{animation:a6l 3.2s ease-in-out infinite}
+@keyframes a6l{0%,100%{transform:translate(-34px,4px)}50%{transform:translate(30px,-4px)}}
+.a6 .glint{animation:a6g 3.2s ease-in-out infinite;transform-origin:center}
+@keyframes a6g{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.1)}}
+/* 7 dispatched: van on the road */
+.a7 .bob{animation:a7b .5s ease-in-out infinite}
+@keyframes a7b{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+.a7 .wheel{animation:a7w .55s linear infinite}
+@keyframes a7w{to{transform:rotate(360deg)}}
+.a7 .road{stroke:#6b707a;stroke-dasharray:14 16;animation:a7r .5s linear infinite}
+@keyframes a7r{to{stroke-dashoffset:-30}}
+.a7 .scenery{animation:a7s 3s linear infinite}
+@keyframes a7s{to{transform:translateX(-80px)}}
+.a7 .speed{animation:a7sp .6s linear infinite;opacity:0}
+.a7 .speed.l2{animation-delay:.2s}.a7 .speed.l3{animation-delay:.4s}
+@keyframes a7sp{0%{opacity:0;transform:translateX(0)}30%{opacity:.8}100%{opacity:0;transform:translateX(-26px)}}
+/* 8 delivered: box lid opens, sparkle rises */
+.a8 .lid{animation:a8l 3s ease-in-out infinite;transform-origin:44px 50px}
+@keyframes a8l{0%,12%{transform:rotate(0)}40%,80%{transform:rotate(-38deg)}100%{transform:rotate(0)}}
+.a8 .gem{animation:a8g 3s ease-in-out infinite}
+@keyframes a8g{0%,15%{opacity:0;transform:translateY(8px) scale(.6)}45%,80%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(8px) scale(.6)}}
+.a8 .twk{animation:a8t 3s ease-in-out infinite;transform-origin:center}
+@keyframes a8t{0%,35%{opacity:0;transform:scale(.2)}55%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(.3)}}
+
+@media (prefers-reduced-motion:reduce){.ico *{animation:none!important}.a1 .draw,.a2 .tick,.a4 .tick{stroke-dashoffset:0}.a0 .paper,.a8 .gem{opacity:1}}
+
+.a1 .draw.d2{animation-delay:.35s}
+.a1 .gemfade{animation:a1g 3.2s ease-in-out infinite}
+@keyframes a1g{0%,55%{opacity:0}75%,100%{opacity:1}}
+.a3 .scan{animation:a3s2 3.4s ease-in-out infinite}
+@keyframes a3s2{0%,100%{transform:translateX(-30px);opacity:.2}50%{transform:translateX(30px);opacity:.9}}
+.a8 .ringrise{animation:a8r 3s ease-in-out infinite}
+@keyframes a8r{0%,15%{transform:translateY(22px)}45%,80%{transform:translateY(0)}100%{transform:translateY(22px)}}
+</style>
+<style>.rq-upload{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;text-align:left;margin:14px 0 0;padding:15px 18px;border-radius:999px;background:rgba(255,255,255,.07);color:#dfe3ea;font-size:.95rem;cursor:pointer;transition:background .25s}.rq-upload:hover{background:rgba(255,255,255,.12)}.rq-upload svg{flex:0 0 18px;display:block;margin:0;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<link rel="stylesheet" href="/wa-logo.css">
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style>
+/* Welcome card: heading, then each step and arrow fades in one after another; the form's sections follow */
+@keyframes wIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.welcome.w-seq #wTitle{animation:wIn .9s cubic-bezier(.2,.7,.2,1) .6s both}
+.welcome.w-seq ol.w-steps>li{animation:wIn .7s cubic-bezier(.2,.7,.2,1) both}
+.welcome.w-seq ol.w-steps>li:nth-child(1){animation-delay:1.0s}.welcome.w-seq ol.w-steps>li:nth-child(2){animation-delay:1.16s}.welcome.w-seq ol.w-steps>li:nth-child(3){animation-delay:1.32s}.welcome.w-seq ol.w-steps>li:nth-child(4){animation-delay:1.48s}.welcome.w-seq ol.w-steps>li:nth-child(5){animation-delay:1.64s}.welcome.w-seq ol.w-steps>li:nth-child(6){animation-delay:1.8s}.welcome.w-seq ol.w-steps>li:nth-child(7){animation-delay:1.96s}
+@keyframes wSoft{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#requestForm .fx-in{animation:wSoft .55s cubic-bezier(.25,.6,.3,1) both!important}
+#requestForm .fx-in .chip,#requestForm .fx-in .opt{animation:wSoft .5s ease-out both}
+#requestForm .fx-in .chip:nth-child(2),#requestForm .fx-in .opt:nth-child(2){animation-delay:.06s}#requestForm .fx-in .chip:nth-child(3),#requestForm .fx-in .opt:nth-child(3){animation-delay:.12s}#requestForm .fx-in .chip:nth-child(4),#requestForm .fx-in .opt:nth-child(4){animation-delay:.18s}#requestForm .fx-in .chip:nth-child(5){animation-delay:.24s}#requestForm .fx-in .chip:nth-child(6){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){#requestForm .fx-in,#requestForm .fx-in .chip{animation:none!important}}
+.fx-in{animation:wIn .6s cubic-bezier(.2,.7,.2,1) both}
+.rq-seq>*{animation:wIn .8s cubic-bezier(.2,.7,.2,1) both}
+.rq-seq>*:nth-child(1){animation-delay:1.4s}.rq-seq>*:nth-child(2){animation-delay:1.54s}.rq-seq>*:nth-child(3){animation-delay:1.68s}.rq-seq>*:nth-child(4){animation-delay:1.82s}.rq-seq>*:nth-child(5){animation-delay:1.96s}.rq-seq>*:nth-child(6){animation-delay:2.1s}.rq-seq>*:nth-child(7){animation-delay:2.24s}.rq-seq>*:nth-child(8){animation-delay:2.38s}.rq-seq>*:nth-child(9){animation-delay:2.52s}.rq-seq>*:nth-child(10){animation-delay:2.66s}.rq-seq>*:nth-child(11){animation-delay:2.8s}.rq-seq>*:nth-child(12){animation-delay:2.94s}
+@media (prefers-reduced-motion:reduce){.welcome.w-seq #wTitle,.welcome.w-seq ol.w-steps>li,.rq-seq>*{animation:none}}
+</style>
+<style>/* Account page ends with the content: no footer, no extra scroll */footer,.site-footer{display:none!important}html,body{min-height:0!important;height:auto!important}body{padding-bottom:76px!important}main{padding-bottom:0!important;margin-bottom:0!important}</style>
+</head>
+<body>
+  <a class="site-skip-link" href="#main-content">Skip to main content</a>
+  <div class="top">
+    <a href="/" aria-label="LADFOX home"><img src="Images/Logo-no-background-480.webp" alt="LADFOX" style="aspect-ratio:480/320" /></a>
+    <button id="logout" class="hidden" type="button">Sign out</button>
+  </div>
+  <p class="lfx-tag">Family-run Hatton Garden jeweller</p>
+
+  <main id="main-content">
+    <section id="loading"><p>Loading…</p></section>
+
+    <section id="signin" class="hidden">
+      <p>Please enter your email to access your personal dashboard, or use WhatsApp instead</p>
+      <form id="signinForm" class="card" novalidate>
+        <label for="si-name">Your name</label>
+        <input id="si-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" />
+        <label for="si-email">Email address</label>
+        <input id="si-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" />
+        <label for="si-wa" style="margin-top:26px">Or chat with us instantly on WhatsApp</label>
+        <input id="si-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="07..." aria-describedby="si-wa-hint" />
+        <p id="si-wa-hint" style="margin:6px 0 34px;font-size:.85rem;color:#8b9099">No email? Add your number and we&rsquo;ll message you straight away so you can start talking about your ring.</p>
+        <button class="btn" type="submit">Let&rsquo;s design</button>
+        <div id="signinMsg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+      <p style="font-size:.85rem">Already have an account? Enter your email and we will send you a sign-in link, no password needed. If you have already ordered, use the email address you gave at checkout and your order will be waiting here. <a href="privacy-policy.html">Privacy</a></p>
+    </section>
+
+    <section id="dash" class="hidden">
+      <h2 id="hello" class="account-title">Hi</h2>
+      <p id="helloSub" class="hidden"></p>
+      <section id="concierge" class="cg hidden" aria-live="polite">
+        <p class="cg-eye" id="cgEye"></p>
+        <h1 class="cg-line" id="cgLine"></h1>
+        <div class="cg-slot">
+          <div class="cg-opts" id="cgOpts">
+            <button type="button" class="cg-opt" data-for="Myself">For myself</button>
+            <button type="button" class="cg-opt" data-for="A loved one">For a loved one</button>
+          </div>
+          <div class="cg-namewrap" id="cgNameWrap">
+            <form class="cg-name" id="cgName" autocomplete="off"><input id="cgNameInput" maxlength="40" aria-label="Their first name" /><button type="submit">Continue</button></form>
+          </div>
+        </div>
+      </section>
+      <style>.lfx-tag{display:flex;align-items:center;gap:10px;margin:-8px 0 0;padding:0 0 0 6px;max-width:none;white-space:nowrap;font-size:.68rem;font-weight:800;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-align:left;text-shadow:0 6px 18px rgba(0,0,0,.42);position:relative;z-index:6}.lfx-tag::before{content:"";width:30px;height:1px;background:rgba(255,255,255,.72);flex:0 0 auto}.cg-trust{max-width:30em;margin:26px auto 0;font-size:.9rem;line-height:1.55;color:#b4b8c0;text-align:center;opacity:0;animation:fxIn .7s ease 1.1s both}.cg-trust p{margin:0}.cg-trust .cg-talk{margin-top:22px}.cg-wa-row{display:flex;flex-direction:column;align-items:center;margin-top:4px}.cg-arrow{width:140px;height:90px;color:#b4b8c0;display:block;margin:0 auto 6px}.cg-wa{display:inline-block;padding:11px 22px;border:1.5px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:500}.cg-wa:hover{background:rgba(255,255,255,.1)}@media (prefers-reduced-motion:reduce){.cg-trust{animation:none;opacity:1}}</style>
+            <style>
+        #dash.cg-only > :not(#concierge){display:none!important}
+        .fx-black{position:fixed;inset:0;z-index:60;background:#000;pointer-events:none;animation:fxBlack 1.6s cubic-bezier(.4,0,.2,1) both}
+        @keyframes fxBlack{0%,12%{opacity:1}100%{opacity:0;visibility:hidden}}
+        @media (prefers-reduced-motion:reduce){.fx-black{display:none}}
+        .fx-in{animation:fxIn .7s cubic-bezier(.2,.7,.2,1) both}
+        @keyframes fxIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        @media (prefers-reduced-motion:reduce){.fx-in{animation:none}}
+        .cg{min-height:34vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px 8px 26px;background:radial-gradient(70% 60% at 50% 0%,rgba(223,227,234,.08),transparent 70%)}
+        .cg-eye{font:500 .78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;color:#9aa0aa;margin:0 0 14px;min-height:1.2em}
+        .cg-line{font-size:clamp(1.9rem,7vw,3rem);font-weight:300;letter-spacing:.01em;line-height:1.15;margin:0;color:#fff;min-height:1.2em;text-shadow:0 0 28px rgba(223,227,234,.25)}
+        .cg-line.typing::after,.cg-eye.typing::after{content:"";display:inline-block;width:.09em;height:.95em;margin-left:.12em;vertical-align:-.1em;background:#dfe3ea;animation:cgBlink .8s steps(1) infinite}
+        .cg-eye.typing::after{width:.5em;height:2px;vertical-align:baseline;margin-left:.2em}
+        @keyframes cgBlink{50%{opacity:0}}
+        .cg-slot{display:grid;width:100%;margin-top:26px}
+        .cg-slot>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+        .cg-slot>.on{opacity:1;visibility:visible}
+        .cg-opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-content:flex-start;width:100%}
+        .cg-namewrap{display:flex;flex-direction:column;align-items:center;align-content:flex-start;width:100%}
+        .cg-opt{flex:1 1 200px;max-width:280px;padding:20px 22px;border:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));color:#fff;font-size:1.05rem;font-weight:500;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:background .25s,box-shadow .25s,transform .25s}
+        .cg-opt:hover,.cg-opt:focus-visible{background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a;box-shadow:0 0 34px rgba(223,227,234,.35);outline:none;transform:translateY(-2px)}
+        @keyframes cgIn{to{opacity:1;transform:none}}
+        .cg-name{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;width:100%}
+        .cg-name input{flex:1 1 220px;max-width:300px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;padding:18px 24px;font-size:1.05rem;text-align:center;letter-spacing:.04em;outline:none}
+        .cg-name input:focus{background:rgba(255,255,255,.13);box-shadow:0 0 30px rgba(223,227,234,.25)}
+        .cg-name button{border:0;border-radius:999px;padding:18px 30px;background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a;font:inherit;font-weight:600;cursor:pointer}
+        .cg-alt{display:block;width:100%;max-width:420px;margin:30px auto 0;border:0;border-radius:999px;padding:11px 24px;background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+        .cg-alt:hover,.cg-alt:focus-visible{box-shadow:0 0 30px rgba(223,227,234,.3);outline:none}
+        .cg-msg{min-height:1.3em;margin:14px 0 0;font-size:.95rem;color:#c8ccd4;max-width:34em}.cg-msg.err{color:#f19b9b}
+        .cg-skip{background:none;border:0;color:#9aa0aa;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:14px}
+        @media (prefers-reduced-motion:reduce){.cg-slot>*{transition:none}.cg-line.typing::after,.cg-eye.typing::after{animation:none}}
+      </style>
+      <div class="welcome hidden" id="welcome"><h2 id="wTitle">Let&rsquo;s design your ring!</h2>
+        <ol class="w-steps"><li class="on"><i class="w-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></i><span>Your ideas</span></li><li class="w-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li><i class="w-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg></i><span>Free initial design</span></li><li class="w-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li><i class="w-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></i><span>CAD &amp; approval</span></li><li class="w-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li><i class="w-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18M9 3l3 6 3-6"/></svg></i><span>Creation and delivery</span></li></ol></div>
+      <style>ol.w-steps{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;grid-template-columns:none}ol.w-steps li{flex:1 1 0;min-width:0}ol.w-steps li.w-arrow{flex:0 0 20px;margin-top:16px;color:#6b7078;display:block}ol.w-steps li.w-arrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}.w-ico{width:54px;height:54px;border-radius:50%;background:rgba(223,227,234,.07);display:grid;place-items:center;color:#9aa0aa;font-style:normal}.w-ico svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.w-steps li.on .w-ico{background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a}@media(max-width:420px){.w-ico{width:46px;height:46px}.w-ico svg{width:22px;height:22px}ol.w-steps li.w-arrow{flex-basis:14px;margin-top:14px}ol.w-steps li.w-arrow svg{width:14px;height:14px}}</style>
+      <style>.welcome{text-align:center;margin:0 0 20px;padding:26px 18px;border:1px solid #3a3e46;border-radius:20px;background:radial-gradient(120% 140% at 50% 0%,#1a1c21 0%,#0b0b0d 70%)}.welcome.hidden{display:none}.w-eyebrow{margin:0 0 8px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#c8ccd4}.welcome h2{margin:0 0 8px;font-size:1.6rem}.w-lead{margin:0 auto 20px;max-width:46ch;color:#c8ccd4;line-height:1.55}.w-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.w-steps li{display:grid;justify-items:center;gap:6px;font-size:.74rem;color:#9a9fa8;line-height:1.25}.w-steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #3a3e46;font-weight:600}.w-steps li.on{color:#fff}.w-steps li.on b{background:#dfe3ea;color:#0b0b0d;border-color:#dfe3ea}.rq-progress{height:4px;border-radius:4px;background:#23262c;margin:0 0 16px;overflow:hidden}.rq-progress i{display:block;height:100%;width:0;background:#dfe3ea;transition:width .3s}.rq-count{font-size:.8rem;color:#c8ccd4;margin:-8px 0 14px}</style>
+      <div id="optionsBox" class="hidden" hidden></div>
+      <button id="newRequestBtn" class="btn ghost hidden" type="button" style="display:none!important" hidden>Start a new request</button>
+      <style>.opt-grid{display:grid;gap:10px}.opt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 14px;border:1px solid #3a3e46;border-radius:14px;background:#0b0b0d;color:#fff;font:inherit;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer}.opt:hover,.opt:focus-visible{border-color:#dfe3ea;outline:none}.opt-beat{text-align:center;margin:16px 0 0}.opt-beat a{color:#c8ccd4;text-decoration:none}.opt-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;font-size:.85rem;color:#c8ccd4}</style>
+
+      <form id="requestForm" class="card hidden" style="margin-top:18px" novalidate>
+        <h2 id="rqHeading">Tell us about your ring</h2>
+        <div class="rq-progress" aria-hidden="true"><i id="rqBar"></i></div><p class="rq-count" id="rqCount" hidden style="display:none">Step 1 of 4 &middot; 0 of 6 chosen</p>
+        <style>#requestForm .rq-chips,#requestForm .rs-row{justify-content:center}#requestForm .bud-row{text-align:center}#requestForm .rq-upload{text-align:left}#requestForm button[type=submit]{display:block;margin:22px auto 0}#requestForm #requestMsg{text-align:center}#requestForm .row{display:block}#requestForm .bud{margin:0 0 26px}#requestForm #rqRs{margin:0 0 28px}#requestForm #rq-details{margin-top:0}#requestForm .miss{animation:rqMiss 1.2s ease}@keyframes rqMiss{0%,60%{background:rgba(255,255,255,.1)}100%{background:transparent}}#requestForm .rq-upload span{flex:0 1 auto;max-width:15.5em}</style><div class="rq-group" data-key="type"><div class="rq-label">Type of piece</div><div class="rq-chips"><button type="button" class="chip" data-v="Engagement ring">Engagement ring</button><button type="button" class="chip" data-v="Other ring">Other ring</button><button type="button" class="chip" data-v="Necklace">Necklace</button><button type="button" class="chip" data-v="Bracelet">Bracelet</button><button type="button" class="chip" data-v="Wedding band">Wedding band</button><button type="button" class="chip" data-v="Earrings">Earrings</button><button type="button" class="chip" data-v="Pendant">Pendant</button><button type="button" class="chip" data-v="Something else">Something else</button></div></div>
+        <div class="rq-group" data-key="stone"><div class="rq-label">Stone</div><div class="rq-chips two"><button type="button" class="chip" data-v="Lab-grown diamond">Lab-grown diamond</button><button type="button" class="chip" data-v="Natural diamond">Natural diamond</button><button type="button" class="chip" data-v="Gemstone">Gemstone</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
+        <div class="rq-group" data-key="gem" id="rqGem" style="display:none"><div class="rq-label">Which gemstone?</div><select id="rq-gem" aria-label="Gemstone" style="width:100%;max-width:320px;display:block;margin:0 auto;padding:12px 14px;border:1px solid #3a3e46;border-radius:12px;background:#0b0b0d;color:#fff;font:inherit"><option value="">Choose a gemstone</option><option>Sapphire</option><option>Emerald</option><option>Ruby</option><option>Moissanite</option><option>Morganite</option><option>Aquamarine</option><option>Spinel</option><option>Tourmaline</option><option>Alexandrite</option><option>Moss agate</option><option>Other</option><option>Not sure yet</option></select><input id="rq-gem-other" maxlength="40" placeholder="Which stone?" aria-label="Other gemstone" style="display:none;width:100%;max-width:320px;margin:10px auto 0;padding:12px 14px;border:1px solid #3a3e46;border-radius:12px;background:#0b0b0d;color:#fff;font:inherit" /></div>
+        <div class="rq-group" data-key="shape"><div class="rq-label">Stone shape</div><div class="rq-chips three"><button type="button" class="chip" data-v="Round">Round</button><button type="button" class="chip" data-v="Oval">Oval</button><button type="button" class="chip" data-v="Emerald">Emerald</button><button type="button" class="chip" data-v="Cushion">Cushion</button><button type="button" class="chip" data-v="Pear">Pear</button><button type="button" class="chip" data-v="Radiant">Radiant</button><button type="button" class="chip" data-v="Marquise">Marquise</button><button type="button" class="chip" data-v="Princess">Princess</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
+        <div class="rq-group" data-key="prop" id="rqProp" style="display:none"><div class="rq-label">Proportions</div><div class="rq-chips three"><button type="button" class="chip" data-v="Standard">Standard</button><button type="button" class="chip" data-v="Elongated">Elongated</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div></div>
+        <div class="rq-group bud untouched" data-key="size" id="rqSize"><div class="rq-label">Stone size</div>
+          <div class="bud-row"><output id="rq-size-out" for="rq-size">1.0ct</output></div>
+          <input id="rq-size" type="range" min="0" max="41" step="1" value="7" aria-label="Stone size in carats" />
+          <div class="bud-scale"><span>0.3ct</span><span>10ct+</span></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
+        <div class="rq-group" data-key="metal"><div class="rq-label">Metal</div><style>.mdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:0;opacity:.7;filter:saturate(.7)}</style><div class="rq-chips three"><button type="button" class="chip" data-v="Yellow gold"><i class="mdot" style="background:linear-gradient(135deg,#f6e3a1,#d4a93c 55%,#a97c1c)"></i>Yellow gold</button><button type="button" class="chip" data-v="White gold"><i class="mdot" style="background:linear-gradient(135deg,#ffffff,#d9dce2 55%,#aeb3bd)"></i>White gold</button><button type="button" class="chip" data-v="Rose gold"><i class="mdot" style="background:linear-gradient(135deg,#f6d0c4,#d99a86 55%,#b3705e)"></i>Rose gold</button><button type="button" class="chip" data-v="Platinum"><i class="mdot" style="background:linear-gradient(135deg,#f1f3f7,#c3c8d1 55%,#8f95a1)"></i>Platinum</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
+        <div class="rq-group" data-key="style"><div class="rq-label">Style <span style="opacity:.6;font-weight:400;text-transform:none;letter-spacing:0">(choose as many as you like)</span></div><div class="rq-chips"><button type="button" class="chip" data-v="Classic solitaire">Classic solitaire</button><button type="button" class="chip" data-v="Hidden halo">Hidden halo</button><button type="button" class="chip" data-v="Halo">Halo</button><button type="button" class="chip" data-v="Three-stone">Three-stone</button><button type="button" class="chip" data-v="Pave band">Pave band</button><button type="button" class="chip" data-v="Vintage">Vintage</button><button type="button" class="chip" data-v="Art deco">Art deco</button><button type="button" class="chip" data-v="Retro">Retro</button><button type="button" class="chip" data-v="Gothic">Gothic</button><button type="button" class="chip" data-v="Nature inspired">Nature inspired</button><button type="button" class="chip" data-v="Floral">Floral</button><button type="button" class="chip" data-v="Alternative">Alternative</button><button type="button" class="chip" data-v="Other">Other</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
+        <div class="row">
+          <div class="bud untouched" id="rqBud"><label for="rq-budget">Budget</label>
+            <div class="bud-row"><output id="rq-budget-out" for="rq-budget">&pound;3,000</output></div>
+            <input id="rq-budget" type="range" min="0" max="36" step="1" value="8" aria-label="Budget in pounds" />
+            <div class="bud-scale"><span>&pound;999</span><span>&pound;10,000+</span></div></div>
+          <style>.bud-row{margin:6px 0 10px;text-align:center;font-size:1.5rem;font-weight:700;color:#fff}.bud input[type=range]{width:100%;accent-color:#dfe3ea;height:28px;padding:0;background:transparent;border:0}.bud-scale{display:flex;justify-content:space-between;font-size:.8rem;color:#9a9fa8}.bud-clear{display:block;margin:10px auto 0;background:none;border:0;color:#c8ccd4;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}.bud.untouched input[type=range]{opacity:.45}.bud.untouched .bud-row{opacity:.45}</style>
+          <div id="rqRs"><label for="rq-ringsize">Ring size</label>
+            <div class="rs-row"><input id="rq-ringsize" maxlength="6" aria-label="Ring size" /><button type="button" class="chip" id="rq-rs-unsure" aria-pressed="false">Not sure</button></div></div>
+          <style>.rs-row{display:flex;align-items:center;gap:10px}.rs-row input{width:92px;flex:0 0 92px}</style>
+        </div>
+        <div class="bud untouched" id="rqWhen" hidden style="display:none;margin:6px 0 18px"><label for="rq-when">When would you like it by?</label>
+          <div class="bud-row"><output id="rq-when-out" for="rq-when">Within 3 months</output></div>
+          <input id="rq-when" type="range" min="0" max="10" step="1" value="5" aria-label="When you would like the piece by" />
+          <div class="bud-scale"><span>1 week</span><span>1 year</span></div>
+          <div class="rs-row" style="justify-content:center;margin-top:10px"><button type="button" class="chip" id="rq-norush" aria-pressed="false">No rush</button></div>
+          <p id="rq-when-note" style="display:none;margin:8px 0 0;text-align:center;font-size:.82rem;color:#9a9fa8">Your ring takes a few weeks to create. We will always be honest about what is possible.</p></div>
+        <style>.chip.need-help{display:block;width:100%;margin:10px 0 0}.chip[data-v="Need help"]:not([aria-pressed="true"]):not(.on),.chip[data-v="Not sure"]:not([aria-pressed="true"]):not(.on),#rq-rs-unsure:not([aria-pressed="true"]),#rq-norush:not([aria-pressed="true"]){background:#1b1d22;color:#b4b8c0;border-color:#33363d}</style>
+        <input id="rq-title" type="hidden" />
+        <label for="rq-details" id="rq-details-label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Anything you&rsquo;d like us to know?</label>
+        <textarea id="rq-details" maxlength="2000" placeholder="Anything else you&rsquo;d like us to know?"></textarea>
+        <input id="rq-photos" type="file" accept="image/*" multiple hidden />
+        <label class="rq-upload" for="rq-photos" hidden style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg><span id="rq-photo-label">Would you like to attach a photo or inspiration image?</span></label>
+        <button type="button" class="chip" id="rq-email-toggle" data-on="true" hidden style="display:none">Prefer WhatsApp?</button>
+        <select id="rq-type" class="hidden" aria-hidden="true" tabindex="-1"><option>Engagement ring</option><option>Other ring</option><option>Necklace</option><option>Bracelet</option><option>Wedding band</option><option>Earrings</option><option>Pendant</option><option>Something else</option></select>
+        <button class="btn" type="submit">Submit</button>
+        <div id="requestMsg" class="msg" role="status" aria-live="polite"></div>
+        <style>.rq-sub{margin:0 0 14px;opacity:.8}.rq-group{margin:0 0 16px}.rq-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 8px}.rq-chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3a3e46;background:#0b0b0d;color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer}.rq-chips.two{display:grid;grid-template-columns:1fr 1fr}.rq-chips.three{display:grid;grid-template-columns:repeat(3,1fr)}.rq-chips.two .chip,.rq-chips.three .chip{text-align:center;padding:10px 6px;white-space:nowrap}.chip:hover{border-color:#dfe3ea}.chip[aria-pressed="true"]{background:#dfe3ea;color:#0b0b0d;border-color:#dfe3ea;font-weight:600}</style>
+      </form>
+
+            <div id="rqWait" class="card hidden" role="status" aria-live="polite" style="margin-top:18px;text-align:center;padding:48px 18px"><p style="margin:0;font-size:1.15rem">One moment please&hellip;</p></div>
+      <div id="rqHow" class="card hidden" style="margin-top:18px;text-align:center">
+        <h2 style="margin-top:0">How would you like your design and price?</h2>
+        <p style="margin:0 0 16px;opacity:.8">We&rsquo;re a trusted family jeweller. Please give us a call or submit your details.</p>
+        <style>#rqHow .how-opt{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;margin:0 0 10px;padding:10px 14px;border:1px solid #3a3e46;border-radius:14px;background:#0b0b0d;color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}#rqHow .how-opt:hover{border-color:#dfe3ea}</style>
+        <button type="button" class="how-opt" id="rq-how-call"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call us</span></button>
+        <button type="button" class="how-opt" id="rq-how-wa"><img src="Images/WhatsApp%20Logo.png" alt="" width="24" height="24" style="border-radius:50%" /><span>Chat to us</span></button>
+        <button type="button" class="how-opt" id="rq-how-email"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email us</span></button>
+        <div id="rqContact" hidden style="display:none;margin:6px 0 4px">
+          <input id="rq-phone" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Your email address" aria-label="Email address" />
+          <button type="button" class="btn" id="rq-how-send" style="margin-top:10px">Send my details</button>
+        </div>
+        <div id="rqHowMsg" class="msg" role="status" aria-live="polite"></div>
+        <button type="button" class="chip" id="rq-how-back" style="margin:8px auto 0;display:block;opacity:.8">&larr; Back to my details</button>
+      </div>
+      <div id="paidBanner" class="banner hidden" role="status">Thank you. Your payment is being confirmed and will show here in a moment.</div>
+      <div id="draftBox" class="box hidden"><h3>Your saved ring design</h3><p style="margin:0 0 12px;opacity:.8">You started designing a ring. Pick up exactly where you left off.</p><a class="btn" id="draftLink" href="/account?start=design">Continue your design</a></div>
+      <div id="designsBox" class="box" hidden style="display:none"><h3>Your saved ring designs</h3><p id="designsEmpty" style="margin:0 0 12px;opacity:.8">Nothing saved yet. Choose your metal, stone and size on any of our rings, then press &ldquo;Save my design&rdquo; to keep it here.</p><div id="designsList"></div><a id="designsBrowse" hidden style="display:none" href="/">Browse our rings</a></div>
+      <div id="projects" style="margin-top:22px"></div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 LADFOX Ltd &middot; <a href="mailto:hello@ladfox.com">hello@ladfox.com</a> &middot; <a href="privacy-policy.html">Privacy</a></footer>
+
+<script>
+/* window.lfxStageIcon(index) returns an animated SVG string for each order stage. */
+(function () {
+  var gem = function (cls, extra) {
+    return '<path class="' + (cls || "") + '" d="M56 34h48l16 16-40 42L40 50z"/><path class="soft" d="M40 50h80M64 34l-8 16 24 42M96 34l8 16-24 42M80 34l-16 16M80 34l16 16"/>' + (extra || "");
+  };
+  var I = {
+    0: '<svg class="ico a0" viewBox="0 0 160 110" aria-hidden="true"><rect class="paper" x="52" y="40" width="56" height="40" rx="4" fill="#000"/><path class="paper soft" d="M62 52h36M62 60h36M62 68h24"/><path class="solid" d="M32 48l48 30 48-30v42H32z"/><path d="M32 48l48 30 48-30"/><path class="glow tw" d="M128 26l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" style="transform-origin:128px 34px"/></svg>',
+    1: '<svg class="ico a1" viewBox="0 0 160 110" aria-hidden="true"><circle class="soft" cx="80" cy="64" r="24" style="stroke-dasharray:3 6"/><circle class="draw" cx="80" cy="64" r="24"/><circle class="draw d2" cx="80" cy="64" r="18"/><g class="gemfade"><path class="solid" d="M68 40l5-9h14l5 9-12 14z"/><path class="soft" d="M68 40h24M73 31l7 23M87 31l-7 23"/></g><g class="pencil"><path d="M0 0l-14 4 2-14 24-24 12 12z" class="solid"/><path d="M-12 -10l12 12"/></g></svg>',
+    2: '<svg class="ico a2" viewBox="0 0 160 110" aria-hidden="true"><rect x="30" y="32" width="100" height="62" rx="8"/><path d="M30 50h100M44 78h24"/><circle class="solid" cx="116" cy="34" r="19"/><circle class="pulse soft" cx="116" cy="34" r="19"/><path class="tick" d="M106 34l7 8 14-16"/></svg>',
+    3: '<svg class="ico a3" viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="14" width="92" height="62" rx="5"/><path class="soft" d="M40 20h80v50H40z"/><path d="M80 76v12M58 90h44"/><g class="turn" style="transform-origin:80px 46px"><circle cx="80" cy="52" r="13"/><circle class="soft" cx="80" cy="52" r="9" style="stroke-dasharray:2 4"/><path class="solid" d="M73 40l4-8h6l4 8-7 8z"/></g><path class="scan soft" d="M80 22v46" style="stroke-dasharray:3 4"/></svg>',
+    4: '<svg class="ico a4" viewBox="0 0 160 110" aria-hidden="true"><rect x="34" y="14" width="92" height="62" rx="5"/><path class="soft" d="M40 20h80v50H40z"/><path d="M80 76v12M58 90h44"/><g class="seal" style="transform-origin:80px 46px"><circle cx="80" cy="52" r="13"/><circle class="soft" cx="80" cy="52" r="9" style="stroke-dasharray:2 4"/><path class="solid" d="M73 40l4-8h6l4 8-7 8z"/></g><circle class="solid" cx="116" cy="22" r="17"/><circle class="pulse soft" cx="116" cy="22" r="17"/><path class="tick" d="M107 22l6 7 12-14"/></svg>',
+    5: '<svg class="ico a5" viewBox="0 0 160 110" aria-hidden="true"><path d="M44 100h72M56 100l6-18h36l6 18" class="solid"/><circle cx="80" cy="64" r="14"/><path class="glow" d="M80 46l6 5-6 4-6-4z"/><g class="hammer" style="transform-origin:128px 20px"><path d="M128 20L87 52"/><g transform="translate(87 52) rotate(142)"><rect class="solid" x="-14" y="-13" width="14" height="26" rx="2"/></g></g><path class="spark" d="M70 50l-8-8" style="--dx:-10px;--dy:-10px"/><path class="spark s2" d="M92 46l8-8" style="--dx:10px;--dy:-10px"/><path class="spark" d="M80 46v-12" style="--dy:-14px;--dx:0"/></svg>',
+    6: '<svg class="ico a6" viewBox="0 0 160 110" aria-hidden="true"><g class="rg"><circle cx="80" cy="68" r="22"/><circle class="soft" cx="80" cy="68" r="17" style="stroke-dasharray:2 5"/><path class="solid" d="M68 40l5-9h14l5 9-12 14z"/><path class="soft" d="M68 40h24M73 31l7 23M87 31l-7 23"/></g><path class="glow glint" d="M80 64l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><g class="lens"><circle class="solid" cx="80" cy="56" r="20" fill-opacity=".15"/><circle cx="80" cy="56" r="20"/><path d="M95 71l20 20" stroke-width="5"/></g></svg>',
+    7: '<svg class="ico a7" viewBox="0 0 240 120" aria-hidden="true"><defs><clipPath id="vclip"><rect x="0" y="0" width="240" height="120"/></clipPath></defs><g clip-path="url(#vclip)"><g class="scenery soft"><path d="M10 82V62l10-8 10 8v20M60 82V50M52 62l8-12 8 12M104 82V66h14v16M150 82V58l10-9 10 9v24M200 82V52M192 64l8-12 8 12M250 82V62l10-8 10 8v20M300 82V50M292 62l8-12 8 12"/></g><path class="road" d="M0 100h240"/><g class="bob"><g class="speed"><path d="M26 56h-14"/></g><g class="speed l2"><path d="M30 68h-18"/></g><g class="speed l3"><path d="M26 80h-12"/></g><path class="solid" d="M34 40q0-6 6-6h92q6 0 6 6v46H34z"/><path class="solid" d="M138 50h26l24 22v14h-50z"/><path d="M146 56h16l16 16h-32z" class="soft"/><path d="M34 70h104" class="soft"/><circle class="glow" cx="184" cy="78" r="2.4"/><path d="M188 86h6" /><g class="wheel" style="transform-origin:70px 90px"><circle class="solid" cx="70" cy="90" r="12"/><path d="M70 80v20M60 90h20"/></g><g class="wheel" style="transform-origin:162px 90px"><circle class="solid" cx="162" cy="90" r="12"/><path d="M162 80v20M152 90h20"/></g></g></g></svg>',
+    8: '<svg class="ico a8" viewBox="0 0 160 110" aria-hidden="true"><g class="ringrise"><circle cx="80" cy="56" r="15"/><circle class="soft" cx="80" cy="56" r="11" style="stroke-dasharray:2 4"/><path class="solid" d="M72 42l5-9h6l5 9-8 10z"/></g><path class="solid" d="M40 70h80v26H40z"/><path class="glow twk" d="M122 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" style="transform-origin:122px 41px"/><g class="lid"><path class="solid" d="M36 58h88v12H36z"/></g><path class="soft" d="M80 70v26"/></svg>'
+  };
+  window.lfxStageIcon = function (i) { return I[i] || I[0]; };
+})();
+
+
+
+(() => {
+  const STAGES = ["Enquiry received","Initial design created","Payment received","CAD in progress","CAD approved","In production","Quality check","Dispatched","Delivered"];
+  const $ = (id) => document.getElementById(id);
+  const show = (id) => { for (const s of ["loading","signin","dash"]) $(s).classList.toggle("hidden", s !== id); $("logout").classList.toggle("hidden", id !== "dash" || !window.lfxHasProj); };
+  const api = async (url, opts = {}) => {
+    const res = await fetch(url, { credentials: "same-origin", ...opts, headers: { "Content-Type": "application/json", ...(opts.headers || {}) } });
+    let data = {}; try { data = await res.json(); } catch {}
+    return { res, data };
+  };
+  const post = (url, body) => api(url, { method: "POST", body: JSON.stringify(body) });
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  /* Messages: [label](https://...) and bare https:// links become safe clickable links; everything else stays plain text. */
+  const richText = (parent, text) => {
+    const re = /\[([^\]\n]{1,200})\]\((https:\/\/[^\s)<>"']{4,500})\)|(https:\/\/[^\s<>"']{4,500})/g;
+    const str = String(text == null ? "" : text); let last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) parent.append(document.createTextNode(str.slice(last, m.index)));
+      const a = document.createElement("a"); a.href = m[2] || m[3]; a.textContent = m[1] || m[3];
+      a.target = "_blank"; a.rel = "noopener noreferrer"; a.style.textDecoration = "underline"; a.style.color = "inherit";
+      parent.append(a); last = m.index + m[0].length;
+    }
+    if (last < str.length) parent.append(document.createTextNode(str.slice(last)));
+  };
+  const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const setMsg = (node, text, kind) => { node.textContent = text || ""; node.className = "msg" + (kind ? " " + kind : ""); };
+  /* button that shows a spinner and a short label while it works */
+  const busy = (btn, on, label) => {
+    if (!btn) return;
+    if (on) { if (btn.dataset.label === undefined) btn.dataset.label = btn.textContent; btn.textContent = label || "Sending…"; btn.classList.add("busy"); btn.disabled = true; }
+    else { if (btn.dataset.label !== undefined) { btn.textContent = btn.dataset.label; delete btn.dataset.label; } btn.classList.remove("busy"); btn.disabled = false; }
+  };
+
+  /* click a picture to see it full size; Esc, the cross or a click outside closes it */
+  let lbBox = null;
+  const lbClose = () => { if (lbBox) { lbBox.remove(); lbBox = null; document.removeEventListener("keydown", lbKey); } };
+  const lbKey = (e) => { if (e.key === "Escape") lbClose(); };
+  const lightbox = (src, alt) => {
+    lbClose();
+    const box = el("div", "lb"); box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", alt || "Image");
+    const img = el("img"); img.src = src; img.alt = alt || "";
+    const x = el("button", "lb-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Close");
+    const open = el("a", "lb-o", "Open full size"); open.href = src; open.target = "_blank"; open.rel = "noopener";
+    open.addEventListener("click", (e) => e.stopPropagation());
+    box.append(img, x, open);
+    box.addEventListener("click", lbClose);
+    document.addEventListener("keydown", lbKey);
+    document.body.append(box); lbBox = box; x.focus();
+  };
+
+  const renderProject = (p) => {
+    const card = el("article", "card");
+    card.dataset.pid = p.id; card.dataset.sig = JSON.stringify(p);
+    const head = el("div", "proj-head");
+    const left = el("div");
+    left.append(el("div", "tag", p.type === "order" ? "Order" + (p.orderReference ? " · " + p.orderReference : "") : "Design request"), el("h2", "", p.title));
+    if (p.details) left.append(el("p", "", p.details));
+    head.append(left, el("span", "badge", STAGES[p.stage] || "Enquiry received"));
+    if (p.type !== "design-request") card.append(head);
+    {
+      const BL = ["We have received your enquiry and will be in touch shortly.","Your complimentary initial design is ready to view below.","Payment received. Thank you!","We are building your ring in 3D so you can see every detail before it is made.","Your CAD is approved. We are preparing to make your ring.","Your ring is being created.","Final inspection and polish.","Your ring is on its way to you.","Delivered. We hope you love it."];
+      const sp = el("div", "sp");
+      sp.innerHTML = window.lfxStageIcon(p.stage);
+      sp.append(el("h3", "", p.stage === 7 ? "On route" : (STAGES[p.stage] || "")));
+      sp.append(el("p", "", BL[p.stage] || ""));
+      if (p.estimate && p.stage === 7) sp.append(el("p", "", "Estimated delivery: " + p.estimate));
+      if (p.stage === 7 && p.trackingUrl && /^https:\/\//.test(p.trackingUrl)) { const a2 = el("a", "btn", "Track your parcel"); a2.href = p.trackingUrl; a2.target = "_blank"; a2.rel = "noopener noreferrer"; sp.append(a2); }
+      card.append(sp);
+    }
+    const steps = el("ol", "steps");
+    STAGES.forEach((label, i) => {
+      // Standard website orders are paid up front and skip the enquiry and design steps.
+      if (p.standard && p.stage >= 2 && (i <= 1 || i === 3 || i === 4)) return;
+      const li = el("li", i < p.stage ? "done" : i === p.stage ? "current" : "");
+      li.append(el("span", "dot"), document.createTextNode(label));
+      steps.append(li);
+    });
+    card.append(steps);
+    if (p.estimate && p.stage < 7) { const ed = el("p", "", "Estimated delivery: " + p.estimate); ed.style.cssText = "text-align:center;margin:14px 0;color:#dfe3ea;font-weight:600"; card.append(ed); }
+
+    const vlist = p.videos || []; const hasVideo = !!(vlist.length || (p.videoUrl && /^https:\/\//.test(p.videoUrl)));
+    if ((p.files || []).length || hasVideo) {
+      const grid = el("div", "files"); const vgrid = el("div", "files"); vgrid.style.marginBottom = "0"; vgrid.style.gridTemplateColumns = "repeat(auto-fill,minmax(120px,160px))"; vgrid.style.justifyContent = "start";
+      const sources = vlist.map((x) => ({ file: x })); if (p.videoUrl && /^https:\/\//.test(p.videoUrl)) sources.push({ url: p.videoUrl });
+      for (const src0 of sources) {
+        const vfig = el("figure");
+        const isFile = !!src0.file || /\.(mp4|webm|mov)(\?|#|$)/i.test(src0.url);
+        if (isFile) {
+          const v = document.createElement("video");
+          v.src = src0.file ? "/.netlify/functions/account-video?p=" + encodeURIComponent(p.id) + "&v=" + encodeURIComponent(src0.file.id) : src0.url;
+          v.autoplay = true; v.loop = true; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.controls = false; v.preload = "auto";
+          v.disablePictureInPicture = true; v.setAttribute("controlslist", "nodownload noplaybackrate nofullscreen"); v.setAttribute("aria-label", "Your video");
+          v.style.cssText = "display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#000;pointer-events:none";
+          v.addEventListener("loadeddata", () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); });
+          vfig.append(v);
+        } else {
+          const u = src0.url; let src = "", m;
+          if ((m = u.match(/^https:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))) src = "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&mute=1&loop=1&playlist=" + m[1] + "&playsinline=1&rel=0&controls=0&disablekb=1";
+          else if ((m = u.match(/^https:\/\/(?:www\.)?vimeo\.com\/(?:video\/)?(\d+)(?:\/([\w]+))?/))) src = "https://player.vimeo.com/video/" + m[1] + "?autoplay=1&muted=1&loop=1&playsinline=1&controls=0" + (m[2] ? "&h=" + m[2] : "");
+          else if (!/^https:\/\/(?:drive|docs)\.google\.com\//.test(u)) src = u;
+          if (src) {
+            const f = document.createElement("iframe");
+            f.src = src; f.allow = "autoplay; picture-in-picture"; f.loading = "lazy"; f.title = "Your video";
+            f.style.cssText = "width:100%;aspect-ratio:1/1;border:0;background:#000;display:block";
+            vfig.append(f);
+          } else { const a = el("a", "pdf", "Watch video"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; vfig.append(a); }
+        }
+        vgrid.append(vfig);
+      }
+      for (const f of (p.files || [])) {
+        const url = "/.netlify/functions/account-file?p=" + encodeURIComponent(p.id) + "&f=" + encodeURIComponent(f.id);
+        const fig = el("figure");
+        if (f.type === "application/pdf") {
+          const a = el("a", "pdf", "Open PDF"); a.href = url; a.target = "_blank"; a.rel = "noopener"; fig.append(a);
+        } else {
+          const a = el("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+          const img = el("img"); img.src = url; img.alt = f.name; img.loading = "lazy"; a.append(img); fig.append(a);
+          a.addEventListener("click", (e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); lightbox(url, f.note || f.name); });
+        }
+        if (f.note) fig.append(el("figcaption", "", f.note));
+        grid.append(fig);
+      }
+      if (vgrid.children.length) card.append(vgrid);
+      if ((p.files || []).length) card.append(grid);
+    }
+
+    if ((p.files || []).some((f) => f.by !== "customer") && p.stage === 3) {
+      const box = el("div", "box");
+      box.append(el("h3", "", "Happy with your CAD?"), el("p", "", "Approve it and we will move on to making your ring. If you would like changes, send us a message below."));
+      const ap = el("button", "btn", "Approve CAD"); ap.type = "button";
+      ap.addEventListener("click", async () => {
+        if (!confirm("Approve your CAD? We will then start making your ring.")) return;
+        ap.disabled = true;
+        const { res, data } = await post("/.netlify/functions/account", { action: "approve", id: p.id });
+        ap.disabled = false;
+        if (res.ok) load(); else alert(data.error || "Could not approve.");
+      });
+      box.append(ap); card.append(box);
+    }
+
+    for (const pay of p.payments || []) {
+      const box = el("div", "box");
+      const amount = "£" + ((pay.status === "paid" ? (pay.paidPence || pay.amountPence) : (pay.payPence ?? pay.amountPence)) / 100).toLocaleString("en-GB", { minimumFractionDigits: 2 });
+      if (pay.status === "paid") {
+        box.append(el("h3", "", "Paid: " + amount), el("p", "", (pay.paidAt ? fmtDate(pay.paidAt) + ". " : "") + "Thank you."));
+      } else {
+        if (pay.itemDescription) { const det = el("div", ""); det.style.cssText = "margin:0 0 14px;text-align:left"; const dn = el("h3", "", pay.itemName || "Your ring"); dn.style.margin = "0 0 6px"; const dd = el("p", "", pay.itemDescription); dd.style.cssText = "margin:0;line-height:1.55;white-space:pre-line"; det.append(dn, dd); box.append(det); }
+        const saleEnd = pay.saleEndsAt ? Date.parse(pay.saleEndsAt) : 0; const sale = !!pay.sale && Date.now() < saleEnd;
+        if (sale) { const was = el("div", "", "£" + Math.round((pay.wasPence || pay.amountPence) / 100).toLocaleString("en-GB")); was.style.cssText = "text-align:center;color:rgba(255,255,255,.92);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-decoration:line-through;text-decoration-thickness:2px;margin:10px 0 10px"; box.append(was); }
+        const pb = el("button", "btn"); pb.type = "button"; pb.style.cssText = "display:block;margin:0 auto";
+        const lbl = el("span", "", amount); lbl.style.cssText = "display:block;color:" + (sale ? "#c95858" : "inherit") + ";font-weight:800;font-size:1.1rem;letter-spacing:.02em";
+        pb.append(lbl);
+        if (sale) { const tm = el("span", "", ""); tm.style.cssText = "display:block;color:#c95858;font-weight:700;font-size:.84rem;letter-spacing:.02em;margin-top:4px"; pb.append(tm); const tk = () => { const r = saleEnd - Date.now(); if (r <= 0) { tm.textContent = "Sale ended. Refresh to see the current price."; return; } tm.textContent = "Sale ends in " + Math.floor(r / 864e5) + "d " + String(Math.floor(r % 864e5 / 36e5)).padStart(2, "0") + "h " + String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0") + "m " + String(Math.floor(r % 6e4 / 1e3)).padStart(2, "0") + "s"; }; tk(); setInterval(tk, 1000); }
+        pb.addEventListener("click", async () => {
+          pb.disabled = true;
+          const { res, data } = await post("/.netlify/functions/account", { action: "pay", id: p.id, paymentId: pay.id });
+          if (res.ok && data.url) { location.href = data.url; return; }
+          pb.disabled = false; alert(data.error || "Could not start the payment.");
+        });
+        box.append(pb);
+      }
+      card.append(box);
+    }
+
+    const thread = el("div", "thread");
+    for (const u of (p.updates || []).filter((x) => x.kind === "msg" || (x.by === "customer" && x.stage === undefined))) {
+      const b = el("div", "bubble " + (u.by === "customer" ? "customer" : "ladfox"));
+      richText(b, u.text);
+      b.append(el("small", "", (u.by === "customer" ? "You" : "LADFOX") + " · " + fmtDate(u.at)));
+      thread.append(b);
+    }
+    const reply = el("form", "reply");
+    const input = el("input"); input.maxLength = 2000; input.placeholder = "Write a message to LADFOX…"; input.setAttribute("aria-label", "Message");
+    const send = el("button", "btn", "Send"); send.type = "submit";
+    reply.append(input, send);
+    reply.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = input.value.trim(); if (!text) return;
+      send.disabled = true;
+      const { res, data } = await post("/.netlify/functions/account", { action: "message", id: p.id, text });
+      send.disabled = false;
+      if (res.ok) load(); else alert(data.error || "Could not send your message.");
+    });
+    thread.append(reply);
+    card.append(thread);
+    return card;
+  };
+
+  const SAFE_RESUME = /^\/(classic-solitaire|signature-solitaire|trilogy-ring)\.html\?[A-Za-z0-9%_.=&+~-]*$/;
+  async function loadDesigns() {
+    const { res, data } = await api("/.netlify/functions/save-design");
+    const list = $("designsList"); list.replaceChildren();
+    const designs = res.ok && Array.isArray(data.designs) ? data.designs : [];
+    $("designsEmpty").classList.toggle("hidden", designs.length > 0);
+    
+    designs.forEach((d) => {
+      const row = el("div", "", ""); row.style.cssText = "border-top:1px solid rgba(255,255,255,.15);padding:12px 0";
+      const t = el("strong", "", d.title || "My LADFOX ring");
+      const sm = el("p", "", d.summary || ""); sm.style.cssText = "margin:4px 0 8px;opacity:.8;font-size:.9rem";
+      const meta = el("p", "", (d.price ? d.price + " \u00b7 " : "") + "Saved " + new Date(d.createdAt).toLocaleDateString("en-GB")); meta.style.cssText = "margin:0 0 10px;opacity:.65;font-size:.82rem";
+      const actions = el("div", ""); actions.style.cssText = "display:flex;gap:10px;flex-wrap:wrap";
+      if (SAFE_RESUME.test(d.resumeUrl || "")) { const go = el("a", "btn", "Continue this design"); go.href = d.resumeUrl; actions.append(go); }
+      const del = el("button", "btn", "Remove"); del.type = "button"; del.style.opacity = ".7";
+      del.addEventListener("click", async () => { if (!confirm("Remove this saved design?")) return; await post("/.netlify/functions/save-design", { action: "delete", id: d.id }); loadDesigns(); });
+      actions.append(del);
+      row.append(t, sm, meta, actions); list.append(row);
+    });
+  }
+
+  async function load() {
+    const { res, data } = await api("/.netlify/functions/account");
+    if (res.status === 401) { show("signin"); return; }
+    if (!res.ok) { show("signin"); setMsg($("signinMsg"), "We could not load your account just now. Please try again.", "err"); return; }
+    hasProjects = data.projects.length > 0; window.lfxHasProj = hasProjects;
+    window.lfxNeedsContact = /@whatsapp\.ladfox\.invalid$/i.test(String(data.customer.email || "")) && !data.customer.phone;
+    if (window.lfxSyncContactCopy) window.lfxSyncContactCopy();
+    savedFor = data.customer.ringFor || ""; savedName = data.customer.ringName || "";
+    $("hello").textContent = data.customer.name ? "Hi " + data.customer.name.split(" ")[0] + "," : ""; $("hello").classList.toggle("hidden", !data.customer.name);
+    $("helloSub").textContent = "";
+    const draftBox = $("draftBox");
+    if (false && data.draft && /^\/design\/your-ring\?resume=[A-Za-z0-9_%-]+$/.test(data.draft.resumeUrl)) { $("draftLink").setAttribute("href", data.draft.resumeUrl); draftBox.classList.remove("hidden"); } else { draftBox.classList.add("hidden"); }
+    const wrap = $("projects"); wrap.replaceChildren(...data.projects.map(renderProject));
+    loadDesigns();
+    show("dash");
+  }
+
+  /* live updates: new messages, files and progress appear without a page refresh */
+  let liveStop = false, liveBusy = false, liveChanged = Date.now();
+  const typedIn = (card) => { const i = card && card.querySelector(".reply input"); return i ? { v: i.value, f: document.activeElement === i, a: i.selectionStart, b: i.selectionEnd } : null; };
+  const typeBack = (card, k) => { const i = k && card.querySelector(".reply input"); if (!i) return; i.value = k.v; if (k.f) { i.focus({ preventScroll: true }); try { i.setSelectionRange(k.a, k.b); } catch (e) {} } };
+  async function refresh() {
+    if (liveBusy || liveStop) return;
+    liveBusy = true;
+    try {
+      const { res, data } = await api("/.netlify/functions/account");
+      if (res.status === 401) { liveStop = true; return; }
+      if (!res.ok || !Array.isArray(data.projects)) return;
+      const wrap = $("projects");
+      const old = new Map(Array.from(wrap.children).map((c) => [c.dataset.pid, c]));
+      const later = [];
+      const next = data.projects.map((p) => {
+        const had = old.get(p.id);
+        if (had && had.dataset.sig === JSON.stringify(p)) return had;
+        const card = renderProject(p);
+        const kept = typedIn(had);
+        if (kept) later.push(() => typeBack(card, kept));
+        return card;
+      });
+      const same = next.length === wrap.children.length && next.every((n, i) => n === wrap.children[i]);
+      if (!same) { wrap.replaceChildren(...next); later.forEach((f) => f()); liveChanged = Date.now(); hasProjects = next.length > 0; window.lfxHasProj = hasProjects; $("logout").classList.toggle("hidden", $("dash").classList.contains("hidden") || !hasProjects); }
+    } catch (e) { /* offline or a slow reply: try again next time */ }
+    finally { liveBusy = false; }
+  }
+  const livePage = () => document.visibilityState === "visible" && !$("dash").classList.contains("hidden");
+  const liveLoop = async () => {
+    if (!liveStop && livePage()) await refresh();
+    setTimeout(liveLoop, Date.now() - liveChanged > 15 * 60e3 ? 60000 : 20000);
+  };
+  setTimeout(liveLoop, 20000);
+  document.addEventListener("visibilitychange", () => { if (livePage()) refresh(); });
+
+  $("signinForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!$("si-email").value.trim() && $("si-wa").value.replace(/\D/g, "").length < 7) { setMsg($("signinMsg"), "Please add your email address, or your WhatsApp number instead.", "err"); $("si-email").focus(); return; }
+    const btn = e.target.querySelector("button"); btn.disabled = true; setMsg($("signinMsg"), "");
+    const { res, data } = await post("/.netlify/functions/account-auth", { action: "request", email: $("si-email").value, name: $("si-name").value, whatsapp: $("si-wa").value });
+    if (res.ok && window.gtag) { try { gtag("event", "login", { method: "account-signin" }); } catch (err) { /* never block sign-in */ } }
+    if (res.ok && data.instant) { window.location.href = "account.html?start=design"; return; }
+    btn.disabled = false;
+    setMsg($("signinMsg"), res.ok ? data.message : (data.error || "Something went wrong."), res.ok ? "ok" : "err");
+  });
+
+  let requestKind = "";
+
+  let forWho = "", ringName = "", hasProjects = false, savedFor = "", savedName = "";
+  const theRing = () => ringName ? poss(ringName) + " ring" : (forWho === "A loved one" ? "their ring" : "your ring");
+  const poss = (n) => n + (/s$/i.test(n) ? "\u2019" : "\u2019s");
+  const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const typeInto = (node, text, speed) => new Promise((done) => {
+    if (reduceMotion) { node.textContent = text; done(); return; }
+    node.textContent = ""; node.classList.add("typing");
+    let i = 0;
+    const tick = () => { node.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, (speed || 38) + Math.random() * 30); else { node.classList.remove("typing"); done(); } };
+    setTimeout(tick, 250);
+  });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+  const reveal = (kind) => {
+    $("wTitle").textContent = "Let\u2019s design " + theRing() + "!";
+    $("welcome").classList.remove("hidden");
+    openRequest(kind, true);
+    window.scrollTo(0, 0);
+    document.querySelectorAll(".fx-black").forEach((n) => n.remove());
+    const blk = document.createElement("div"); blk.className = "fx-black"; blk.setAttribute("aria-hidden", "true");
+    blk.addEventListener("animationend", () => blk.remove()); document.body.appendChild(blk);
+    [$("hello"), $("helloSub"), $("welcome"), $("requestForm")].forEach((el, i) => {
+      el.classList.remove("fx-in"); void el.offsetWidth;
+      if (i === 2) { el.classList.remove("w-seq"); void el.offsetWidth; el.classList.add("w-seq"); return; }
+      if (i === 3) { el.classList.remove("rq-seq"); void el.offsetWidth; el.classList.add("rq-seq"); setTimeout(() => el.classList.remove("rq-seq"), 2700); return; }
+      el.style.animationDelay = (0.5 + i * 0.16) + "s"; el.classList.add("fx-in");
+    });
+  };
+  let lastKind = "design";
+  async function concierge(kind, forceAsk, preauth) {
+    lastKind = kind;
+    const first = (($("hello").textContent.match(/^Hi\s+([^,]+)/) || [])[1] || "").trim();
+    if (savedFor && !forceAsk) {
+      forWho = savedFor; ringName = savedName;
+      $("dash").classList.remove("cg-only"); $("concierge").classList.add("hidden");
+      reveal(kind); return;
+    }
+    $("dash").classList.add("cg-only");
+    $("welcome").classList.add("hidden"); $("requestForm").classList.add("hidden");
+    $("concierge").classList.remove("hidden"); $("cgOpts").classList.remove("on");
+    if (forceAsk || preauth) { $("cgEye").textContent = ""; }
+    else { await typeInto($("cgEye"), first && first !== "there" ? "Welcome " + first : "Welcome", 55); await sleep(350); }
+    { const ln = $("cgLine"); ln.textContent = "Who are we designing for?"; ln.classList.remove("fx-in"); void ln.offsetWidth; ln.classList.add("fx-in"); await sleep(450); }
+    $("cgOpts").classList.add("on");
+    /* Unauthenticated start: no email or WhatsApp question. We open a private account in the background
+       (placeholder address, never mailed) and go straight to the form, where a phone number is optional. */
+    const startAnon = async () => {
+      $("cgNameWrap").classList.remove("on"); $("cgOpts").classList.remove("on");
+      $("cgEye").textContent = ""; $("cgLine").textContent = "One moment please\u2026";
+      const { res, data } = await post("/.netlify/functions/account-auth", { action: "request", anonymous: true, name: "", intent: kind });
+      if (!res.ok || !data.instant) {
+        $("cgEye").textContent = ""; $("cgLine").textContent = (data && data.error) || "Something went wrong. Please try again.";
+        $("cgOpts").classList.add("on"); return;
+      }
+      if (window.gtag) { try { gtag("event", "design_flow_start", { form_name: "account-start" }); } catch (err) { /* never block sign-up */ } }
+      await Promise.all([post("/.netlify/functions/account", { action: "ring-for", ringFor: forWho, ringName }), load()]);
+      $("optionsBox").classList.add("hidden"); $("newRequestBtn").classList.add("hidden");
+      $("concierge").style.transition = "opacity .2s ease"; $("concierge").style.opacity = "0";
+      await sleep(200);
+      $("concierge").classList.add("hidden"); $("concierge").style.opacity = "";
+      $("dash").classList.remove("cg-only");
+      reveal(kind);
+    };
+    if (preauth) {
+    }
+    const finish = async (name) => {
+      ringName = name; savedFor = forWho; savedName = name;
+      if (preauth) { $("cgNameWrap").classList.remove("on"); $("cgOpts").classList.remove("on"); await startAnon(); return; }
+      post("/.netlify/functions/account", { action: "ring-for", ringFor: forWho, ringName: name });
+      $("cgNameWrap").classList.remove("on"); $("cgOpts").classList.remove("on");
+      $("concierge").style.transition = "opacity .3s ease"; $("concierge").style.opacity = "0";
+      await sleep(320);
+      $("concierge").classList.add("hidden"); $("concierge").style.opacity = "";
+      $("dash").classList.remove("cg-only");
+      reveal(kind);
+    };
+    $("cgOpts").onclick = async (e) => {
+      const b = e.target.closest(".cg-opt"); if (!b) return;
+      forWho = b.dataset.for; $("cgOpts").classList.remove("on");
+      if (forWho === "Myself") { finish(""); return; }
+      $("cgEye").textContent = "";
+      { const ln = $("cgLine"); ln.textContent = "What\u2019s their name?"; ln.classList.remove("fx-in"); void ln.offsetWidth; ln.classList.add("fx-in"); await sleep(450); }
+      $("cgNameWrap").classList.add("on");
+      if (!(window.matchMedia && matchMedia("(pointer:coarse)").matches)) setTimeout(() => $("cgNameInput").focus({ preventScroll: true }), 300);
+    };
+    $("cgName").onsubmit = (e) => { e.preventDefault(); const n = $("cgNameInput").value.trim(); if (n) finish(n); else $("cgNameInput").focus(); };
+  }
+  const chosen = {};
+  /* "Type of piece" is only asked when they arrive via the other-jewellery route (?type=other).
+     Everyone coming through the engagement ring channels is an engagement ring. */
+  let asksType = false;
+  try { const qs = new URLSearchParams(location.search); if (qs.get("type") === "other") localStorage.setItem("lfxAskType", "1"); else if (qs.get("start")) localStorage.removeItem("lfxAskType"); asksType = localStorage.getItem("lfxAskType") === "1"; } catch (e) { asksType = new URLSearchParams(location.search).get("type") === "other"; }
+  const typeGroup = document.querySelector('#requestForm [data-key="type"]');
+  if (!asksType) { if (typeGroup) typeGroup.style.display = "none"; chosen.type = "Engagement ring"; }
+  const stepTotal = asksType ? 6 : 5;
+  document.querySelectorAll("#requestForm .rq-group").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const key = g.dataset.key, on = b.getAttribute("aria-pressed") === "true";
+    if (key === "style") {
+      /* Style allows several choices; "Not sure" / "Need help" stand alone */
+      const solo = /^(Not sure|Need help)$/i.test(b.dataset.v);
+      if (on) b.setAttribute("aria-pressed", "false");
+      else {
+        g.querySelectorAll(".chip").forEach((c) => { if (solo || /^(Not sure|Need help)$/i.test(c.dataset.v)) c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+      }
+      const picked = Array.from(g.querySelectorAll('.chip[aria-pressed="true"]')).map((c) => c.dataset.v);
+      if (picked.length) chosen[key] = picked.join(", "); else delete chosen[key];
+    } else {
+    g.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+    if (on) delete chosen[key]; else { b.setAttribute("aria-pressed", "true"); chosen[key] = b.dataset.v; }
+    }
+    if (key === "size") { if (chosen.size) g.classList.remove("untouched"); else g.classList.add("untouched"); }
+    const gg = $("rqGem"), wantsGem = chosen.stone === "Gemstone";
+    if (wantsGem && gg.style.display === "none") { gg.style.display = ""; gg.classList.remove("fx-in"); void gg.offsetWidth; gg.classList.add("fx-in"); }
+    if (!wantsGem && gg.style.display !== "none") { gg.style.display = "none"; delete chosen.gem; $("rq-gem").value = ""; $("rq-gem-other").value = ""; $("rq-gem-other").style.display = "none"; }
+    const pr = $("rqProp"), wants = /^(Radiant|Cushion|Oval|Emerald)$/.test(chosen.shape || "");
+    if (wants && pr.style.display === "none") { pr.style.display = ""; pr.classList.remove("fx-in"); void pr.offsetWidth; pr.classList.add("fx-in"); }
+    if (!wants && pr.style.display !== "none") { pr.style.display = "none"; delete chosen.prop; pr.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); }
+    const n = Object.keys(chosen).filter((k) => k !== "prop" && k !== "gem" && (asksType || k !== "type")).length; $("rqBar").style.width = Math.round(n / stepTotal * 100) + "%";
+    $("rqCount").textContent = "Step 1 of 4 \u00b7 " + n + " of " + stepTotal + " chosen" + (n >= 3 ? " \u00b7 great, nearly there" : "");
+  }));
+  const gemSel = $("rq-gem"), gemOther = $("rq-gem-other");
+  const gemSync = () => { const v = gemSel.value, o = gemOther.value.trim(); gemOther.style.display = v === "Other" ? "" : "none"; if (!v) delete chosen.gem; else if (v === "Other") { if (o) chosen.gem = o; else chosen.gem = "Other"; } else chosen.gem = v; };
+  gemSel.addEventListener("change", () => { gemSync(); if (gemSel.value === "Other") gemOther.focus(); });
+  gemOther.addEventListener("input", gemSync);
+  const LBL = { type: "Piece", stone: "Stone", gem: "Gemstone", shape: "Stone shape", prop: "Proportions", size: "Stone size", metal: "Metal", style: "Style" };
+  function composeDetails() {
+    const lines = [];
+    if (requestKind) lines.push("[" + KIND_LABEL[requestKind] + "]");
+    if (forWho === "A loved one") lines.push("Ring is for: " + (ringName || "Them"));
+    Object.keys(LBL).forEach((k) => { if (chosen[k]) lines.push(LBL[k] + ": " + chosen[k]); });
+    const rs = $("rq-rs-unsure").getAttribute("aria-pressed") === "true" ? "Not sure" : $("rq-ringsize").value.trim(); if (rs) lines.push("Ring size: " + rs);
+    const ph = $("rq-phone").value.trim(); if (ph) { if (emailMode()) lines.push("Email: " + ph, "Prefers: Email"); else lines.push("Phone: " + ph, "Prefers: WhatsApp"); }
+    const when = window.lfxWhen ? window.lfxWhen() : ""; if (when) lines.push("Timeframe: " + when);
+    const t = $("rq-details").value.trim(); if (t) lines.push("", t);
+    const out = lines.join("\n");
+    return out.length >= 10 ? out : out + " (no details yet, please advise)";
+  }
+  const KIND_LABEL = { design: "Help me design my ring", price: "Price request" };
+  function openRequest(kind, quiet) {
+    requestKind = kind || "";
+    $("rqHeading").textContent = kind === "price" ? "Tell us what you want and we will price it" : "Tell us about " + theRing();
+    
+    $("requestForm").classList.remove("hidden");
+    if (!quiet) $("requestForm").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  document.querySelectorAll("#optionsBox .opt[data-kind]").forEach((b) => b.addEventListener("click", () => openRequest(b.dataset.kind)));
+  $("newRequestBtn").addEventListener("click", () => openRequest(requestKind));
+  const rememberStart = () => { const k = new URLSearchParams(location.search).get("start"); if (k === "design" || k === "price") { try { localStorage.setItem("lfxStart", k); } catch (e) {} } };
+  const takeStart = () => { let k = ""; try { k = localStorage.getItem("lfxStart") || ""; localStorage.removeItem("lfxStart"); } catch (e) {} return k === "design" || k === "price" ? k : ""; };
+  rememberStart();
+
+  (function () {
+    const r = $("rq-budget"), out = $("rq-budget-out");
+    const VALS = [999]; for (let v = 1250; v <= 10000; v += 250) VALS.push(v);
+    const fmt = (v) => "\u00a3" + Number(v).toLocaleString("en-GB") + (Number(v) >= 10000 ? "+" : "");
+    const cur = () => VALS[+r.value];
+    const paint = () => { out.textContent = fmt(cur()); };
+    r.addEventListener("input", paint);
+    r.addEventListener("input", () => { window.lfxBudTouched = true; $("rqBud").classList.remove("untouched"); });
+    window.lfxBudget = () => fmt(cur());
+    paint();
+  })();
+  (function () {
+    const r = $("rq-when"), out = $("rq-when-out"), nr = $("rq-norush"), note = $("rq-when-note");
+    const W = ["1 week", "2 weeks", "3 weeks", "1 month", "2 months", "3 months", "4 months", "5 months", "6 months", "9 months", "a year"];
+    const paint = () => { const rush = nr.getAttribute("aria-pressed") === "true"; out.textContent = rush ? "No rush" : "Within " + W[+r.value]; note.style.display = !rush && +r.value <= 3 && !$("rqWhen").classList.contains("untouched") ? "" : "none"; $("rqWhen").style.opacity = ""; r.style.opacity = rush ? ".35" : ""; };
+    r.addEventListener("input", () => { $("rqWhen").classList.remove("untouched"); window.lfxWhenTouched = true; nr.setAttribute("aria-pressed", "false"); paint(); });
+    nr.addEventListener("click", () => { const on = nr.getAttribute("aria-pressed") !== "true"; nr.setAttribute("aria-pressed", on ? "true" : "false"); if (on) { $("rqWhen").classList.remove("untouched"); window.lfxWhenTouched = true; } else if (!window.lfxWhenTouched) $("rqWhen").classList.add("untouched"); paint(); });
+    window.lfxWhen = () => (nr.getAttribute("aria-pressed") === "true" ? "No rush" : window.lfxWhenTouched ? "Within " + W[+r.value] : "");
+    window.lfxWhenReset = () => { window.lfxWhenTouched = false; r.value = 5; nr.setAttribute("aria-pressed", "false"); $("rqWhen").classList.add("untouched"); paint(); };
+    paint();
+  })();
+  const SIZES = []; for (let v = 3; v <= 30; v++) SIZES.push(v / 10); for (let v = 3.5; v <= 10; v += 0.5) SIZES.push(v);
+  const sizeLabel = (v) => (v >= 10 ? "10ct+" : v.toFixed(1) + "ct");
+  const updateCount = () => {
+    const n = Object.keys(chosen).filter((k) => k !== "prop" && (asksType || k !== "type")).length; $("rqBar").style.width = Math.round(n / stepTotal * 100) + "%";
+    $("rqCount").textContent = "Step 1 of 4 \u00b7 " + n + " of " + stepTotal + " chosen" + (n >= 3 ? " \u00b7 great, nearly there" : "");
+  };
+  $("rq-size").addEventListener("input", (e) => {
+    const v = SIZES[+e.target.value]; $("rqSize").classList.remove("untouched"); $("rqSize").querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+    $("rq-size-out").textContent = sizeLabel(v); chosen.size = sizeLabel(v); updateCount();
+  });
+  const emailMode = () => $("rq-email-toggle").dataset.on === "true";
+  /* When we have no way to reach the customer yet, the contact box is required and says so. */
+  const syncContactCopy = () => {
+    const on = emailMode(), inp = $("rq-phone"), lab = document.querySelector('label[for="rq-phone"]'), req = !!window.lfxNeedsContact;
+    inp.required = on && req;
+    inp.placeholder = on ? "Your email address" : "Your WhatsApp number";
+    inp.setAttribute("aria-label", on ? "Email address" : "WhatsApp number");
+    
+  };
+  window.lfxSyncContactCopy = syncContactCopy;
+
+  $("rq-email-toggle").addEventListener("click", (e) => {
+    const on = !emailMode(), inp = $("rq-phone");
+    e.currentTarget.dataset.on = on ? "true" : "false"; e.currentTarget.textContent = on ? "Prefer WhatsApp?" : "Prefer email?";
+    inp.value = ""; inp.type = on ? "email" : "tel"; inp.setAttribute("inputmode", on ? "email" : "tel"); inp.setAttribute("autocomplete", on ? "email" : "tel"); inp.maxLength = on ? 120 : 20;
+    syncContactCopy();
+    inp.focus();
+  });
+  $("rq-rs-unsure").addEventListener("click", (e) => {
+    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+    e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); if (on) $("rq-ringsize").value = "";
+  });
+  $("rq-ringsize").addEventListener("input", () => { if ($("rq-ringsize").value) $("rq-rs-unsure").setAttribute("aria-pressed", "false"); });
+  
+
+  /* photos: pick, shrink and upload after the request is saved */
+  let photoFiles = [];
+  $("rq-photos").addEventListener("change", (e) => {
+    photoFiles = Array.from(e.target.files || []).slice(0, 3);
+    $("rq-photo-label").textContent = photoFiles.length ? photoFiles.length + (photoFiles.length === 1 ? " photo added" : " photos added") : "Would you like to attach a photo or inspiration image?";
+  });
+  const shrinkPhoto = (file) => new Promise((resolve) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const max = 1600, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => { if (!b) return resolve(null); const r = new FileReader(); r.onload = () => resolve(String(r.result).split(",")[1]); r.readAsDataURL(b); }, "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+  const uploadPhotos = async (projectId) => {
+    const files = photoFiles; photoFiles = [];
+    for (let i = 0; i < files.length; i++) {
+      const b64 = await shrinkPhoto(files[i]);
+      if (!b64) continue;
+      await post("/.netlify/functions/account-upload", { id: projectId, name: files[i].name.replace(/\.[^.]+$/, "") + ".jpg", data: b64, last: i === files.length - 1 });
+    }
+  };
+  const showHow = () => {
+    $("requestForm").classList.add("hidden"); $("rqWait").classList.remove("hidden"); $("rqWait").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.gtag) { try { gtag("event", "enquiry_how_reached", { page_path: location.pathname }); } catch (err) { /* never block */ } }
+    setTimeout(() => { $("rqWait").classList.add("hidden"); $("rqHow").classList.remove("hidden"); $("rqHow").scrollIntoView({ behavior: "smooth", block: "center" }); }, 1100);
+  };
+  const chooseVia = (via) => {
+    if (window.gtag) { try { gtag("event", "journey_button_click", { button: "how_" + via, page_path: location.pathname }); } catch (err) { /* never block */ } }
+    if (via === "email") { $("rqContact").hidden = false; $("rqContact").style.display = "block"; $("rq-phone").focus(); return; }
+    window.__rqVia = via; $("requestForm").requestSubmit();
+  };
+  $("rq-how-call").addEventListener("click", () => chooseVia("call"));
+  $("rq-how-wa").addEventListener("click", () => chooseVia("whatsapp"));
+  $("rq-how-email").addEventListener("click", () => chooseVia("email"));
+  $("rq-how-send").addEventListener("click", () => { window.__rqVia = "email"; $("requestForm").requestSubmit(); });
+  $("rq-how-back").addEventListener("click", () => { $("rqHow").classList.add("hidden"); $("requestForm").classList.remove("hidden"); window.__rqVia = ""; });
+  $("requestForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const need = [];
+    const need1 = (ok, label, el) => { if (!ok) need.push([label, el]); };
+    need1(chosen.type, "type of piece", document.querySelector('[data-key="type"]'));
+    need1(chosen.stone, "stone", document.querySelector('[data-key="stone"]'));
+    need1(chosen.shape, "stone shape", document.querySelector('[data-key="shape"]'));
+    if ($("rqProp").style.display !== "none") need1(chosen.prop, "proportions", $("rqProp"));
+    need1(chosen.size, "stone size", $("rqSize"));
+    need1(chosen.metal, "metal", document.querySelector('[data-key="metal"]'));
+    need1(chosen.style, "style", document.querySelector('[data-key="style"]'));
+    need1(window.lfxBudTouched, "budget", $("rqBud"));
+    need1($("rq-ringsize").value.trim() || $("rq-rs-unsure").getAttribute("aria-pressed") === "true", "ring size", $("rqRs"));
+    if (need.length) {
+      setMsg($("requestMsg"), "Please choose: " + need.map((n) => n[0]).join(", ") + ".", "err");
+      need.forEach(([, el]) => { el.classList.remove("miss"); void el.offsetWidth; el.classList.add("miss"); });
+      need[0][1].scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (!window.__rqVia) { showHow(); return; }
+    const via = window.__rqVia;
+    const say = (m, k) => { setMsg($("requestMsg"), m, k); setMsg($("rqHowMsg"), m, k); };
+    if (via === "email") {
+      const cv = $("rq-phone").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cv)) { say("Please add a valid email address so we can reply to you.", "err"); window.__rqVia = ""; $("rq-phone").focus(); return; }
+    }
+    const btn = via === "email" ? $("rq-how-send") : via === "call" ? $("rq-how-call") : $("rq-how-wa"); busy(btn, true, "Sending…");
+    const reqBody = {
+      action: "request", attribution: (() => { try { return JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { return {}; } })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: window.lfxBudget(), phone: "", contactEmail: via === "email" ? $("rq-phone").value.trim() : "", contactMode: via === "email" ? "email" : "", contactVia: via, details: composeDetails(), photos: photoFiles.length
+    };
+    let res, data;
+    try {
+      ({ res, data } = await post("/.netlify/functions/account", reqBody));
+      // a timed-out first reply is tried once more; the server ignores an identical repeat, so nothing is sent twice
+      if (res.status >= 500) { say("Still sending\u2026", "ok"); await new Promise((r) => setTimeout(r, 1500)); ({ res, data } = await post("/.netlify/functions/account", reqBody)); }
+    } catch (err) { busy(btn, false); window.__rqVia = ""; say("We could not reach LADFOX. Please check your connection and try again.", "err"); return; }
+    if (!res.ok) { busy(btn, false); window.__rqVia = ""; say(data.error || "Could not send your request.", "err"); return; }
+    if (photoFiles.length && data.project) { say("Uploading your photos\u2026", "ok"); busy(btn, true, "Uploading photos\u2026"); try { await uploadPhotos(data.project.id); } catch (err) { /* the request is saved; photos can be added from the dashboard */ } }
+    
+    busy(btn, false); $("rqHow").classList.add("hidden"); $("rqWait").classList.add("hidden"); window.__rqVia = ""; setTimeout(() => { const ttl = reqBody.title || "my ring"; if (via === "call") location.href = "tel:+447853362904"; else if (via === "whatsapp") { const w = window.open("https://wa.me/447853362904?text=" + encodeURIComponent("Hi LADFOX, I\u2019ve just sent my ring details (" + ttl + ")."), "_blank", "noopener"); if (!w) location.href = "https://wa.me/447853362904"; } }, 400);
+    $("rq-photo-label").textContent = "Would you like to attach a photo or inspiration image?";
+    e.target.reset(); forWho = savedFor; ringName = savedName; Object.keys(chosen).forEach((k) => delete chosen[k]); if (!asksType) chosen.type = "Engagement ring"; e.target.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); $("rqProp").style.display = "none"; $("rqGem").style.display = "none"; $("rq-gem-other").style.display = "none"; $("rq-budget").dispatchEvent(new Event("input")); window.lfxBudTouched = false; $("rqBud").classList.add("untouched"); $("rqRs"); $("rqSize").classList.add("untouched"); if (window.lfxWhenReset) window.lfxWhenReset(); $("rq-size").value = 7; $("rq-size-out").textContent = "1.0ct"; e.target.classList.add("hidden"); setMsg($("requestMsg"), "");
+    if (window.gtag) gtag("event", "generate_lead", { currency: "GBP", value: 1 }); if (window.lfxFireLead) lfxFireLead("account"); else if (window.gtag) gtag("event","conversion",{send_to:"AW-18572715513/53DJCMWnn7gdEPnLlJhF",value:1,currency:"GBP",transport_type:"beacon"});
+    load();
+    {
+      let n = $("rqSent");
+      if (!n) { n = document.createElement("div"); n.id = "rqSent"; n.style.cssText = "margin:0 0 22px;padding:18px 20px;border:1px solid rgba(255,255,255,.22);border-radius:18px;background:rgba(255,255,255,.05);text-align:center"; $("dash").insertBefore(n, $("helloSub").nextSibling); }
+      n.textContent = "";
+      const who = ringName ? ringName : "you";
+      const mk = (tag, css, txt) => { const x = document.createElement(tag); x.style.cssText = css; if (txt) x.textContent = txt; return x; };
+      const ico = (label, href, inner) => { const a = document.createElement("a"); a.href = href; a.setAttribute("aria-label", label); a.title = label; a.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:4px 8px;border-radius:50%;background:#000;color:#fff;border:1px solid rgba(255,255,255,.55);transition:transform .15s"; a.innerHTML = inner; if (/^https/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+      const h = mk("strong", "display:block;font-size:1.3rem;margin-bottom:10px", "Enquiry sent!");
+      const t = mk("p", "margin:0 0 8px;line-height:1.6;opacity:.9", "We will get to work creating a design just for " + who + ". Please check your spam folder.");
+      const sooner = mk("p", "margin:14px 0 4px;line-height:1.5;opacity:.85", "Want to speak to us sooner?");
+      const row = mk("div", "display:flex;flex-wrap:wrap;justify-content:center");
+      const sv = (d) => '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+      const call = ico("Call us", "tel:+447853362904", sv('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'));
+      const wa = ico("WhatsApp us", "https://wa.me/447853362904", '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'); 
+      row.append(wa, ico("Email us", "mailto:hello@ladfox.com", sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')), call);
+      n.append(h, t, sooner, row);
+      /* Google reviews carousel: swipe, drag, dots, auto-advance */
+      const REVIEWS = ["Got my wife’s engagement ring and our wedding bands from here. They did free engraving and gave us a lifetime warranty on their work. Service was personal, didn’t feel pressured into buying anything and the rings came out mint.", "Ladfox created my 1 carat lab grown diamond engagement ring. They hand selected the most perfect diamond for me and hand made a custom designed setting from an inspiration picture I sent them. I particularly like that I could track the progress on my dashboard. Thank you so much for your personal service from enquiry to hand delivery.", "Was originally going to go with another local jeweller however Ladfox were able to not only beat the price but create the most perfect engagement ring for my now fiancé. Thank you so much. She said yes and loves it. She can’t stop staring at it!", "I honestly couldn’t be happier with Lad Fox. Having an engagement ring made for my partner was a really special purchase, and they exceeded all my expectations. The service was fantastic and the finished ring is absolutely stunning. The quality is exceptional, and I’m genuinely over the moon with the result.", "Absolutely exceptional experience with LADFOX! I was looking for a bespoke engagement ring and wanted something a little more personal than the usual high street jewellers. The attention to detail was incredible, and I felt involved throughout without ever being pressured. The finished diamond engagement ring was absolutely stunning, and the quality exceeded my expectations.", "Ladfox are a pleasure to deal with. I had an engagement ring designed and made by them and they’ve made the experience enjoyable and smooth. They’ve provided multiple quotes for my ideas, changed the design so I’m 100% happy with it and offered advice. While the process was happening they kept me updated on the progress of the work. The ring is perfect, thank you Ladfox.", "LadFox offers an amazing bespoke experience from start to finish. If you’re looking for a ring that’s completely unique and made just for you, I couldn’t recommend them more. They take the time to understand your ideas and turn them into a beautiful, one-of-a-kind piece that you’ll treasure forever. The whole process feels personal, professional, and genuinely exciting.", "Extremely good service, I was very impressed with the ring I bought, my wife loved it. It came rather quick too, I will definitely be buying more jewellery from here. One very happy customer 5/5", "LADFOX are an amazing company that have just made our dreams come true. Thanks to their care and attention to details, my partner was able to discuss, choose and design my diamond necklace. My fiancé’s vision, thanks to LADFOX work, was truly made possible. I will be making more design with you from now onwards! Thank you"];
+      const rv = mk("div", "margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)");
+      rv.append(mk("div", "font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:6px", "Google reviews"));
+      const view = mk("div", "overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none");
+      const track = mk("div", "display:flex;transition:transform .5s ease;align-items:flex-start");
+      REVIEWS.forEach((r) => { const c = mk("div", "flex:0 0 100%;box-sizing:border-box;padding:0 4px"); c.append(mk("div", "color:#dfe3ea;letter-spacing:.2em;font-size:.8rem;margin-bottom:4px", "\u2605\u2605\u2605\u2605\u2605"), mk("p", "margin:0;line-height:1.5;font-size:.82rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden", "\u201c" + r + "\u201d")); track.append(c); });
+      view.append(track);
+      const dotsEl = mk("div", "display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:12px");
+      let idx = 0, timer = null, sx = null;
+      const dots = REVIEWS.map((_, i) => { const d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show review " + (i + 1)); d.style.cssText = "width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;margin:7px 4px"; d.onclick = () => go(i); dotsEl.append(d); return d; });
+      const paint = () => { track.style.transform = "translateX(-" + (idx * 100) + "%)"; dots.forEach((d, i) => { d.style.background = i === idx ? "#fff" : "rgba(255,255,255,.28)"; }); view.style.height = track.children[idx].offsetHeight + "px"; };
+      const go = (i) => { idx = (i + REVIEWS.length) % REVIEWS.length; paint(); restart(); };
+      const restart = () => { clearInterval(timer); if (!document.getElementById("rqSent") || matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(() => { if (!document.getElementById("rqSent")) { clearInterval(timer); return; } idx = (idx + 1) % REVIEWS.length; paint(); }, 7000); };
+      view.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+      view.addEventListener("pointerup", (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); });
+      view.addEventListener("pointercancel", () => { sx = null; });
+      rv.append(view); n.append(rv);
+      requestAnimationFrame(paint); restart();
+      $("projects").style.display = "none"; $("welcome").style.setProperty("display", "none", "important"); { const wf = $("waFloat"); if (wf) wf.style.setProperty("display", "none", "important"); } n.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  $("logout").addEventListener("click", async () => { await post("/.netlify/functions/account-auth", { action: "logout" }); show("signin"); });
+
+  (async () => {
+    const qs = new URLSearchParams(location.search);
+    const token = qs.get("token");
+    const wantNew = qs.get("new") === "1";
+    if (token) {
+      history.replaceState(null, "", location.pathname);
+      const { res, data } = await post("/.netlify/functions/account-auth", { action: "verify", token });
+      if (!res.ok) { show("signin"); setMsg($("signinMsg"), data.error || "That link did not work.", "err"); return; }    }
+    const startKind = takeStart();
+    if (startKind) {
+      await load();
+      if (!$("dash").classList.contains("hidden")) { try { post("/.netlify/functions/account", { action: "start-path", kind: startKind }); } catch (e) {} $("optionsBox").classList.add("hidden"); $("newRequestBtn").classList.add("hidden"); if (!hasProjects) concierge(startKind); }
+      else if (!$("signin").classList.contains("hidden") && !$("signinMsg").textContent) {
+        /* Not signed in: ask who the ring is for first, then take their WhatsApp or email last. */
+        show("dash"); $("logout").classList.add("hidden"); $("optionsBox").classList.add("hidden"); $("newRequestBtn").classList.add("hidden");
+        concierge(startKind, false, true);
+      } else { try { localStorage.setItem("lfxStart", startKind); } catch (e) {} }
+      return;
+    }
+    if (wantNew) {
+      await load();
+      if (!hasProjects) $("requestForm").classList.remove("hidden");
+      
+      return;
+    }
+    if (new URLSearchParams(location.search).get("paid") === "1") {
+      history.replaceState(null, "", location.pathname);
+      await load();
+      $("paidBanner").classList.remove("hidden");
+      setTimeout(load, 4000);
+      return;
+    }
+    await load();
+    if (!$("dash").classList.contains("hidden")) { if (!hasProjects) { $("newRequestBtn").classList.add("hidden"); concierge("design"); } else { requestKind = "design"; $("newRequestBtn").classList.remove("hidden"); } }
+  })();
+})();
+
+
+</script>
+<style>#requestForm .rq-wait{display:none!important}</style>
+<script>
+(function () {
+  var form = document.getElementById("requestForm"); if (!form) return;
+  var q = function (sel) { return form.querySelector(sel); };
+  var pressed = function (key) { return !!q('.rq-group[data-key="' + key + '"] .chip[aria-pressed="true"]'); };
+  var shown = function (el) { return el && el.style.display !== "none"; };
+  var tail = [q("#rq-details"), q(".rq-upload"), q("#rqContact"), q('button[type="submit"]'), q("#requestMsg")].filter(Boolean);
+  /* Ordered sections: [element(s), isAnswered, isApplicable] */
+  var steps = [
+    [[q('[data-key="stone"]')], function () { return pressed("stone"); }],
+    [[q("#rqGem")], function () { return !!q("#rq-gem").value; }, function () { return shown(q("#rqGem")); }],
+    [[q('[data-key="shape"]')], function () { return pressed("shape"); }],
+    [[q("#rqProp")], function () { return pressed("prop"); }, function () { return shown(q("#rqProp")); }],
+    [[q("#rqSize")], function () { return !q("#rqSize").classList.contains("untouched"); }],
+    [[q('[data-key="metal"]')], function () { return pressed("metal"); }],
+    [[q('[data-key="style"]')], function () { return pressed("style"); }],
+    [[q("#rqBud")], function () { return !q("#rqBud").classList.contains("untouched"); }],
+    [[q("#rqRs")], function () { return !!q("#rq-ringsize").value.trim() || q("#rq-rs-unsure").getAttribute("aria-pressed") === "true"; }],
+    [tail, function () { return true; }]
+  ].filter(function (st) { return st[0].every(Boolean); });
+  var rowEl = q(".row");
+  var seen = new WeakSet();
+  function gate(scroll) {
+    var open = true, fresh = null;
+    steps.forEach(function (st) {
+      var applicable = st[2] ? st[2]() : true;
+      var visible = open || !applicable;
+      st[0].forEach(function (el) {
+        var wasWait = el.classList.contains("rq-wait");
+        el.classList.toggle("rq-wait", !visible && applicable);
+        if (wasWait && visible && applicable && seen.has(el)) { el.style.animationDelay = "0s"; el.classList.remove("fx-in"); void el.offsetWidth; el.classList.add("fx-in"); if (!fresh) fresh = el; }
+        seen.add(el);
+      });
+      if (applicable && !st[1]()) open = false;
+    });
+    if (rowEl) rowEl.classList.toggle("rq-wait", q("#rqBud").classList.contains("rq-wait") && q("#rqRs").classList.contains("rq-wait"));
+    if (scroll && fresh && fresh.scrollIntoView) { try { fresh.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+  }
+  var later = function (scroll) { setTimeout(function () { gate(scroll); }, 0); };
+  form.addEventListener("click", function (e) { later(!!e.target.closest(".chip")); });
+  form.addEventListener("change", function () { later(true); });
+  form.addEventListener("input", function () { later(false); });
+  form.addEventListener("reset", function () { setTimeout(function () { gate(false); }, 50); });
+  ["rq-size", "rq-budget"].forEach(function (id) {
+    var r = document.getElementById(id); if (!r) return;
+    var done = function () { if (!r.closest(".untouched")) { later(false); return; } r.dispatchEvent(new Event("input", { bubbles: true })); later(true); };
+    r.addEventListener("pointerup", done); r.addEventListener("keyup", done);
+  });
+  gate(false);
+  /* The form can be shown or reset after load; re-check when it becomes visible. */
+  new MutationObserver(function () { gate(false); }).observe(form, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+<a id="waFloat" class="wa-float" href="https://wa.me/447853362904" target="_blank" rel="noopener" aria-label="WhatsApp us instead"><img src="Images/WhatsApp%20Logo.png" alt="" width="56" height="56" /></a>
+<style>body{padding-bottom:84px}.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.4);transition:transform .2s ease}.wa-float img{display:block;width:100%;height:100%}.wa-float:hover{transform:translateY(-2px)}@media (max-width:520px){.wa-float{right:12px;bottom:12px;width:52px;height:52px}}</style>
+<script>document.getElementById("waFloat").addEventListener("click",function(){try{if(window.gtag){gtag("event","conversion",{send_to:"AW-18572715513/Dn_RCMinn7gdEPnLlJhF",value:1,currency:"GBP",transport_type:"beacon"});gtag("event","whatsapp_click",{link_url:"wa.me"});}}catch(e){}});</script>
+<style>#dash.cg-only .cg{min-height:calc(100svh - 210px);padding-top:0;padding-bottom:0}body:has(#dash.cg-only){padding-bottom:0}@media (max-width:520px){#dash.cg-only .cg{min-height:calc(100svh - 190px)}}</style>
+<script src="/assets/journey-events.js?v=20261205-1" defer></script>
+</body>
+</html>

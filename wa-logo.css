@@ -1,0 +1,6 @@
+/* One WhatsApp button on every page: the round WhatsApp logo, bottom right. */
+.quick-message-callout{display:none!important}
+.quick-message-bubble,.wa-float{position:fixed!important;right:16px!important;bottom:16px!important;z-index:10000!important;display:block!important;width:56px!important;height:56px!important;min-height:0!important;padding:0!important;gap:0!important;border:0!important;border-radius:50%!important;overflow:hidden!important;background:#000 url("/Images/WhatsApp%20Logo.png") center/cover no-repeat!important;box-shadow:0 14px 36px rgba(0,0,0,.4)!important;backdrop-filter:none!important;font-size:0!important;line-height:0!important;color:transparent!important;transition:transform .2s ease!important}
+.quick-message-bubble:hover,.quick-message-bubble:focus-visible,.wa-float:hover{transform:translateY(-2px)!important;background-color:#000!important;outline:none}
+.quick-message-bubble svg,.quick-message-bubble span,.wa-float img,.wa-float span{display:none!important}
+@media (max-width:520px){.quick-message-bubble,.wa-float{right:12px!important;bottom:12px!important;width:52px!important;height:52px!important}}

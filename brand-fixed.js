@@ -1,0 +1,40 @@
+(function(){
+  var mq={matches:true};
+  function setup(){
+    try{
+      if(document.querySelector('.brand-block'))return;
+      var a=document.querySelector('.top > a, header a.brand, header .brand, .brand-lockup > a.brand, .editorial-brand, header a[aria-label*="home" i]');
+      if(!a)return;
+      var host=a.closest('header,.top')||a.parentElement;
+      if(a.classList.contains('editorial-brand')||!a.querySelector('img')){
+        a.innerHTML='<img src="/Images/Logo-no-background-480.webp" alt="LADFOX" width="480" height="320">';
+      }
+      var tag=document.querySelector('.lfx-tag');
+      var tagHome=tag?{p:tag.parentNode,n:tag.nextSibling}:null;
+      if(!tag){tag=document.createElement('p');tag.textContent='Family-run Hatton Garden jeweller';}
+      var aHome={p:a.parentNode,n:a.nextSibling};
+      function apply(){
+        if(mq.matches){
+          a.classList.add('lfx-pin');tag.classList.add('lfx-pin-tag');if(host)host.classList.add('lfx-pin-host');
+          document.body.insertBefore(tag,document.body.firstChild);
+          document.body.insertBefore(a,document.body.firstChild);
+        }else{
+          a.classList.remove('lfx-pin');tag.classList.remove('lfx-pin-tag');if(host)host.classList.remove('lfx-pin-host');
+          aHome.p.insertBefore(a,aHome.n&&aHome.n.parentNode===aHome.p?aHome.n:null);
+          if(tagHome)tagHome.p.insertBefore(tag,tagHome.n&&tagHome.n.parentNode===tagHome.p?tagHome.n:null);else if(tag.parentNode)tag.parentNode.removeChild(tag);
+        }
+      }
+
+      var rv=document.querySelector('.brand-review-link');
+      if(!rv){
+        rv=document.createElement('a');rv.className='brand-review-link';rv.target='_blank';rv.rel='noopener';rv.setAttribute('aria-label','Read Ladfox Google reviews');
+        rv.href='https://www.google.com/search?q=ladfox+london&oq=ladfox+londo&sourceid=chrome&ie=UTF-8#lrd=0x48761b9ead271775:0xc2d0822fe5763a31,1,,,,';
+        rv.innerHTML='<img class="brand-review-badge" src="/assets/images/google-reviews-240.webp" alt="Ladfox Google reviews badge" width="240" height="160">';
+      }
+      rv.classList.add('lfx-pin-review');document.body.insertBefore(rv,document.body.firstChild);
+      apply();
+      
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();

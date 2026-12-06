@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  
+  
+  <title>Trilogy Engagement Ring | Bespoke Three-Stone Ring | LADFOX</title>
+  <meta name="description" content="Create a LADFOX trilogy engagement ring with live pricing, centre stone size controls, and two preview videos of the design." />
+  <link rel="canonical" href="https://ladfox.com/trilogy-ring.html" />
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="product" />
+  <meta property="og:title" content="Trilogy Engagement Ring | Bespoke Three-Stone Ring | LADFOX" />
+  <meta property="og:description" content="Configure a LADFOX trilogy ring with your preferred metal, centre stone size, colour, clarity, and ring size." />
+  <meta property="og:url" content="https://ladfox.com/trilogy-ring.html" />
+  <meta property="og:image" content="https://ladfox.com/Images/trilogy.png" />
+  <meta property="og:image:alt" content="LADFOX trilogy engagement ring" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Trilogy Engagement Ring | Bespoke Three-Stone Ring | LADFOX" />
+  <meta name="twitter:description" content="Build a bespoke LADFOX trilogy ring with adjustable centre stone size and live pricing." />
+  <meta name="twitter:image" content="https://ladfox.com/Images/trilogy.png" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/Images/Logo%20Inverted.png" />
+  <link rel="apple-touch-icon" href="/Images/Logo%20Inverted.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="product-page.css" />
+  <style>
+    body.trilogy-config-page{
+      background:#000;
+    }
+
+    .trilogy-config-page .page,
+    .trilogy-config-page .shell,
+    .trilogy-config-page .topbar{
+      background:#000;
+    }
+
+    .trilogy-config-page .topbar .shell{
+      justify-content:center;
+      align-items:center;
+      padding-right:0;
+    }
+
+    .trilogy-config-page .brand-lockup{
+      width:100%;
+      justify-content:center;
+    }
+
+    .trilogy-config-page .layout{
+      grid-template-columns:minmax(0, 1fr);
+      align-items:start;
+      gap:28px;
+    }
+
+    .trilogy-config-page .media-column{
+      display:grid;
+      gap:16px;
+      align-self:start;
+      width:min(100%, 1480px);
+      justify-self:center;
+    }
+
+    .trilogy-config-page .panel.media{
+      width:100%;
+      padding:0;
+      overflow:hidden;
+      border-radius:28px;
+      background:transparent;
+      box-shadow:none;
+      border-color:transparent;
+    }
+
+    .trilogy-config-page .media-stage{
+      position:relative;
+      width:100%;
+      min-height:auto;
+      height:auto;
+      aspect-ratio:auto;
+      overflow:hidden;
+      border-radius:28px;
+      background:#000;
+    }
+
+    .trilogy-config-page .media-stage[data-stage-frame="top-cropped"]{
+      height:96svh;
+    }
+
+    .trilogy-config-page .media-stage[data-stage-frame="balanced"]{
+      height:80%;
+      max-height:128svh;
+    }
+
+    .trilogy-config-page .product-video{
+      width:auto;
+      height:auto;
+      max-width:100%;
+      max-height:88svh;
+      object-fit:contain;
+      object-position:center center;
+      display:block;
+      pointer-events:none;
+      transform:translateY(-20%);
+      opacity:0;
+      transition:opacity .2s ease;
+    }
+
+    .trilogy-config-page .product-video.is-loaded{
+      opacity:1;
+    }
+
+    .trilogy-config-page .media-stage:not(.is-video-loaded) .trilogy-video-arrow,
+    .trilogy-config-page .media-stage:not(.is-video-loaded) .trilogy-video-meta{
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .trilogy-config-page .product-video[data-video-frame="balanced"]{
+      transform:translateY(-12%) scale(1.22);
+      transform-origin:center top;
+    }
+
+    .trilogy-config-page .product-video[data-video-frame="top-cropped"]{
+      object-position:center center;
+    }
+
+    .trilogy-video-arrow{
+      position:absolute;
+      top:50%;
+      z-index:2;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:0;
+      transform:translateY(-50%);
+      border-radius:999px;
+      background:rgba(0,0,0,.26);
+      backdrop-filter:blur(8px);
+    }
+
+    .trilogy-video-arrow--prev{
+      left:42px;
+    }
+
+    .trilogy-video-arrow--next{
+      right:42px;
+    }
+
+    .trilogy-config-page .media-stage[data-stage-frame="balanced"] .trilogy-video-arrow--prev{
+      left:24px;
+    }
+
+    .trilogy-config-page .media-stage[data-stage-frame="balanced"] .trilogy-video-arrow--next{
+      right:24px;
+    }
+
+    .trilogy-video-arrow{
+      min-width:22px;
+      width:22px;
+      min-height:22px;
+      font-size:.72rem;
+      line-height:1;
+    }
+
+    .trilogy-video-meta{
+      position:absolute;
+      left:50%;
+      bottom:30px;
+      z-index:2;
+      transform:translateX(-50%);
+      margin:0;
+      color:rgba(255,255,255,.78);
+      font-size:.52rem;
+      font-weight:600;
+      letter-spacing:.03em;
+      text-transform:none;
+      white-space:nowrap;
+      padding:2px 6px;
+      border-radius:999px;
+      background:rgba(0,0,0,.22);
+      text-shadow:0 1px 8px rgba(0,0,0,.55);
+    }
+
+    .trilogy-media-hero{
+      display:grid;
+      gap:14px;
+      width:min(100%, 34rem);
+      margin:0 auto;
+      justify-items:center;
+      text-align:center;
+    }
+
+    .trilogy-hero{
+      display:grid;
+      gap:14px;
+      justify-items:center;
+      text-align:center;
+    }
+
+    .trilogy-hero h1{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(2.5rem, 4.8vw, 4.1rem);
+      font-weight:600;
+      letter-spacing:.01em;
+      line-height:1;
+      max-width:none;
+      white-space:nowrap;
+    }
+
+    .trilogy-subcopy{
+      margin:0;
+      color:rgba(255,255,255,.78);
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(1.15rem, 2vw, 1.6rem);
+      line-height:1.24;
+    }
+
+    .trilogy-config-page .copy{
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+      gap:18px;
+      width:min(100%, 980px);
+      justify-self:center;
+    }
+
+    .trilogy-config-page .size-panel{
+      display:grid;
+      gap:18px;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+    }
+
+    .trilogy-config-page .product-form-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:16px 18px;
+    }
+    .diamond-specification{grid-column:1/-1;border-block:1px solid rgba(255,255,255,.14);padding:2px 0}
+    .diamond-specification summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;cursor:pointer;list-style:none}
+    .diamond-specification summary::-webkit-details-marker{display:none}
+    .diamond-specification summary::after{content:"+";font-size:1.25rem;color:rgba(255,255,255,.7)}
+    .diamond-specification[open] summary::after{content:"−"}
+    .diamond-specification-title{display:block;font-weight:700}
+    .diamond-specification-note{display:block;margin-top:4px;color:rgba(255,255,255,.58);font-size:.78rem;line-height:1.45}
+    .diamond-specification-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 0 20px}
+
+    .trilogy-config-page .field{
+      min-width:0;
+    }
+
+    .trilogy-config-page .field--full{
+      grid-column:1 / -1;
+    }
+
+    .trilogy-config-page .option-slider{
+      flex-wrap:wrap;
+      overflow:visible;
+      padding-bottom:0;
+      gap:8px;
+    }
+
+    .trilogy-config-page .field:first-child .option-slider{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+    }
+
+    .trilogy-config-page .field:first-child .option-pill{
+      width:100%;
+      min-width:0;
+      padding:0 10px;
+      white-space:normal;
+      line-height:1.1;
+      text-align:center;
+    }
+
+    .trilogy-price-panel{
+      display:grid;
+      gap:6px;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+    }
+
+    .trilogy-price-panel .eyebrow,
+    .trilogy-sale-countdown{
+      margin:0;
+      color:#d94b57;
+      font-size:.82rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .trilogy-price-compare{
+      margin:0;
+      color:rgba(255,255,255,.92);
+      font-size:clamp(1.4rem, 2.3vw, 1.85rem);
+      font-weight:700;
+      text-decoration:line-through;
+      text-decoration-thickness:1px;
+      text-decoration-color:rgba(255,255,255,.92);
+    }
+
+    .trilogy-price-panel p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    .trilogy-price-note{
+      max-width:38ch;
+    }
+
+    .trilogy-summary{
+      padding:7px 9px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:10px;
+      background:rgba(255,255,255,.04);
+    }
+
+    .trilogy-summary-label{
+      margin:0 0 4px;
+      color:rgba(255,255,255,.64);
+      font-size:.72rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .trilogy-summary p{
+      margin:0;
+      color:rgba(255,255,255,.84);
+      line-height:1.6;
+    }
+
+    .trilogy-config-page .actions{
+      justify-content:flex-start;
+    }
+
+    .trilogy-buy-btn{
+      display:inline-grid;
+      gap:4px;
+      justify-items:center;
+      min-width:260px;
+      text-align:center;
+    }
+
+    .trilogy-buy-btn span{
+      display:block;
+    }
+
+    .trilogy-buy-btn [data-cta-price]{
+      font-size:1.1rem;
+      font-weight:900;
+      letter-spacing:.01em;
+      color:#d94b57;
+    }
+
+    .trilogy-buy-btn [data-cta-countdown]{
+      font-size:.82rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#d94b57;
+    }
+
+    .trilogy-terms{
+      display:grid;
+      gap:10px;
+      margin-top:4px;
+    }
+
+    .trilogy-terms-check{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      color:rgba(255,255,255,.8);
+      font-size:.9rem;
+      line-height:1.5;
+    }
+
+    .trilogy-terms-check input{
+      margin-top:3px;
+      width:18px;
+      height:18px;
+      accent-color:#fff;
+      flex:0 0 auto;
+    }
+
+    .trilogy-terms-copy{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .trilogy-terms-copy a{
+      color:#fff;
+      text-decoration:underline;
+    }
+
+    .trilogy-checkout-status{
+      min-height:1.4em;
+      margin:0;
+      color:rgba(255,255,255,.72);
+      font-size:.85rem;
+      line-height:1.45;
+    }
+
+    .trilogy-checkout-status.is-error{
+      color:#ffb4b4;
+    }
+
+    .trilogy-lead-time{
+      margin:0;
+      color:rgba(255,255,255,.62);
+      font-size:.84rem;
+      line-height:1.45;
+    }
+
+    .trilogy-secondary-copy{
+      display:grid;
+      gap:10px;
+    }
+
+    .trilogy-secondary-copy p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    @media (max-width: 980px){
+      .trilogy-config-page .product-form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .trilogy-config-page .field:first-child .option-slider{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px){
+      .diamond-specification-fields{grid-template-columns:1fr}
+      .trilogy-config-page .media-column{
+        width:min(100%, 100%);
+      }
+
+      .trilogy-config-page .media-stage{
+        min-height:auto;
+        width:100%;
+        aspect-ratio:auto;
+      }
+
+      .trilogy-config-page .media-stage[data-stage-frame="top-cropped"]{
+        height:84svh;
+      }
+
+      .trilogy-config-page .media-stage[data-stage-frame="balanced"]{
+        height:80%;
+        max-height:108svh;
+      }
+
+
+      .trilogy-config-page .product-video{
+        width:auto;
+        height:auto;
+        max-width:100%;
+        max-height:76svh;
+        object-fit:contain;
+      }
+
+      .trilogy-video-arrow--prev{
+        left:28px;
+      }
+
+      .trilogy-video-arrow--next{
+        right:28px;
+      }
+
+      .trilogy-video-meta{
+        bottom:14px;
+        left:50%;
+        font-size:.5rem;
+      }
+
+      .trilogy-hero h1{
+        font-size:clamp(2.2rem, 8.2vw, 3rem);
+      }
+
+      .trilogy-subcopy{
+        font-size:clamp(1rem, 4.2vw, 1.28rem);
+      }
+
+      .trilogy-config-page .actions{
+        flex-direction:column;
+      }
+
+      .trilogy-config-page .btn{
+        width:100%;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "JewelryStore",
+        "@id": "https://ladfox.com/#business",
+        "name": "LADFOX",
+        "url": "https://ladfox.com/",
+        "logo": "https://ladfox.com/Images/ladfox-logo.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ladfox.com/#website",
+        "url": "https://ladfox.com/",
+        "name": "LADFOX",
+        "publisher": {
+          "@id": "https://ladfox.com/#business"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://ladfox.com/trilogy-ring.html#product",
+        "name": "Our Trilogy",
+        "url": "https://ladfox.com/trilogy-ring.html",
+        "description": "A customisable LADFOX trilogy engagement ring with live pricing based on centre stone size and clarity.",
+        "image": [
+          "https://ladfox.com/Images/trilogy.png",
+          "https://ladfox.com/Images/trilogy-back.png"
+        ],
+        "brand": {
+          "@type": "Brand",
+          "name": "LADFOX"
+        },
+        "category": "Engagement ring",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://ladfox.com/trilogy-ring.html",
+          "priceCurrency": "GBP",
+          "price": "1999.00",
+          "priceValidUntil": "2026-12-31",
+          "availability": "https://schema.org/PreOrder",
+          "seller": {
+            "@id": "https://ladfox.com/#business"
+          }
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ladfox.com/trilogy-ring.html#webpage",
+        "url": "https://ladfox.com/trilogy-ring.html",
+        "name": "Our Trilogy | LADFOX",
+        "description": "Create a LADFOX trilogy engagement ring with live pricing, centre stone size controls, and two preview videos of the design.",
+        "isPartOf": {
+          "@id": "https://ladfox.com/#website"
+        },
+        "about": {
+          "@id": "https://ladfox.com/trilogy-ring.html#product"
+        },
+        "publisher": {
+          "@id": "https://ladfox.com/#business"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/site-common.css" />
+  <link rel="stylesheet" href="assets/privacy-controls.css?v=20261020-2" />
+<link rel="stylesheet" href="/assets/lfx-polish.css" />
+  <link rel="stylesheet" href="/scroll-reveal.css" />
+<link rel="stylesheet" href="/wa-logo.css">
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script></head>
+<body class="trilogy-config-page" data-reveal-none>
+  <a class="site-skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="shell">
+      <div class="brand-lockup">
+        <a class="brand" href="index.html" aria-label="Ladfox home">
+          <img class="brand-logo" src="Images/ladfox-logo-420.webp" alt="Ladfox" style="aspect-ratio:420/280" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <div class="shell">
+      <p style="margin:0 0 16px;min-height:22px;"><a href="/" style="position:absolute;top:84px;left:20px;z-index:5;color:#c8ccd4;">&larr; Back</a></p>
+      <section class="layout" data-trilogy-page>
+        <div class="media-column">
+          <div class="trilogy-media-hero">
+            <div class="trilogy-hero">
+              <h1>Our Trilogy Ring</h1>
+              <p class="trilogy-subcopy">A refined three-stone design with a commanding centre diamond and balanced side stones.</p>
+            </div>
+          </div>
+          <article class="panel media">
+            <div class="media-stage">
+              <video
+                class="product-video"
+                data-trilogy-video
+                src="Images/Trilogy.mp4"
+                preload="auto"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline="true"
+                aria-describedby="trilogyVideoDescription"
+              ></video>
+              <button class="option-pill trilogy-video-arrow trilogy-video-arrow--prev" type="button" data-video-direction="-1" aria-label="Show previous video">&#8249;</button>
+              <button class="option-pill trilogy-video-arrow trilogy-video-arrow--next" type="button" data-video-direction="1" aria-label="Show next video">&#8250;</button>
+              <p class="trilogy-video-meta" id="trilogyVideoDescription">Trilogy engagement ring shown from several angles with a 2.2ct centre stone.</p>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel copy">
+          <div class="size-panel">
+            <input class="config-hidden" id="trilogyShape" type="hidden" value="Round" />
+            <div class="product-form-grid">
+              <div class="field field--full">
+                <label for="trilogyMetalBase">Metal</label>
+                <div class="field-input">
+                  <input class="config-hidden" id="trilogyMetalBase" type="hidden" value="" />
+                  <input class="config-hidden" id="trilogyMetalKarat" type="hidden" value="" />
+                  <input class="config-hidden" id="trilogyMetal" type="hidden" value="" />
+                  <div class="option-slider" data-option-slider="trilogyMetalBase" aria-label="Metal">
+                    <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="Gold" aria-pressed="false">Gold</button>
+                    <button class="option-pill option-pill--white-gold" type="button" data-option-value="White Gold" aria-pressed="false">White Gold</button>
+                    <button class="option-pill option-pill--rose-gold" type="button" data-option-value="Rose Gold" aria-pressed="false">Rose Gold</button>
+                    <button class="option-pill option-pill--platinum" type="button" data-option-value="Platinum" aria-pressed="false">Platinum</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field field--full" data-metal-karat-field hidden style="display:none;">
+                <label for="trilogyMetalKarat">Gold purity</label>
+                <div class="field-input">
+                  <div class="option-slider" data-option-slider="trilogyMetalKarat" aria-label="Gold purity">
+                    <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="9k" aria-pressed="false">9kt</button>
+                    <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="14k" aria-pressed="false">14k</button>
+                    <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="18k" aria-pressed="false">18k</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="trilogyStoneSize">Centre stone size</label>
+                <div class="field-input field-input--range">
+                  <input class="config-hidden" id="trilogyStoneSize" type="hidden" value="" />
+                  <div class="range-readout"><span>Selected size</span><strong data-size-output="trilogyStoneSize"></strong></div>
+                  <input class="stone-size-range" type="range" min="0.5" max="6.0" step="0.1" value="0.5" data-size-range="trilogyStoneSize" aria-label="Centre stone size slider" />
+                  <div class="range-scale"><span>0.5 ct</span><span>6.0 ct</span></div>
+                </div>
+              </div>
+
+              <details class="diamond-specification" data-diamond-specification>
+                <summary><span><span class="diamond-specification-title">Specification</span><small class="diamond-specification-note">F colour · VS2 clarity included as standard</small></span></summary>
+                <div class="diamond-specification-fields">
+              <div class="field">
+                <label for="trilogyClarity">Clarity</label>
+                <div class="field-input field-input--range">
+                  <input class="config-hidden" id="trilogyClarity" type="hidden" value="VS2" />
+                  <div class="range-readout"><span>Selected clarity</span><strong data-discrete-output="trilogyClarity"></strong></div>
+                  <input class="stone-size-range" type="range" min="0" max="5" step="1" value="1" data-discrete-range="trilogyClarity" data-range-values="SI1|VS2|VS1|VVS2|VVS1|FL" aria-label="Clarity slider" />
+                  <div class="range-scale"><span>SI1</span><span>FL</span></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="trilogyColour">Colour</label>
+                <div class="field-input">
+                  <input class="config-hidden" id="trilogyColour" type="hidden" value="F" />
+                  <div class="option-slider" data-option-slider="trilogyColour" aria-label="Diamond colour">
+                    <button class="option-pill" type="button" data-option-value="D" aria-pressed="false">D</button>
+                    <button class="option-pill" type="button" data-option-value="E" aria-pressed="false">E</button>
+                    <button class="option-pill" type="button" data-option-value="F" aria-pressed="false">F</button>
+                    <button class="option-pill" type="button" data-option-value="G" aria-pressed="false">G</button>
+                  </div>
+                </div>
+              </div>
+                </div>
+              </details>
+
+              <div class="field">
+                <label for="trilogyRingSize">Ring size</label>
+                <div class="field-input field-input--range">
+                  <input class="config-hidden" id="trilogyRingSize" type="hidden" value="" />
+                  <div class="range-readout"><span>Selected ring size</span><strong data-discrete-output="trilogyRingSize"></strong></div>
+                  <input class="stone-size-range" type="range" min="0" max="14" step="1" value="10" data-discrete-range="trilogyRingSize" data-range-values="J|J 1/2|K|K 1/2|L|L 1/2|M|M 1/2|N|N 1/2|O|O 1/2|P|P 1/2|Q" aria-label="Ring size slider" />
+                  <div class="range-scale"><span>J</span><span>Q</span></div>
+                </div>
+              </div>
+              <div class="field field--full lfx-engraving-field">
+                <label for="lfxEngraving">Complimentary engraving <span style="opacity:.7;font-weight:400">(optional)</span></label>
+                <div class="field-input">
+                  <input id="lfxEngraving" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="e.g. Always, 12.06.26" aria-describedby="lfxEngravingCount" style="width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.28);border-radius:6px;font:inherit" />
+                  <p id="lfxEngravingCount" class="signature-helper" style="margin:6px 0 0">0 / 20 characters</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="trilogy-summary">
+              <p class="trilogy-summary-label">Selected specification</p>
+              <p data-summary-output></p>
+            </div>
+
+            <div class="actions">
+              <a class="btn btn-primary trilogy-buy-btn" href="/account?start=design" data-config-link>
+                <span data-cta-price>Select options</span>
+              </a>
+              <p class="trilogy-sale-countdown" data-sale-note></p>
+            </div>
+
+            <div class="trilogy-terms">
+              <label class="trilogy-terms-check" for="trilogyTermsAccepted">
+                <input id="trilogyTermsAccepted" type="checkbox" />
+                <span class="trilogy-terms-copy">
+                  <span>I have read and agree to the LADFOX Terms &amp; Conditions.</span>
+                  <a href="/terms-and-conditions.html" target="_blank" rel="noopener">Read the full Terms &amp; Conditions</a>
+                </span>
+              </label>
+              <p class="trilogy-checkout-status" data-checkout-status role="status" aria-live="polite"></p>
+              <p>For international delivery, <a href="/contact-us.html">request a separate quote</a></p>
+              <p style="font-size:.75rem;opacity:.7;margin-top:-.4rem">Each ring is made to order, typically up to 5 weeks.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  <style>
+.lfx-reviews{max-width:1120px;margin:56px auto 0;padding:0 20px 24px;color:#fff}
+.lfx-reviews h2{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2rem);text-align:center}
+.lfx-reviews__sub{margin:0 0 22px;text-align:center;color:rgba(255,255,255,.65);font-size:.92rem}
+.lfx-reviews__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lfx-review{border:1px solid #292929;border-radius:18px;background:#0b0b0b;padding:20px}
+.lfx-review__stars{color:#d8c18c;letter-spacing:.12em;font-size:.95rem}
+.lfx-review p{margin:10px 0 14px;color:#ddd;line-height:1.6;font-size:.94rem}
+.lfx-review strong{display:block;font-size:.9rem}.lfx-review span{color:rgba(255,255,255,.6);font-size:.82rem}
+.lfx-reviews__more{margin:20px 0 0;text-align:center}.lfx-reviews__more a{color:#d8c18c}
+@media(max-width:820px){.lfx-reviews__grid{grid-template-columns:1fr}}
+</style>
+  <section class="lfx-reviews" aria-labelledby="lfxReviewsTitle">
+    <h2 id="lfxReviewsTitle">What our clients say</h2>
+    <p class="lfx-reviews__sub">Real feedback from LADFOX customers.</p>
+    <div class="lfx-reviews__grid">
+      <article class="lfx-review"><div class="lfx-review__stars" aria-label="5 star review">★★★★★</div><p>What stood out most was the attention to detail. The design was refined properly rather than rushed, and the advice around the centre stone and side stones made a huge difference. The ring felt special the moment I opened it, and my fiancée absolutely loves it.</p><strong>James</strong><span>Three stone engagement ring</span></article>
+      <article class="lfx-review"><div class="lfx-review__stars" aria-label="5 star review">★★★★★</div><p>From the start, the process felt calm and very personal. I had looked at a lot of engagement rings online and in shops, but this was the first time someone properly explained the difference between what looked good on paper and what would actually look good once made. The final ring is beautiful, balanced, and exactly what I hoped for.</p><strong>Charlotte</strong><span>Bespoke engagement ring</span></article>
+      <article class="lfx-review"><div class="lfx-review__stars" aria-label="5 star review">★★★★★</div><p>I appreciated how straightforward everything was. I did not know much about diamonds going into it, but the advice was clear without ever feeling pushy. The ring looked far better than the examples I had seen elsewhere, and the whole process felt much more considered than going into a typical jeweller.</p><strong>Ben</strong><span>Oval engagement ring</span></article>
+    </div>
+    <p class="lfx-reviews__more"><a href="/reviews.html">Read more reviews</a></p>
+  </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Legal information">
+    <div class="shell">
+      <p class="footer-meta">&copy; 2026 LADFOX Ltd Company No. 17071630. Registered office: 6 High Street, Maidenhead SL6 1QJ. Wokingham office: Broad Street, Wokingham RG40 1AS. All rights reserved. <a href="mailto:hello@ladfox.com">hello@ladfox.com</a></p>
+    </div>
+  <nav class="legal-links" aria-label="Legal information"><a href="privacy-policy.html">Privacy</a><a href="returns-cancellations.html">Returns &amp; cancellations</a><a href="company-information.html">Company information</a></nav>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const page = document.querySelector("[data-trilogy-page]");
+    if (!page) return;
+
+    const video = page.querySelector("[data-trilogy-video]");
+    const mediaStage = page.querySelector(".media-stage");
+    const videoDirectionButtons = Array.from(page.querySelectorAll("[data-video-direction]"));
+    const sliders = Array.from(page.querySelectorAll("[data-option-slider]"));
+    const sizeRanges = Array.from(page.querySelectorAll("[data-size-range]"));
+    const discreteRanges = Array.from(page.querySelectorAll("[data-discrete-range]"));
+    const summaryOutput = page.querySelector("[data-summary-output]");
+    const ctaPrice = page.querySelector("[data-cta-price]");
+    const saleNote = page.querySelector("[data-sale-note]");
+    const checkoutButton = page.querySelector("[data-config-link]");
+    const checkoutStatus = page.querySelector("[data-checkout-status]");
+    const termsAccepted = page.querySelector("#trilogyTermsAccepted");
+    const metalKaratField = page.querySelector("[data-metal-karat-field]");
+
+    const fields = {
+      metalBase: page.querySelector("#trilogyMetalBase"),
+      metalKarat: page.querySelector("#trilogyMetalKarat"),
+      metal: page.querySelector("#trilogyMetal"),
+      shape: page.querySelector("#trilogyShape"),
+      stoneSize: page.querySelector("#trilogyStoneSize"),
+      clarity: page.querySelector("#trilogyClarity"),
+      colour: page.querySelector("#trilogyColour"),
+      ringSize: page.querySelector("#trilogyRingSize")
+    };
+
+    const videos = [
+      { src: "Images/Trilogy.mp4", frame: "balanced" },
+      { src: "Images/Trilogy 2.mp4", frame: "top-cropped" }
+    ];
+    const termsStorageKey = "ladfox.trilogy.terms-accepted.v1";
+    let currentVideoIndex = 0;
+    let hasShownStoneSize = false;
+    let hasShownClarity = true;
+    let hasShownRingSize = false;
+
+    if (fields.metalBase) fields.metalBase.value = "";
+    if (fields.metalKarat) fields.metalKarat.value = "";
+    if (fields.metal) fields.metal.value = "";
+    if (metalKaratField) {
+      metalKaratField.hidden = true;
+      metalKaratField.style.display = "none";
+    }
+
+    const formatPrice = (value) => `\u00A3${Math.round(value).toLocaleString("en-GB")}`;
+
+    const formatCaratValue = (value) => {
+      const numeric = Number.parseFloat(value);
+      return Number.isFinite(numeric) ? `${numeric.toFixed(1)} ct` : "";
+    };
+
+    const parseRangeValues = (range) => (range.dataset.rangeValues || "").split("|").filter(Boolean);
+
+    const setVideoLoadedState = (isLoaded) => {
+      if (!video) return;
+      video.classList.toggle("is-loaded", isLoaded);
+      if (mediaStage) mediaStage.classList.toggle("is-video-loaded", isLoaded);
+    };
+
+    const ensureVideoPlayback = () => {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+      video.loop = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute("autoplay", "");
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "true");
+      video.removeAttribute("controls");
+      const play = () => {
+        const playResult = video.play();
+        if (playResult && typeof playResult.catch === "function") playResult.catch(() => {});
+      };
+      play();
+      window.requestAnimationFrame(play);
+    };
+
+    const applyVideo = (index) => {
+      if (!video || videos.length === 0) return;
+      currentVideoIndex = (index + videos.length) % videos.length;
+      const selectedVideo = videos[currentVideoIndex];
+      if (video.getAttribute("src") !== selectedVideo.src) {
+        setVideoLoadedState(false);
+        video.removeAttribute("poster");
+        video.src = selectedVideo.src;
+        video.load();
+      }
+      video.dataset.videoFrame = selectedVideo.frame || "default";
+      if (mediaStage) mediaStage.dataset.stageFrame = selectedVideo.frame || "default";
+      setVideoLoadedState(video.readyState >= 2);
+      ensureVideoPlayback();
+    };
+
+    const sizeMultiplier = (size) => {
+      if (size <= 1.0) return 1;
+      if (size <= 1.2) return 1.05;
+      if (size <= 1.5) return 1.12;
+      if (size <= 1.8) return 1.22;
+      if (size <= 2.2) return 1.339;
+      if (size <= 2.5) return 1.48;
+      if (size <= 3.0) return 1.68;
+      if (size <= 3.5) return 1.92;
+      if (size <= 4.0) return 2.2;
+      if (size <= 4.5) return 2.54;
+      if (size <= 5.0) return 2.9;
+      if (size <= 5.5) return 3.28;
+      return 3.68;
+    };
+
+    const clarityMultiplierMap = {
+      SI1: 1,
+      VS2: 1.03,
+      VS1: 1.06,
+      VVS2: 1.09,
+      VVS1: 1.12,
+      FL: 1.18
+    };
+
+    const colourAdjustmentMap = {
+      D: 0,
+      E: -60,
+      F: -120,
+      G: -220
+    };
+
+    const metalAdjustmentMap = {
+      "9k Yellow Gold": -370,
+      "14k Yellow Gold": -120,
+      "18k Yellow Gold": 0,
+      "9k White Gold": -370,
+      "14k White Gold": -40,
+      "18k White Gold": 80,
+      "9k Rose Gold": -370,
+      "14k Rose Gold": -40,
+      "18k Rose Gold": 80,
+      "Platinum": 220
+    };
+
+    const readSelections = () => ({
+      metal: fields.metal.value,
+      shape: fields.shape.value,
+      stone_size: fields.stoneSize.value,
+      clarity: fields.clarity.value,
+      colour: fields.colour.value,
+      ring_size: fields.ringSize.value
+    });
+
+    const readCheckoutSelections = () => ({
+      metal: fields.metal.value,
+      shape: fields.shape.value,
+      stoneSize: fields.stoneSize.value,
+      clarity: fields.clarity.value,
+      colour: fields.colour.value,
+      ringSize: fields.ringSize.value
+    });
+
+    const createRequestId = () => {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+      return `lfx_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 14)}`;
+    };
+
+    const syncMetalTheme = () => {
+      const karatSlider = page.querySelector('[data-option-slider="trilogyMetalKarat"]');
+      if (!karatSlider) return;
+      const themeMap = {
+        Gold: "option-pill--yellow-gold",
+        "White Gold": "option-pill--white-gold",
+        "Rose Gold": "option-pill--rose-gold"
+      };
+      const themeClass = themeMap[fields.metalBase.value] || "option-pill--yellow-gold";
+      karatSlider.querySelectorAll("[data-option-value]").forEach((option) => {
+        option.classList.remove("option-pill--yellow-gold", "option-pill--white-gold", "option-pill--rose-gold");
+        option.classList.add(themeClass);
+      });
+    };
+
+    const updateMetalValue = () => {
+      const base = fields.metalBase.value || "";
+      const karat = fields.metalKarat.value || "";
+      const needsKarat = base === "Gold" || base === "White Gold" || base === "Rose Gold";
+
+      if (metalKaratField) {
+        metalKaratField.hidden = !needsKarat;
+        metalKaratField.style.display = needsKarat ? "" : "none";
+      }
+
+      if (base === "Platinum" || !base) {
+        fields.metalKarat.value = "";
+      }
+
+      if (needsKarat && karat) {
+        const metalName = base === "Gold" ? "Yellow Gold" : base;
+        fields.metal.value = `${karat} ${metalName}`;
+      } else if (base === "Platinum") {
+        fields.metal.value = "Platinum";
+      } else {
+        fields.metal.value = "";
+      }
+
+      syncMetalTheme();
+    };
+
+    const setCheckoutState = (message, isError = false) => {
+      if (!checkoutStatus) return;
+      checkoutStatus.textContent = message;
+      checkoutStatus.classList.toggle("is-error", isError);
+    };
+
+    const hasRequiredSelections = () => Boolean(
+      fields.metal.value &&
+      fields.stoneSize.value &&
+      fields.clarity.value &&
+      fields.colour.value &&
+      fields.ringSize.value
+    );
+
+    const updateCheckoutAvailability = () => {
+      if (!checkoutButton) return;
+      const canCheckout = hasRequiredSelections() && (!termsAccepted || termsAccepted.checked);
+      checkoutButton.setAttribute("aria-disabled", String(!canCheckout));
+      checkoutButton.style.pointerEvents = canCheckout ? "" : "none";
+      checkoutButton.style.opacity = canCheckout ? "" : ".6";
+    };
+
+    const syncSliderState = () => {
+      sliders.forEach((slider) => {
+        const input = document.getElementById(slider.dataset.optionSlider || "");
+        if (!input) return;
+        slider.querySelectorAll("[data-option-value]").forEach((option) => {
+          const isActive = option.dataset.optionValue === input.value;
+          option.classList.toggle("is-active", isActive);
+          option.setAttribute("aria-pressed", String(isActive));
+        });
+      });
+    };
+
+    const syncSizeRanges = () => {
+      sizeRanges.forEach((range) => {
+        const targetId = range.dataset.sizeRange;
+        const output = page.querySelector(`[data-size-output="${targetId}"]`);
+        const input = document.getElementById(targetId || "");
+        if (!output || !input) return;
+        const value = formatCaratValue(range.value);
+        const shouldShow = targetId === "trilogyStoneSize" ? hasShownStoneSize : true;
+        output.textContent = shouldShow ? value : "";
+        input.value = shouldShow ? value : "";
+        range.setAttribute("aria-valuetext", shouldShow ? value : "");
+      });
+    };
+
+    const syncDiscreteRanges = () => {
+      discreteRanges.forEach((range) => {
+        const targetId = range.dataset.discreteRange;
+        const values = parseRangeValues(range);
+        const output = page.querySelector(`[data-discrete-output="${targetId}"]`);
+        const input = document.getElementById(targetId || "");
+        if (!output || !input || values.length === 0) return;
+        const parsedIndex = Number.parseInt(range.value, 10);
+        const index = Math.max(0, Math.min(values.length - 1, Number.isFinite(parsedIndex) ? parsedIndex : 0));
+        const value = values[index];
+        const shouldShow = targetId === "trilogyClarity"
+          ? hasShownClarity
+          : targetId === "trilogyRingSize"
+            ? hasShownRingSize
+            : true;
+        output.textContent = shouldShow ? value : "";
+        input.value = shouldShow ? value : "";
+        range.setAttribute("aria-valuetext", shouldShow ? value : "");
+      });
+    };
+
+    const updateSummary = () => {
+      if (!summaryOutput) return;
+      const selections = [
+        fields.metal.value,
+        fields.stoneSize.value ? `${fields.stoneSize.value} round lab-grown diamond` : "",
+        fields.colour.value ? `${fields.colour.value} colour` : "",
+        fields.clarity.value ? `${fields.clarity.value} clarity` : "",
+        fields.ringSize.value ? `UK size ${fields.ringSize.value}` : ""
+      ].filter(Boolean);
+
+      if (selections.length === 0) {
+        summaryOutput.textContent = "";
+        return;
+      }
+
+      summaryOutput.textContent = selections.join(" • ");
+    };
+
+    const updatePrice = () => {
+      if (!hasRequiredSelections()) {
+        if (ctaPrice) ctaPrice.textContent = "Select options";
+        return;
+      }
+      const sizeValue = Number.parseFloat(fields.stoneSize.value);
+      const clarity = fields.clarity.value || "SI1";
+      const colour = fields.colour.value || "D";
+      const metal = fields.metal.value || "18k Yellow Gold";
+      const basePrice = 1999;
+      const price = (basePrice * sizeMultiplier(sizeValue) * (clarityMultiplierMap[clarity] || 1))
+        + (colourAdjustmentMap[colour] || 0)
+        + (metalAdjustmentMap[metal] || 0);
+
+      const salePrice = Math.max(1999, Math.round(price));
+      const wasPrice = Math.ceil((salePrice * 1.25 + 1) / 10) * 10 - 1;
+
+      if (ctaPrice) ctaPrice.textContent = formatPrice(salePrice);
+      if (saleNote) saleNote.innerHTML = "Sale price <s>" + formatPrice(wasPrice) + "</s> \u2013 ends midnight Sunday (UK)";
+    };
+
+    const beginCheckout = async (event) => {
+      if (event) event.preventDefault();
+      if (!checkoutButton) return;
+      if (!hasRequiredSelections()) {
+        setCheckoutState("Please complete the ring specification before checkout.", true);
+        updateCheckoutAvailability();
+        return;
+      }
+      if (termsAccepted && !termsAccepted.checked) {
+        setCheckoutState("Please accept the Terms & Conditions before checkout.", true);
+        updateCheckoutAvailability();
+        return;
+      }
+
+      setCheckoutState("");
+      checkoutButton.setAttribute("aria-busy", "true");
+      checkoutButton.style.pointerEvents = "none";
+      if (ctaPrice) ctaPrice.textContent = "Opening secure checkout...";
+
+      try {
+        const response = await fetch("/.netlify/functions/create-trilogy-checkout-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            requestId: createRequestId(),
+            selections: readCheckoutSelections()
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.url) throw new Error(result.error || "Secure checkout could not be started.");
+        window.location.assign(result.url);
+      } catch (error) {
+        refresh();
+        setCheckoutState(error instanceof Error ? error.message : "Secure checkout could not be started.", true);
+        checkoutButton.removeAttribute("aria-busy");
+        updateCheckoutAvailability();
+      }
+    };
+
+    const refresh = () => {
+      updateMetalValue();
+      syncSliderState();
+      updateSummary();
+      updatePrice();
+    };
+
+    sliders.forEach((slider) => {
+      const input = document.getElementById(slider.dataset.optionSlider || "");
+      if (!input) return;
+      slider.querySelectorAll("[data-option-value]").forEach((option) => {
+        option.addEventListener("click", () => {
+          const nextValue = option.dataset.optionValue || "";
+          const isMetalBase = input.id === "trilogyMetalBase";
+          const previousBase = isMetalBase ? input.value : "";
+
+          if (isMetalBase && previousBase !== nextValue) {
+            fields.metalKarat.value = "";
+          }
+
+          input.value = nextValue;
+          refresh();
+        });
+      });
+    });
+
+    sizeRanges.forEach((range) => {
+      range.addEventListener("input", () => {
+        if (range.dataset.sizeRange === "trilogyStoneSize") hasShownStoneSize = true;
+        syncSizeRanges();
+        refresh();
+      });
+    });
+
+    discreteRanges.forEach((range) => {
+      range.addEventListener("input", () => {
+        if (range.dataset.discreteRange === "trilogyClarity") hasShownClarity = true;
+        if (range.dataset.discreteRange === "trilogyRingSize") hasShownRingSize = true;
+        syncDiscreteRanges();
+        refresh();
+      });
+    });
+
+    videoDirectionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = Number.parseInt(button.dataset.videoDirection || "0", 10);
+        applyVideo(currentVideoIndex + direction);
+      });
+    });
+
+    if (video) {
+      video.addEventListener("loadstart", () => setVideoLoadedState(false));
+      video.addEventListener("loadedmetadata", ensureVideoPlayback);
+      video.addEventListener("loadeddata", () => {
+        setVideoLoadedState(true);
+        ensureVideoPlayback();
+      });
+      video.addEventListener("canplay", () => {
+        setVideoLoadedState(true);
+        ensureVideoPlayback();
+      });
+      video.addEventListener("error", () => setVideoLoadedState(false));
+      video.addEventListener("pause", ensureVideoPlayback);
+      video.addEventListener("volumechange", ensureVideoPlayback);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) ensureVideoPlayback();
+    });
+    window.addEventListener("pageshow", ensureVideoPlayback);
+
+    if (checkoutButton) checkoutButton.addEventListener("click", beginCheckout);
+    if (termsAccepted) {
+      try {
+        termsAccepted.checked = window.localStorage.getItem(termsStorageKey) === "true";
+      } catch (error) {
+        termsAccepted.checked = false;
+      }
+      termsAccepted.addEventListener("change", () => {
+        try {
+          window.localStorage.setItem(termsStorageKey, String(termsAccepted.checked));
+        } catch (error) {
+          // Checkout still works if browser storage is unavailable.
+        }
+        if (termsAccepted.checked) setCheckoutState("");
+        updateCheckoutAvailability();
+      });
+    }
+
+    syncSizeRanges();
+    syncDiscreteRanges();
+    applyVideo(0);
+    refresh();
+    updateCheckoutAvailability();
+    if (new URLSearchParams(window.location.search).get("checkout") === "cancelled") {
+      setCheckoutState("Checkout was cancelled. Your ring selections have been kept.");
+    }
+  }());
+  </script>
+  <script src="assets/video-autoplay.js" defer></script>
+  <script src="assets/privacy-controls.js?v=20261031-1" defer></script>
+<script src="/assets/lfx-capture.js" defer></script>
+<style>
+  [data-option-slider$="MetalKarat"]{display:none!important}
+  [data-karat-field],[data-metal-karat-field]{display:none!important}
+  .lfx-purity-row{display:flex;gap:10px;flex-wrap:wrap}
+  .lfx-purity-btn{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:#0b0b0b;color:#fff;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;touch-action:manipulation}
+  .lfx-purity-btn[aria-pressed="true"]{background:#ece3cf;color:#111;border-color:#f1e0b4}
+  .lfx-purity-btn:focus-visible{outline:2px solid #c8ccd4;outline-offset:2px}
+</style>
+<script>
+(function(){
+  /* Gold purity: round buttons shown with the diamond specification, mirroring the hidden original control */
+  var slider=document.querySelector('[data-option-slider$="MetalKarat"]');if(!slider)return;
+  var input=document.getElementById(slider.getAttribute('data-option-slider'));if(!input)return;
+  var origField=slider.closest('.field');
+  var wrap=document.createElement('div');wrap.className='field field--full lfx-purity-field';
+  var lab=document.createElement('label');lab.textContent='Gold purity';wrap.appendChild(lab);
+  var row=document.createElement('div');row.className='lfx-purity-row';row.setAttribute('role','group');row.setAttribute('aria-label','Gold purity');wrap.appendChild(row);
+  function pill(v){return slider.querySelector('[data-option-value="'+v+'"]')}
+  [['9k','9k'],['14k','14k'],['18k','18k']].forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='lfx-purity-btn';b.dataset.v=o[0];b.textContent=o[1];b.setAttribute('aria-label',o[1]+' gold');
+    b.addEventListener('click',function(){var p=pill(o[0]);if(p)p.click();setTimeout(sync,0)});row.appendChild(b);
+  });
+  var spec=document.querySelector('[data-diamond-specification]');
+  var specFields=spec&&spec.querySelector('.diamond-specification-fields');
+  var note=spec&&spec.querySelector('.diamond-specification-note');
+  function place(){
+    if(!spec||!spec.parentNode){if(!wrap.parentNode&&origField&&origField.parentNode)origField.parentNode.insertBefore(wrap,origField.nextSibling);return}
+    if(spec.hidden){if(wrap.parentNode!==spec.parentNode||wrap.nextSibling!==spec)spec.parentNode.insertBefore(wrap,spec)}
+    else if(specFields&&wrap.parentNode!==specFields)specFields.insertBefore(wrap,specFields.firstChild);
+  }
+  function fixNote(visible){
+    if(!note)return;var mm=note.textContent.match(/[A-Z]+ colour \u00b7 [A-Z0-9]+ clarity/);var base=mm?mm[0]:'';
+    var cfld=document.querySelector('[data-colour-field]');var gem=!!(cfld&&cfld.hidden);
+    base=base.replace(/ included as standard| \(your selection\)/,'');
+    var sq=document.querySelector('input[id$="StoneSize"]');var sz=(sq&&sq.value)?sq.value.trim():'';
+    var gq=document.querySelector('input[id$="Gemstone"]');var gv=(gem&&gq&&gq.value)?gq.value.replace(' - ',' '):'';
+    var parts=[];
+    if(visible&&input.value)parts.push(input.value+' gold');
+    if(sz)parts.push(sz);
+    var shq=document.querySelector('input[id$="Shape"]');var shv=(shq&&shq.value)?shq.value.trim():'';if(shv)parts.push(shv.toLowerCase());
+    if(gem){parts.push(gv||'choose a gemstone colour')}else if(base)parts.push(base);
+    var want=parts.join(' \u00b7 ');
+    if(note.textContent!==want)note.textContent=want;
+  }
+  if(note&&window.MutationObserver)new MutationObserver(function(){fixNote(!wrap.hidden)}).observe(note,{childList:true,characterData:true,subtree:true});
+  function sync(){
+    var visible=!origField||(!origField.hidden&&origField.style.display!=='none');
+    wrap.hidden=!visible;place();fixNote(visible);
+    if(visible&&!input.value){var p=pill('18k');if(p)p.click();return}
+    row.querySelectorAll('.lfx-purity-btn').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===input.value))});
+  }
+  setInterval(sync,250);document.addEventListener('click',function(){setTimeout(sync,0)});sync();
+})();
+</script>
+<script>
+(function(){
+  /* Information (i) buttons with pop-out explainers */
+  var INFO={
+    'gold purity':{t:'Gold purity',h:'<p>Purity is how much of the metal is pure gold, measured in karats out of 24.</p><ul><li><strong>9k</strong> is 37.5% gold: the most affordable and the hardest wearing.</li><li><strong>14k</strong> is 58.5% gold: a balance of colour, strength and price.</li><li><strong>18k</strong> is 75% gold: a richer colour and a higher price, slightly softer.</li></ul><p>The rest of the metal is alloyed to give yellow, white or rose gold and to add strength.</p>'},
+    'diamond colour':{t:'Diamond colour',h:'<p>Colour is graded from D (completely colourless) downwards.</p><ul><li><strong>D, E, F</strong>: colourless, the whitest and most expensive.</li><li><strong>G, H</strong>: near colourless. A trace of warmth that is very hard to see once the diamond is set.</li></ul><p>A higher grade costs more. Many people choose F or G for a very white look at a sensible price.</p>'},
+    'diamond clarity':{t:'Diamond clarity',h:'<p>Clarity describes the tiny natural characteristics inside a diamond.</p><ul><li><strong>VS2, VS1</strong>: very slightly included. Usually not visible to the naked eye.</li><li><strong>VVS2, VVS1</strong>: very, very slightly included. Very hard to see even under magnification.</li><li><strong>IF</strong>: internally flawless. <strong>FL</strong>: flawless, the rarest grade.</li></ul><p>Higher grades are rarer and cost more, but the difference is mostly seen only under magnification.</p>'}
+  };
+  var st=document.createElement('style');st.textContent=
+    '.lfx-info-label{display:flex!important;align-items:center;gap:10px}'+
+    '.lfx-info-btn{width:22px;height:22px;min-width:22px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:italic 700 .8rem/1 Georgia,serif;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}'+
+    '.lfx-info-btn[aria-expanded="true"]{background:#ece3cf;color:#111;border-color:#f1e0b4}'+
+    '.lfx-info-btn:focus-visible{outline:2px solid #c8ccd4;outline-offset:2px}'+
+    '.lfx-info-box{grid-column:1/-1;margin:8px 0 12px;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#0d0d0d;color:rgba(255,255,255,.88);font-size:.88rem;line-height:1.5}'+
+    '.lfx-info-box[hidden]{display:none}.lfx-info-box h4{margin:0 0 6px;font-size:.95rem;color:#fff}.lfx-info-box p{margin:0 0 8px}.lfx-info-box ul{margin:0 0 8px;padding-left:18px}.lfx-info-box li{margin:0 0 4px}';
+  document.head.appendChild(st);
+  var uid=0;
+  function closeAll(except){document.querySelectorAll('.lfx-info-box').forEach(function(b){if(b!==except){b.hidden=true;var o=document.querySelector('[aria-controls="'+b.id+'"]');if(o)o.setAttribute('aria-expanded','false')}})}
+  function add(label){
+    if(label.querySelector('.lfx-info-btn'))return;
+    var key=(label.firstChild&&label.firstChild.nodeType===3?label.firstChild.textContent:label.textContent).trim().toLowerCase();
+    var d=INFO[key];if(!d)return;
+    var id='lfxInfo'+(++uid);
+    var box=document.createElement('div');box.className='lfx-info-box';box.id=id;box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label',d.t+' explained');
+    box.innerHTML='<h4>'+d.t+'</h4>'+d.h;
+    var b=document.createElement('button');b.type='button';b.className='lfx-info-btn';b.textContent='i';b.setAttribute('aria-label','About '+d.t.toLowerCase());b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var open=box.hidden;closeAll(open?box:null);box.hidden=!open;b.setAttribute('aria-expanded',String(open))});
+    label.classList.add('lfx-info-label');label.appendChild(b);
+    var nx=label.nextElementSibling;if(nx&&nx.classList.contains('lfx-info-box'))nx.remove();
+    label.insertAdjacentElement('afterend',box);
+  }
+  function scan(){document.querySelectorAll('.field > label, .field label').forEach(add)}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
+  document.addEventListener('click',function(e){if(!e.target.closest('.lfx-info-box,.lfx-info-btn'))closeAll(null)});
+  setInterval(scan,1000);scan();
+})();
+</script>
+<script>
+/* Complimentary engraving: limited text box, sent with the checkout request */
+(function(){
+  var el=document.getElementById('lfxEngraving'),ct=document.getElementById('lfxEngravingCount');
+  if(!el)return;
+  var BAD=/[^A-Za-z0-9 &.,'\u2019\-\/]/g;
+  function clean(v){return String(v||'').replace(BAD,'').replace(/\s+/g,' ').slice(0,20)}
+  el.addEventListener('input',function(){var c=clean(el.value.replace(/^\s+/,''));if(c!==el.value)el.value=c;ct.textContent=c.length+' / 20 characters'});
+  var of=window.fetch;
+  window.fetch=function(u,o){
+    try{if(typeof u==='string'&&/create(-trilogy)?-checkout-session/.test(u)&&o&&typeof o.body==='string'){var b=JSON.parse(o.body);b.engraving=clean(el.value).trim();o=Object.assign({},o,{body:JSON.stringify(b)})}}catch(e){}
+    return of.call(this,u,o)
+  };
+})();
+</script>
+<style>
+/* Consistent compact buttons on phones across all three product pages */
+@media(max-width:600px){
+  .signature-page [data-option-slider="signatureMetalBase"],.trilogy-config-page [data-option-slider="trilogyMetalBase"]{gap:8px!important}
+  .signature-page .option-pill:not(.option-pill--gem),.trilogy-config-page .option-pill:not(.option-pill--gem):not(.trilogy-video-arrow){min-height:44px!important;font-size:.9rem!important;padding:8px 10px!important;white-space:nowrap!important;line-height:1.15!important}
+  .signature-page [data-option-slider="signatureMetalBase"] .option-pill,.trilogy-config-page [data-option-slider="trilogyMetalBase"] .option-pill{min-height:44px!important;font-size:.9rem!important;padding:0 10px!important}
+  .signature-page .field label,.trilogy-config-page .field label{font-size:.95rem!important}
+  .signature-page .product-form-grid,.signature-page .option-slider,.trilogy-config-page .option-slider{gap:8px!important}
+}
+</style>
+  <script src="/scroll-reveal.js" defer></script>
+<a class="quick-message-bubble" id="quickMessageToggle" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"></a>
+<script>document.getElementById("quickMessageToggle").addEventListener("click",function(){try{if(window.gtag){gtag("event","whatsapp_click",{link_url:"wa.me"});}}catch(e){}});</script>
+</body>
+</html>

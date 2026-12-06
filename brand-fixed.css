@@ -1,0 +1,45 @@
+/* LADFOX logo + tagline: same top-left position and size on every page, desktop and mobile */
+.lfx-pin{position:absolute!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;transform:none!important;z-index:60;display:block!important;line-height:0;width:150px!important;max-width:none!important}
+.lfx-pin img{width:150px!important;height:auto!important;max-width:none!important;aspect-ratio:auto!important;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.32))}
+.lfx-pin-tag{position:absolute!important;top:90px!important;left:12px!important;margin:0!important;padding:0 0 0 6px!important;display:flex!important;align-items:center;gap:10px;white-space:nowrap;font-size:.68rem;font-weight:800;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:#fff!important;text-align:left;z-index:60;width:auto!important;max-width:none!important}
+.lfx-pin-tag::before{content:"";width:30px;height:1px;background:rgba(255,255,255,.72);flex:0 0 auto}
+.lfx-pin-host{min-height:116px!important}
+@media (min-width:901px){.lfx-pin,.lfx-pin-tag{left:max(16px,calc(50% - 600px))!important}}
+/* Logo top-left, smaller, tagline tight underneath (home-style pages) */
+.topbar .brand-block{justify-items:start!important;width:auto}
+.topbar .brand-block .brand-logo{width:150px!important;margin:0}
+.topbar .brand-block .lfx-tag{margin-top:-20px!important}
+
+/* Smaller logo and tagline on mobile */
+@media (max-width:900px){
+  .lfx-pin,.lfx-pin img{width:110px!important}
+  .lfx-pin-tag{top:78px!important;font-size:.56rem!important;letter-spacing:.12em!important;gap:8px!important}
+  .lfx-pin-tag::before{width:22px}
+  .lfx-pin-host{min-height:102px!important}
+  .topbar .brand-block .brand-logo{width:110px!important}
+  .topbar .brand-block .lfx-tag{font-size:.56rem!important;letter-spacing:.12em!important;gap:8px!important;margin-top:-14px!important}
+  .topbar .brand-block .lfx-tag::before{width:22px!important}
+}
+@media (max-width:900px){.menu-toggle{display:none!important}}
+@media (max-width:900px){.topbar .brand-block{position:relative;top:-18px}}
+@media (max-width:720px){.hero h1 .hero-heading-line{font-size:23px!important;line-height:1.2!important}.hero h1 .hero-kicker{font-size:10.5px!important}}
+@media (min-width:721px){.hero h1 .hero-heading-line{font-size:clamp(34px,3.6vw,50px)!important;line-height:1.12!important}.hero h1 .hero-kicker{font-size:clamp(16px,1.6vw,22px)!important}}
+@media (min-width:721px){.hero h1{line-height:1.12!important}.hero h1 .hero-kicker{margin-bottom:6px}}
+@media (min-width:721px){main .hero .hero-visual .home-start-actions{margin-top:48px!important}}
+@media (max-width:720px){main .hero .hero-visual .home-start-actions{justify-content:center!important}main .hero .hero-visual .home-start-actions #ringDesignerLink{flex:0 0 auto!important;width:220px!important;min-width:0!important;max-width:220px!important}}
+
+/* Google reviews badge: same top-right spot on every page */
+.lfx-pin-review{position:absolute!important;top:10px!important;right:12px!important;left:auto!important;bottom:auto!important;margin:0!important;width:100px!important;z-index:60;display:block!important;line-height:0}
+.lfx-pin-review img{width:100px!important;height:auto!important;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.24))}
+@media (min-width:901px){.lfx-pin-review{right:max(16px,calc(50% - 600px))!important;width:124px!important}.lfx-pin-review img{width:124px!important}}
+/* Sign out button: right-hand side, under the Google badge */
+.top #logout{position:absolute!important;top:84px!important;right:12px!important;left:auto!important;margin:0!important;z-index:61;padding:7px 14px!important;font-size:.8rem!important}
+@media (min-width:901px){.top #logout{right:max(16px,calc(50% - 600px))!important;top:100px!important}}
+
+/* Smaller "Prefer WhatsApp?" toggle on mobile */
+@media (max-width:700px){#rq-email-toggle{font-size:.72rem!important;padding:6px 12px!important;min-height:0!important;line-height:1.2!important}}
+
+/* Softer, low-pressure buttons beside "Create My Ring" */
+.btn.btn-soft{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;opacity:.9}
+.btn.btn-soft:hover,.btn.btn-soft:focus-visible{background:rgba(255,255,255,.1)!important;opacity:1;border-color:#fff!important}
+@media (max-width:720px){main .hero .hero-visual .home-start-actions .btn-soft{flex:0 0 auto!important;width:220px!important;min-width:0!important}}

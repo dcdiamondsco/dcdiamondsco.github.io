@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google tag (gtag.js) -->
+  
+  
+<title>Found Your Dream Ring? Let LADFOX Beat the Price</title>
+
+  <meta name="description" content="Found your dream ring but not the price? Send LADFOX the quote for a careful like-for-like comparison and a more competitive private price where possible." />
+  <link rel="canonical" href="https://ladfox.com/price-beater" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/Images/Logo%20Inverted.png" />
+  <link rel="apple-touch-icon" href="/Images/Logo%20Inverted.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Found Your Dream Ring? Let LADFOX Beat the Price" />
+  <meta property="og:description" content="Share the ring or diamond quote with LADFOX for a careful like-for-like comparison." />
+  <meta property="og:url" content="https://ladfox.com/price-beater" />
+  <meta property="og:image" content="https://ladfox.com/Images/comparison.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Found Your Dream Ring? Let LADFOX Beat the Price" />
+  <meta name="twitter:description" content="Share the ring or diamond quote with LADFOX for a careful like-for-like comparison." />
+  <meta name="twitter:image" content="https://ladfox.com/Images/comparison.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="scroll-reveal.css" />
+
+  <style>
+
+    html{
+      background:#000;
+      overscroll-behavior-y:none;
+    }
+
+    body{
+      font-family:'Georgia', serif;
+      margin:0;
+      padding:0;
+      background:#000;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    header{
+      text-align:center;
+      padding:20px 0 10px;
+      position:relative;
+    }
+    .brand-lockup{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      justify-content:center;
+    }
+    .brand-logo{
+      max-width:200px;
+      display:block;
+      margin:0 auto;
+    }
+    .brand-review-link{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:absolute;
+      top:20px;
+      right:0;
+    }
+    .brand-review-badge{
+      width:138px;
+      display:block;
+    }
+
+    .form-section{
+      flex:1;
+      background:transparent;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .step-form{
+      width:100%;
+      max-width:460px;
+      background:#0b0b0b;
+      padding:30px;
+      border-radius:10px;
+      text-align:center;
+      position:relative;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 12px 30px rgba(0,0,0,.28);
+    }
+
+    .step-form label{
+      display:block;
+      margin-bottom:10px;
+      font-weight:600;
+      text-align:left;
+      color:#fff;
+    }
+
+    .step-form input,
+    .step-form select,
+    .step-form textarea{
+      width:100%;
+      padding:14px;
+      margin-bottom:18px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:8px;
+      font-size:1em;
+      background:#111;
+      color:#fff;
+      font-family:inherit;
+      box-sizing:border-box;
+    }
+
+    .step-form textarea{
+      min-height:120px;
+      resize:vertical;
+    }
+
+    .step-form button{
+      background:#000;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      transition:background .3s ease;
+      padding:14px;
+      font-size:1em;
+      width:100%;
+      border-radius:8px;
+    }
+    .step-form button:hover{ background:#333; }
+
+    .hint{
+      font-size:.92em;
+      opacity:.85;
+      margin:-8px 0 16px;
+      text-align:left;
+      line-height:1.35;
+    }
+
+    .thank-you{
+      display:none;
+      font-size:1.05em;
+      line-height:1.5;
+      margin-top:12px;
+    }
+
+    .site-footer{
+      padding:26px 20px 44px;
+      border-top:1px solid rgba(255,255,255,.08);
+      text-align:center;
+    }
+
+    .footer-meta{
+      margin:0;
+      color:rgba(255,255,255,.72);
+      font-size:clamp(.76rem, 2.2vw, .94rem);
+      line-height:1.65;
+    }
+
+    .footer-meta a{
+      color:#fff;
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+
+    .status{
+      display:none;
+      margin-top:10px;
+      font-size:.95em;
+      text-align:center;
+    }
+    .status.show{ display:block; }
+    .status.ok{ color:#116611; }
+    .status.bad{ color:#b00020; }
+
+    .file-note{
+      font-size:.9em;
+      opacity:.85;
+      margin-top:-10px;
+      margin-bottom:16px;
+      text-align:left;
+      line-height:1.35;
+    }
+
+    .subtle{
+      font-size:.9em;
+      opacity:.75;
+      text-align:left;
+    }
+
+    @media (max-width:700px){
+      .brand-logo{
+        max-width:220px;
+      }
+      .brand-review-badge{
+        width:min(118px, 38vw);
+      }
+
+      .brand-review-link{
+        position:static;
+      }
+    }
+    .price-beater-intro{margin:0 0 26px;text-align:left}
+    .price-beater-intro .eyebrow{margin:0 0 10px;color:#d7d9de;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .price-beater-intro h1{margin:0 0 14px;font-size:clamp(2rem,6vw,3.4rem);line-height:1.02}
+    .price-beater-intro p{margin:0;color:rgba(255,255,255,.74);line-height:1.65}
+    .price-beater-intro p + p{margin-top:12px}
+    .price-beater-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.price-beater-actions a{padding:10px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;text-decoration:none;font-size:.86rem}.price-beater-actions a:hover,.price-beater-actions a:focus-visible{border-color:rgba(214,194,154,.65)}
+'
+    /* Wokingham-style layout */
+    header.shell{position:absolute!important;top:0;left:0;right:0;width:auto!important;margin:0!important;display:block}
+    .wk .step-form{box-sizing:border-box}
+    .site-footer .shell{text-align:center}
+    .footer-links{display:flex;justify-content:center;gap:12px 18px;flex-wrap:wrap;margin:0 0 12px}
+    .footer-links a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .footer-legal{text-align:center}
+    html,body{overflow-x:hidden}
+    header.shell{position:absolute;top:0;left:0;right:0;z-index:5;padding:20px 16px 10px}
+    main.wk{max-width:1120px;margin:0 auto;width:100%;padding:0 16px;box-sizing:border-box}
+    .wk h1,.wk h2,.wk h3{font-family:"Syne",sans-serif;line-height:1.08;margin:0}
+    .wk-hero{position:relative;display:grid;gap:18px;width:100vw;margin-left:calc(50% - 50vw);padding:190px max(16px,calc(50vw - 560px)) 80px;background:radial-gradient(ellipse at 70% 30%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%),linear-gradient(to bottom,#1a1a1a 0%,#0c0c0c 100%);box-sizing:border-box}
+    .wk-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:160px;background:linear-gradient(to bottom,rgba(12,12,12,0),#0c0c0c);pointer-events:none}
+    .wk-hero>*{position:relative;z-index:1}
+    .wk-eyebrow{margin:0;color:#d7d9de;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .wk-hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+    .wk-lead{color:rgba(255,255,255,.76);line-height:1.75;margin:0;max-width:60ch;font-size:1.05rem}
+    .wk-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .wk-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;font-size:.85rem;line-height:1.2;border-radius:999px;font-weight:700;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none}
+    .wk-btn.primary{background:#fff;color:#000;border-color:#fff}
+    .wk-sec{margin-top:54px}
+    .wk-sec>h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+    .wk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;padding:0;list-style:none;counter-reset:s}
+    .wk-steps li{counter-increment:s}
+    .wk-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;font-weight:800;margin-bottom:12px}
+    .wk-steps strong{display:block;margin-bottom:6px;font-family:"Syne",sans-serif;font-size:1.15rem}
+    .wk-steps span{color:rgba(255,255,255,.72);line-height:1.6;font-size:.95rem}
+    .wk .form-section{padding:0;display:block}
+    .wk .step-form{max-width:560px;margin:0 auto;background:rgba(255,255,255,.05);border-radius:28px;text-align:left;padding:30px}
+    .wk .step-form button{background:#fff;color:#000;font-weight:700;border-radius:999px}
+    .wk .step-form button:hover{background:#ddd}
+    .wk .step-form input,.wk .step-form select,.wk .step-form textarea{border-radius:14px}
+    .wk-final{margin-top:54px;text-align:center;padding:30px 22px 10px}
+    .wk-final h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+    .wk-final p{color:rgba(255,255,255,.76);max-width:56ch;margin:12px auto 0;line-height:1.7}
+    .wk-final .wk-cta{justify-content:center}
+    @media(max-width:860px){.wk-hero{padding:150px 16px 60px}.wk-steps{grid-template-columns:1fr}}
+    @media(max-width:720px){.wk-hero{padding-top:130px}.wk-hero h1{font-size:2.3rem}.wk-btn{padding:6px 12px;font-size:.72rem;font-weight:600}header.shell .brand-review-link{position:absolute;top:20px;right:16px}header.shell .brand-review-badge{width:78px}header.shell .brand-logo{width:min(190px,52vw)}}
+  </style>
+  <link rel="stylesheet" href="whatsapp-float.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "JewelryStore",
+      "@id": "https://ladfox.com/#business",
+      "name": "LADFOX",
+      "url": "https://ladfox.com/",
+      "logo": "https://ladfox.com/Images/ladfox-logo.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ladfox.com/#website",
+      "url": "https://ladfox.com/",
+      "name": "LADFOX",
+      "publisher": {
+        "@id": "https://ladfox.com/#business"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ladfox.com/price-beater#webpage",
+      "url": "https://ladfox.com/price-beater",
+      "name": "Found Your Dream Ring? Let LADFOX Beat the Price",
+      "description": "Send Ladfox a jewellery or diamond quote for a like-for-like price match. Share the details and get a clearer private comparison.",
+      "isPartOf": {
+        "@id": "https://ladfox.com/#website"
+      },
+      "about": {
+        "@id": "https://ladfox.com/#business"
+      },
+      "publisher": {
+        "@id": "https://ladfox.com/#business"
+      },
+      "mainEntity": {
+        "@id": "https://ladfox.com/price-beater#price-match-service"
+      },
+      "breadcrumb": {
+        "@id": "https://ladfox.com/price-beater#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ladfox.com/price-beater#price-match-service",
+      "name": "Diamond and jewellery price match",
+      "url": "https://ladfox.com/price-beater",
+      "description": "A private, like-for-like price match and comparison service for jewellery and diamond quotes.",
+      "provider": {
+        "@id": "https://ladfox.com/#business"
+      },
+      "serviceType": "Price match service"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ladfox.com/price-beater#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ladfox.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Price Beater",
+          "item": "https://ladfox.com/price-beater"
+        }
+      ]
+    }
+
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="assets/site-common.css" />
+  <link rel="stylesheet" href="assets/privacy-controls.css?v=20261020-2" />
+<link rel="stylesheet" href="/assets/lfx-polish.css" />
+<link rel="stylesheet" href="/wa-logo.css">
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script></head>
+
+<body>
+  <a class="site-skip-link" href="#main-content">Skip to content</a>
+
+  <header class="shell">
+    <div class="brand-lockup">
+      <a class="brand" href="index.html" aria-label="Ladfox home">
+        <img
+          class="brand-logo"
+          src="Images/ladfox-logo-420.webp"
+          alt="Ladfox"
+          decoding="async"
+          loading="eager"
+          onerror="this.onerror=null; this.src='/Images/ladfox-logo.png';" style="aspect-ratio:420/280" />
+      </a>
+      <a class="brand-review-link" href="https://www.google.com/search?q=ladfox+london&amp;oq=ladfox+londo&amp;gs_lcrp=EgZjaHJvbWUqCQgAEEUYOxigATIJCAAQRRg7GKABMgYIARBFGDkyBggCEEUYPDIGCAMQRRg8MgYIBBBFGDzSAQg1OTg1ajBqN6gCALACAA&amp;sourceid=chrome&amp;ie=UTF-8#lrd=0x48761b9ead271775:0xc2d0822fe5763a31,1,,,," aria-label="Read Ladfox Google reviews" target="_blank" rel="noopener">
+        <img class="brand-review-badge" src="Images/google-reviews-logo-240.webp" alt="Google Reviews logo" style="aspect-ratio:240/160" />
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="wk">
+    <section class="wk-hero">
+      <p class="wk-eyebrow">LADFOX Price Beater</p>
+      <h1>Found your dream ring, but not the price?</h1>
+      <p class="wk-lead">Send us the ring, diamond or written quote and we&rsquo;ll compare it carefully on a genuine like-for-like basis.</p>
+      <p class="wk-lead">Many jewellers source diamonds through the same international supplier networks and trade databases. The difference is often in selection, overheads and margin. LADFOX works privately and efficiently, which means we can often offer a more competitive price without compromising the stone, craftsmanship or personal service.</p>
+      <div class="wk-cta"><a class="wk-btn primary" href="#form-container">Send us your quote</a><a class="wk-btn" href="/account?start=design">Design a ring instead</a></div>
+    </section>
+
+    <section class="wk-sec" aria-labelledby="pb-how">
+      <h2 id="pb-how">How the Price Beater works</h2>
+      <ol class="wk-steps">
+        <li><strong>Send your quote</strong><span>Share a link, photo or written quote for the ring, diamond or gemstone you have found.</span></li>
+        <li><strong>We compare like for like</strong><span>We match the stone, certificate, metal and finish so the comparison is fair.</span></li>
+        <li><strong>You get our best price</strong><span>We reply with a clear price. There is no pressure and no obligation.</span></li>
+      </ol>
+    </section>
+
+  <section class="form-section wk-sec">
+
+    <form id="nf"
+          name="beat-price-quote"
+          method="POST"
+          action="/thank-you.html"
+          enctype="multipart/form-data"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+
+      <input type="hidden" name="form-name" value="beat-price-quote" />
+      <p hidden>
+        <label>Do not fill this out <input name="bot-field" /></label>
+      </p>
+
+      <input type="hidden" name="page" id="nf_page" />
+      <input type="hidden" name="time" id="nf_time" />
+      <input type="hidden" name="location" id="nf_location" />
+      <input type="hidden" name="ip" id="nf_ip" />
+
+      <input type="hidden" name="itemType" id="nf_itemType" />
+      <input type="hidden" name="productLink" id="nf_link" />
+      <input type="hidden" name="certificateNumber" id="nf_cert" />
+      <input type="hidden" name="email" id="nf_email" />
+      <input type="hidden" name="details" id="nf_details" />
+
+      <input type="file" name="quoteImage" id="nf_file" accept="image/*,.pdf" />
+    </form>
+
+    <div class="step-form" id="form-container">
+      <div class="thank-you" id="thank-you">
+        <strong>Thank you.</strong><br><br>
+        We have received your request and we will reply shortly with your best price.
+      </div>
+
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+  </section>
+
+    <section class="wk-final">
+      <h2>Prefer something made just for you?</h2>
+      <p>Design a bespoke ring with a complimentary initial design, or order a CAD design.</p>
+      <div class="wk-cta"><a class="wk-btn primary" href="/consultation">Book a consultation</a><a class="wk-btn" href="/cad-design">Order a CAD design</a></div>
+    </section>
+  </main>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    const container = document.getElementById('form-container');
+    const thankYou  = document.getElementById('thank-you');
+    const statusMsg = document.getElementById('statusMsg');
+
+    const nfForm = document.getElementById('nf');
+    const nfFile = document.getElementById('nf_file');
+
+    const steps = [
+      { kind: 'type+link+file' },
+      { kind: 'email' }
+    ];
+
+    let current = 0;
+
+    const formValues = {
+      itemType: '',
+      productLink: '',
+      certificateNumber: '',
+      details: '',
+      email: ''
+    };
+
+    const geo = { location:'', ip:'' };
+
+    function setStatus(text, ok){
+      statusMsg.textContent = text || '';
+      statusMsg.classList.remove('ok','bad','show');
+      if(!text) return;
+      statusMsg.classList.add('show');
+      statusMsg.classList.add(ok ? 'ok' : 'bad');
+    }
+
+    function clearUI(){
+      [...container.querySelectorAll('label,input,select,textarea,button,div.hint,div.file-note,div.subtle')].forEach(el => el.remove());
+    }
+
+    function buildHint(text){
+      if(!text) return null;
+      const hint = document.createElement('div');
+      hint.className = 'hint';
+      hint.textContent = text;
+      return hint;
+    }
+
+    function styleFileInput(input){
+      input.style.position='static';
+      input.style.left='auto';
+      input.style.width='100%';
+      input.style.height='auto';
+      input.style.overflow='visible';
+      input.style.marginBottom='10px';
+      input.style.padding='12px 14px';
+      input.style.border='1px solid rgba(255,255,255,.18)';
+      input.style.borderRadius='14px';
+      input.style.background='#141414';
+      input.style.color='#fff';
+      input.style.fontFamily='inherit';
+      input.style.boxSizing='border-box';
+      input.style.appearance='none';
+      input.style.webkitAppearance='none';
+    }
+
+    function render(){
+      thankYou.style.display='none';
+      setStatus('', true);
+      clearUI();
+
+      const step = steps[current];
+
+      if(step.kind === 'type+link+file'){
+        const lblType = document.createElement('label');
+        lblType.textContent = 'What would you like us to price match?';
+        lblType.htmlFor = 'itemTypeSelect';
+
+        const select = document.createElement('select');
+        select.id = 'itemTypeSelect';
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Select item type';
+        placeholder.disabled = true;
+        placeholder.selected = !formValues.itemType;
+        select.appendChild(placeholder);
+
+        const options = ['Ring','Diamond','Gemstone','Necklace','Bracelet','Earrings','Pendant','Watch','Other'];
+        options.forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          if(formValues.itemType === opt) o.selected = true;
+          select.appendChild(o);
+        });
+
+        const lblCert = document.createElement('label');
+        lblCert.textContent = 'Stone certificate number (optional)';
+        lblCert.htmlFor = 'certificateNumber';
+
+        const inputCert = document.createElement('input');
+        inputCert.type = 'text';
+        inputCert.id = 'certificateNumber';
+        inputCert.placeholder = 'Example GIA 1234567890 or IGI LG123456789';
+        inputCert.value = formValues.certificateNumber || '';
+
+        const certHint = buildHint('If you have a certificate number, we can match like for like faster.');
+
+        function shouldShowCert(){
+          const v = (select.value || '').toLowerCase();
+          return v === 'diamond' || v === 'gemstone';
+        }
+
+        function updateCertVisibility(){
+          const show = shouldShowCert();
+          lblCert.style.display = show ? 'block' : 'none';
+          inputCert.style.display = show ? 'block' : 'none';
+          if(certHint) certHint.style.display = show ? 'block' : 'none';
+          if(!show){
+            inputCert.value = '';
+            formValues.certificateNumber = '';
+          }
+        }
+
+        select.addEventListener('change', () => {
+          updateCertVisibility();
+        });
+
+        const lblLink = document.createElement('label');
+        lblLink.textContent = 'Link to the quote or item (optional)';
+        lblLink.htmlFor = 'productLink';
+
+        const inputLink = document.createElement('input');
+        inputLink.type = 'text';
+        inputLink.id = 'productLink';
+        inputLink.placeholder = 'Paste a link or store name';
+        inputLink.required = false;
+        inputLink.value = formValues.productLink || '';
+
+        const linkNote = document.createElement('div');
+        linkNote.className = 'subtle';
+        linkNote.style.marginTop = '-10px';
+        linkNote.style.marginBottom = '16px';
+        linkNote.textContent = 'If you do not have a link, type the store name and what you were quoted.';
+
+        const lblDetails = document.createElement('label');
+        lblDetails.textContent = 'Tell us what you are looking for (optional)';
+        lblDetails.htmlFor = 'details';
+
+        const textarea = document.createElement('textarea');
+        textarea.id = 'details';
+        textarea.placeholder = 'Metal, style, diamond shape, sizes, and any preferences';
+        textarea.value = formValues.details || '';
+
+        const hint2 = buildHint('More detail means a more accurate price match.');
+
+        const lblFile = document.createElement('label');
+        lblFile.textContent = 'Attach screenshot or PDF (optional)';
+
+        styleFileInput(nfFile);
+
+        const fileNote = document.createElement('div');
+        fileNote.className = 'file-note';
+        fileNote.textContent = 'Screenshots help us verify the quote faster.';
+
+        const fileChosen = document.createElement('div');
+        fileChosen.className = 'subtle';
+        fileChosen.style.marginTop = '-4px';
+        fileChosen.style.marginBottom = '16px';
+        fileChosen.textContent = nfFile.files && nfFile.files.length
+          ? `Attached: ${Array.from(nfFile.files).map(f => f.name).join(', ')}`
+          : 'No file attached';
+
+        nfFile.addEventListener('change', () => {
+          fileChosen.textContent = nfFile.files && nfFile.files.length
+            ? `Attached: ${Array.from(nfFile.files).map(f => f.name).join(', ')}`
+            : 'No file attached';
+        });
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Next';
+        btn.addEventListener('click', onNext);
+
+        container.insertBefore(lblType, statusMsg);
+        container.insertBefore(select, statusMsg);
+
+        container.insertBefore(lblCert, statusMsg);
+        container.insertBefore(inputCert, statusMsg);
+        if(certHint) container.insertBefore(certHint, statusMsg);
+
+        container.insertBefore(lblLink, statusMsg);
+        container.insertBefore(inputLink, statusMsg);
+        container.insertBefore(linkNote, statusMsg);
+
+        container.insertBefore(lblDetails, statusMsg);
+        container.insertBefore(textarea, statusMsg);
+        if(hint2) container.insertBefore(hint2, statusMsg);
+
+        container.insertBefore(lblFile, statusMsg);
+        container.insertBefore(nfFile, statusMsg);
+        container.insertBefore(fileNote, statusMsg);
+        container.insertBefore(fileChosen, statusMsg);
+
+        container.insertBefore(btn, statusMsg);
+
+        updateCertVisibility();
+
+        setTimeout(() => inputLink.focus(), 0);
+        return;
+      }
+
+      if(step.kind === 'email'){
+        const lbl = document.createElement('label');
+        lbl.textContent = 'Your email';
+        lbl.htmlFor = 'email';
+
+        const input = document.createElement('input');
+        input.type = 'email';
+        input.id = 'email';
+        input.placeholder = 'you@example.com';
+        input.required = true;
+        input.value = formValues.email || '';
+
+        const hint = buildHint('We will reply with your best price.');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Submit';
+        btn.addEventListener('click', onNext);
+
+        container.insertBefore(lbl, statusMsg);
+        container.insertBefore(input, statusMsg);
+        if(hint) container.insertBefore(hint, statusMsg);
+        container.insertBefore(btn, statusMsg);
+
+        setTimeout(() => input.focus(), 0);
+        return;
+      }
+
+    }
+
+    function onNext(e){
+      e.preventDefault();
+      const step = steps[current];
+
+      if(step.kind === 'type+link+file'){
+        const typeSel = document.getElementById('itemTypeSelect');
+        const certEl  = document.getElementById('certificateNumber');
+        const linkEl  = document.getElementById('productLink');
+        const detEl   = document.getElementById('details');
+
+        formValues.itemType = (typeSel.value || '').trim();
+        formValues.certificateNumber = certEl ? (certEl.value || '').trim() : '';
+        formValues.productLink = (linkEl.value || '').trim();
+        formValues.details = (detEl.value || '').trim();
+
+        if(!formValues.itemType){
+          alert('Please choose what item you would like us to price match.');
+          typeSel.focus();
+          return;
+        }
+
+        const needsCertField = ['diamond','gemstone'].includes((formValues.itemType || '').toLowerCase());
+
+        if(needsCertField && formValues.certificateNumber){
+          if(!/^[A-Za-z0-9\s-]{4,40}$/.test(formValues.certificateNumber)){
+            alert('Please enter a valid certificate number using letters and numbers.');
+            certEl.focus();
+            return;
+          }
+        }
+
+        /* Require at least one of: link OR details OR file */
+        const hasLink = !!formValues.productLink;
+        const hasDetails = !!formValues.details;
+        const hasFile = nfFile && nfFile.files && nfFile.files.length > 0;
+
+        if(!hasLink && !hasDetails && !hasFile){
+          alert('Please add a link, details, or attach a screenshot/PDF so we have something to price match.');
+          (linkEl && linkEl.focus) ? linkEl.focus() : null;
+          return;
+        }
+
+        current++;
+        render();
+        return;
+      }
+
+      if(step.kind === 'email'){
+        const emailEl = document.getElementById('email');
+        const emailVal = (emailEl.value || '').trim();
+
+        if(!emailVal){
+          alert('Please enter your email address.');
+          emailEl.focus();
+          return;
+        }
+
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)){
+          alert('Please enter a valid email address.');
+          emailEl.focus();
+          return;
+        }
+
+        formValues.email = emailVal;
+        submitToNetlifyAjax();
+        return;
+      }
+    }
+
+    function mapToHiddenInputs(){
+      const qs = id => document.getElementById(id);
+
+      qs('nf_page').value = location.href;
+      qs('nf_time').value = new Date().toISOString();
+      qs('nf_location').value = geo.location || '';
+      qs('nf_ip').value = geo.ip || '';
+
+      qs('nf_itemType').value = formValues.itemType || 'Other';
+      qs('nf_link').value = formValues.productLink || '';
+      qs('nf_cert').value = formValues.certificateNumber || '';
+      qs('nf_email').value = formValues.email || '';
+      qs('nf_details').value = formValues.details || '';
+    }
+
+    async function submitToNetlifyAjax(){
+      setStatus('Sending…', true);
+      mapToHiddenInputs();
+
+      if(typeof nfForm.requestSubmit === 'function'){
+        nfForm.requestSubmit();
+        return;
+      }
+      nfForm.submit();
+    }
+
+    function redirectToThankYou(){
+      window.location.assign('/thank-you.html');
+    }
+
+    render();
+  });
+  </script>
+
+  <footer class="site-footer" aria-label="Legal information">
+    <div class="shell">
+      <div class="footer-links" aria-label="Footer links">
+        <a href="https://ladfox.com/">Engagement Rings</a>
+        <a href="trusted-suppliers.html">Trusted Wedding Suppliers</a>
+        <a href="/cad-design">CAD Design</a>
+        <a href="/price-beater">Price Beater</a>
+        <a href="consultation.html">Consultation</a>
+        <a href="/wokingham">Rings in Wokingham</a>
+        <a href="contact-us.html">Contact Us</a>
+      </div>
+      <p class="footer-meta">&copy; 2026 LADFOX Ltd Company No. 17071630. Registered office: 6 High Street, Maidenhead SL6 1QJ. Wokingham office: Broad Street, Wokingham RG40 1AS. All rights reserved. <a href="mailto:hello@ladfox.com">hello@ladfox.com</a></p>
+    </div>
+    <p class="footer-legal"><a href="/terms-and-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></p>
+  <nav class="legal-links" aria-label="Legal information"><a href="privacy-policy.html">Privacy</a><a href="returns-cancellations.html">Returns &amp; cancellations</a><a href="company-information.html">Company information</a></nav>
+  </footer>
+
+  <div class="quick-message-callout" aria-hidden="true">
+    <span>Message us for personal guidance</span>
+  </div>
+
+  <a class="quick-message-bubble" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="Send us a quick WhatsApp for friendly, no-pressure advice.">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.14 1.59 5.94L0 24l6.34-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41Zm-8.45 18.3h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.52-5.24C2.15 6.43 6.58 2 12.06 2c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.48-4.45 9.89-9.88 9.89Zm5.42-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.74-1.64-2.03-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35Z"/>
+    </svg>
+    <span>Send us a quick WhatsApp</span>
+  </a>
+  <script src="assets/privacy-controls.js?v=20261031-1" defer></script>
+<script src="/assets/lfx-capture.js" defer></script>
+  <script src="/scroll-reveal.js" defer></script>
+</body>
+</html>
+w
+
+
+
+
+
+
+
+
+
+
+
+
