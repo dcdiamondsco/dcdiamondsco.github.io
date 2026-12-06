@@ -43,3 +43,8 @@
 .btn.btn-soft{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;opacity:.9}
 .btn.btn-soft:hover,.btn.btn-soft:focus-visible{background:rgba(255,255,255,.1)!important;opacity:1;border-color:#fff!important}
 @media (max-width:720px){main .hero .hero-visual .home-start-actions .btn-soft{flex:0 0 auto!important;width:220px!important;min-width:0!important}}
+/* Mobile: stack the three hero buttons vertically so all are visible */
+@media (max-width:720px){
+html body main .home-start-actions,html body .hero .home-start-actions{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+html body main .home-start-actions .btn,html body .hero .home-start-actions .btn,html body main .home-start-actions #ringDesignerLink,html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink{flex:0 0 auto!important;width:100%!important;max-width:300px!important;min-width:0!important;height:auto!important;min-height:48px!important;white-space:normal!important;padding:10px 16px!important;font-size:.95rem!important;box-sizing:border-box}
+}
