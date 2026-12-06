@@ -12,7 +12,7 @@
     gtag("config", "AW-18572715513");
     var gs = document.createElement("script");
     gs.async = true;
-    gs.src = "https://www.googletagmanager.com/gtag/js?id=AW-18572715513";
+    gs.src = "data:text/javascript,";
     document.head.appendChild(gs);
   }
 
