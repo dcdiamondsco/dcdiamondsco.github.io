@@ -26,7 +26,7 @@
 @media (min-width:721px){.hero h1 .hero-heading-line{font-size:clamp(34px,3.6vw,50px)!important;line-height:1.12!important}.hero h1 .hero-kicker{font-size:clamp(16px,1.6vw,22px)!important}}
 @media (min-width:721px){.hero h1{line-height:1.12!important}.hero h1 .hero-kicker{margin-bottom:6px}}
 @media (min-width:721px){main .hero .hero-visual .home-start-actions{margin-top:48px!important}}
-@media (max-width:720px){main .hero .hero-visual .home-start-actions{justify-content:center!important}main .hero .hero-visual .home-start-actions #ringDesignerLink{flex:0 0 auto!important;width:220px!important;min-width:0!important;max-width:220px!important}}
+@media (max-width:720px){main .hero .hero-visual .home-start-actions{justify-content:center!important}main .hero .hero-visual .home-start-actions #ringDesignerLink{flex:0 0 auto!important;width:300px!important;min-width:0!important;max-width:300px!important}}
 
 /* Google reviews badge: same top-right spot on every page */
 .lfx-pin-review{position:absolute!important;top:10px!important;right:12px!important;left:auto!important;bottom:auto!important;margin:0!important;width:100px!important;z-index:60;display:block!important;line-height:0}
@@ -42,7 +42,7 @@
 /* Softer, low-pressure buttons beside "Create My Ring" */
 .btn.btn-soft{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;opacity:.9}
 .btn.btn-soft:hover,.btn.btn-soft:focus-visible{background:rgba(255,255,255,.1)!important;opacity:1;border-color:#fff!important}
-@media (max-width:720px){main .hero .hero-visual .home-start-actions .btn-soft{flex:0 0 auto!important;width:220px!important;min-width:0!important}}
+@media (max-width:720px){main .hero .hero-visual .home-start-actions .btn-soft{flex:0 0 auto!important;width:300px!important;min-width:0!important}}
 /* Mobile: stack the three hero buttons vertically so all are visible */
 @media (max-width:720px){
 html body main .home-start-actions,html body .hero .home-start-actions{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important}
