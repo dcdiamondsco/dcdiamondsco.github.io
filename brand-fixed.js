@@ -29,7 +29,7 @@
       if(!rv){
         rv=document.createElement('a');rv.className='brand-review-link';rv.target='_blank';rv.rel='noopener';rv.setAttribute('aria-label','Read Ladfox Google reviews');
         rv.href='https://www.google.com/search?q=ladfox+london&oq=ladfox+londo&sourceid=chrome&ie=UTF-8#lrd=0x48761b9ead271775:0xc2d0822fe5763a31,1,,,,';
-        rv.innerHTML='<img class="brand-review-badge" src="/assets/images/google-reviews-240.webp" alt="Ladfox Google reviews badge" width="240" height="160">';
+        rv.innerHTML='<img class="brand-review-badge" src="/assets/images/google-reviews-yellow-240.webp" alt="Ladfox Google reviews badge" width="240" height="160">';
       }
       rv.classList.add('lfx-pin-review');document.body.insertBefore(rv,document.body.firstChild);
       apply();
