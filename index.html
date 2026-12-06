@@ -2458,6 +2458,37 @@
               <figure class="hp-step"><div class="hp-media hp-media--platinum-final"><img src="Images/jamie-finished-1000.webp" alt="The finished platinum solitaire engagement ring" loading="lazy" decoding="async" style="aspect-ratio:1/1;padding:9%;object-fit:contain;background:#000;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%)" /></div><figcaption><span>3</span><strong>Final piece</strong><em>Once you approve the design, your ring is made and delivered to you.</em></figcaption></figure>
             </div>
           </article>
+<style>
+@media (max-width:720px){
+.home-process .hp-steps{display:block}
+.home-process .hp-step{position:sticky;top:84px;display:flex;flex-direction:column;gap:12px;margin:0 0 14vh;padding:16px;background:#0b0b0b;border:1px solid rgba(255,255,255,.14);border-radius:22px;transform-origin:center top;will-change:transform,opacity;box-shadow:0 -14px 30px rgba(0,0,0,.55)}
+.home-process .hp-step:last-child{margin-bottom:0}
+.home-process .hp-media{aspect-ratio:1/1}
+}
+@media (prefers-reduced-motion:reduce){.home-process .hp-step{transition:none}}
+</style>
+<script>
+(function(){
+  var mq=window.matchMedia("(max-width:720px)"),rm=window.matchMedia("(prefers-reduced-motion:reduce)");
+  var steps=[].slice.call(document.querySelectorAll(".home-process .hp-step")),ticking=false;
+  if(steps.length<2)return;
+  function update(){
+    ticking=false;
+    steps.forEach(function(s,i){
+      if(!mq.matches||rm.matches||i===steps.length-1){s.style.transform="";s.style.opacity="";return;}
+      var top=parseFloat(getComputedStyle(s).top)||84,h=s.offsetHeight||1;
+      var nt=steps[i+1].getBoundingClientRect().top;
+      var p=Math.max(0,Math.min(1,(top+h-nt)/h));
+      s.style.transform="scale("+(1-0.07*p).toFixed(3)+")";
+      s.style.opacity=(1-0.55*p).toFixed(3);
+    });
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
+  if(mq.addEventListener)mq.addEventListener("change",req);
+  update();
+})();
+</script>
           <div class="hp-actions">
             <a class="btn btn-primary" href="/account?start=design">Get your free initial design</a>
             <a class="btn btn-secondary" href="ring-gallery.html">See our recent pieces</a>
@@ -3235,9 +3266,9 @@ fetch("/.netlify/functions/account-auth",{method:"POST",headers:{"Content-Type":
 </script>
 <style>@media (max-width:720px){.hero{padding-bottom:0!important}.hero .hero-visual{padding-bottom:16px!important}.testimonials{margin-top:16px!important}}</style>
 <style>.testimonials{margin-top:34px!important;margin-bottom:34px!important}.proposal-showcase{margin-top:0!important}.testimonials-controls{margin-top:6px!important;margin-bottom:0!important}@media(max-width:720px){.hero{padding-bottom:0!important;margin-bottom:0!important}.hero .hero-visual{padding-bottom:0!important}}</style>
-<style>@media(max-width:900px){.hp-steps{display:flex!important;grid-template-columns:none!important;gap:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 6px}.hp-steps::-webkit-scrollbar{display:none}.hp-step{flex:0 0 82%!important;display:flex!important;flex-direction:column;grid-row:auto!important}.hp-step{flex-basis:76%!important}.hp-dots{display:flex;justify-content:center;gap:8px;margin:12px 0 0}.hp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .2s,transform .2s}.hp-dots i.on{background:#dfe3ea;transform:scale(1.25)}}@media(min-width:901px){.hp-dots{display:none}}</style>
+<style>@media(min-width:721px) and (max-width:900px){.hp-steps{display:flex!important;grid-template-columns:none!important;gap:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 6px}.hp-steps::-webkit-scrollbar{display:none}.hp-step{flex:0 0 82%!important;display:flex!important;flex-direction:column;grid-row:auto!important}.hp-step{flex-basis:76%!important}.hp-dots{display:flex;justify-content:center;gap:8px;margin:12px 0 0}.hp-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .2s,transform .2s}.hp-dots i.on{background:#dfe3ea;transform:scale(1.25)}}@media(min-width:901px),(max-width:720px){.hp-dots{display:none}}</style>
 <script>(function(){var t=document.querySelector(".hp-steps");if(!t)return;var n=t.children.length,d=document.createElement("div");d.className="hp-dots";d.setAttribute("aria-hidden","true");for(var i=0;i<n;i++)d.appendChild(document.createElement("i"));t.parentNode.insertBefore(d,t.nextSibling);var dots=d.children;function up(){var w=t.scrollWidth/n,k=Math.round(t.scrollLeft/w);for(var i=0;i<n;i++)dots[i].className=i===k?"on":""}t.addEventListener("scroll",function(){requestAnimationFrame(up)},{passive:true});up()})();</script>
-<style>.hp-media{aspect-ratio:1/1!important}.hp-media img{padding:4%;box-sizing:border-box}.hp-media--black img{padding:16%}@media(max-width:900px){.hp-step{flex-basis:70%!important}}.hp-media--platinum-final video{object-position:center center!important}.hp-step figcaption em{font-size:.9rem}@media(max-width:900px){.hp-step figcaption{min-height:10.5em}.hp-step .hp-media{width:100%;margin-top:auto;flex:0 0 auto}}.hp-media{aspect-ratio:1/1!important;width:100%}</style>
+<style>.hp-media{aspect-ratio:1/1!important}.hp-media img{padding:4%;box-sizing:border-box}.hp-media--black img{padding:16%}@media(min-width:721px) and (max-width:900px){.hp-step{flex-basis:70%!important}}.hp-media--platinum-final video{object-position:center center!important}.hp-step figcaption em{font-size:.9rem}@media(min-width:721px) and (max-width:900px){.hp-step figcaption{min-height:10.5em}.hp-step .hp-media{width:100%;margin-top:auto;flex:0 0 auto}}.hp-media{aspect-ratio:1/1!important;width:100%}</style>
 <style>.testimonial::before{content:"\2605\2605\2605\2605\2605";display:block;margin:0 0 10px;color:#dfe3ea;font-size:1.15rem;letter-spacing:.14em;line-height:1}</style>
 <style>.hp-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;align-items:stretch;gap:10px}.hp-actions .btn{flex:1 1 0;max-width:260px;min-width:0;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;white-space:normal;line-height:1.2;padding-left:12px;padding-right:12px}@media(max-width:720px){.hp-actions .btn{font-size:.82rem}}</style>
 <div class="lfx-modal" id="lfxStart" role="dialog" aria-modal="true" aria-labelledby="lfxStartTitle" hidden>
