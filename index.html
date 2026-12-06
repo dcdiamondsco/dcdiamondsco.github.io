@@ -2338,7 +2338,7 @@
               <h1><span class="hero-kicker">Specialists in Bespoke Engagement Rings</span> <span class="hero-heading-line">Created personally for the one you love.</span></h1>
               <div class="hero-subcopy-row">
                 <div class="hero-subcopy">
-                  <p>A family jeweller to create your dream engagement ring, whatever the design.</p><p>We specialise in bespoke, made-to-order pieces in every style: classic, vintage, art deco, nature inspired and many more.</p>
+                  <p>We’ve been there -<br>It’s an important decision and there’s many choices to make.</p><p class="hero-promise-title"><strong>Our promise:</strong></p><ul class="hero-promise"><li>A one of a kind ring designed and created just for her</li><li>Personal guidance from design to finish</li><li>Lifetime Warranty</li></ul>
                 </div>
 
                 <div class="home-start-actions">
@@ -2458,6 +2458,7 @@
               <figure class="hp-step"><div class="hp-media hp-media--black"><img src="Images/jamie-finished-ring-900.webp?v=2" alt="The finished platinum solitaire engagement ring" loading="lazy" decoding="async" style="aspect-ratio:900/900" /></div><figcaption><span>3</span><strong>Final piece</strong><em>Once you approve the design, your ring is created.</em></figcaption><a class="btn btn-primary hp-step-cta" href="/account?start=design">Design yours</a></figure>
             </div>
           </article>
+<style>.hero-subcopy .hero-promise{list-style:none;margin:.35em 0 0;padding:0}.hero-subcopy .hero-promise li{margin:.25em 0}.hero-subcopy .hero-promise-title{margin-top:.9em}</style>
 <style>
 @media (max-width:720px){
 .home-process .hp-steps{display:grid!important;position:relative;height:420vh;align-items:start;gap:0;overflow:visible}
@@ -2482,11 +2483,16 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
   if(!wrap)return;
   var steps=[].slice.call(wrap.querySelectorAll(".hp-step")),n=steps.length,ticking=false;
   if(n<2)return;
-  function clear(){steps.forEach(function(s){s.style.opacity="";s.style.pointerEvents="";});var c=wrap.querySelector(".hp-step-cta");if(c)c.classList.remove("is-in");}
+  function clear(){var hd0=document.querySelector(".home-process .home-section-heading");if(hd0)hd0.style.top="";steps.forEach(function(s){s.style.opacity="";s.style.pointerEvents="";s.style.top="";});var c=wrap.querySelector(".hp-step-cta");if(c)c.classList.remove("is-in");}
   function update(){
     ticking=false;
     if(!mq.matches){clear();return;}
-    var top=parseFloat(getComputedStyle(steps[0]).top)||84;
+    var hd=document.querySelector(".home-process .home-section-heading"),hh=hd?hd.offsetHeight:0,ch=0;
+    steps.forEach(function(s){ch=Math.max(ch,s.offsetHeight);});
+    var pin=Math.max(8,Math.round((innerHeight-(hh+12+ch))/2));
+    if(hd)hd.style.top=pin+"px";
+    steps.forEach(function(s){s.style.top=(pin+hh+12)+"px";});
+    var top=pin+hh+12;
     var r=wrap.getBoundingClientRect(),h=steps[0].offsetHeight;
     var span=Math.max(1,r.height-h);
     var p=Math.max(0,Math.min(1,(top-r.top)/span));
