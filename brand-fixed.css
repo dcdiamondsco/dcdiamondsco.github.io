@@ -63,3 +63,5 @@ html body main .home-process .home-section-heading h2{font-size:clamp(1.15rem,3.
 html body main .home-process .hp-step,html body main .home-process .hp-media{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
 html body main .home-process .hp-media img,html body main .home-process .hp-media video{background:transparent!important}
 @media (max-width:720px){html body main .home-process .hp-step{padding:8px 4px!important}}
+/* Process images a bit bigger: less empty padding around each ring (same for all three so they stay aligned) */
+html body main .home-process .hp-media img,html body main .home-process .hp-media--black img{padding:2%!important;box-sizing:border-box}
