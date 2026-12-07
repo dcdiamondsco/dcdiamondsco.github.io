@@ -46,6 +46,7 @@ input[type=text]{width:100%;max-width:360px;min-height:48px;padding:0 14px;borde
 .about{padding:0 0 64px;max-width:760px}.about h2{font-family:"Cormorant Garamond",serif;font-size:2rem;margin:0 0 10px}.about p{color:#d9d5cc}
 .site-footer{border-top:1px solid rgba(255,255,255,.12);padding:26px 0 90px;color:#b9b4aa;font-size:.82rem}.legal-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
 .quick-message-bubble{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.6 19.6l-.4-.2-3.800 1.200 1.200-3.700-.3-.4A10.600 10.600 0 0 1 16 5.400zm-4 5.400c-.3 0-.7.100-1 .5-.4.400-1.300 1.200-1.300 3s1.300 3.500 1.500 3.700c.2.300 2.600 4.200 6.400 5.700 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.300-1.600.2-1.800-.1-.2-.3-.3-.7-.5l-2.200-1.100c-.3-.1-.5-.2-.8.200-.2.300-.9 1.100-1.100 1.300-.2.200-.4.300-.7.100-.4-.2-1.500-.5-2.800-1.700-1-.9-1.700-2.100-1.900-2.400-.2-.4 0-.6.200-.8l.5-.6c.2-.2.200-.4.400-.6.100-.3.100-.5 0-.7l-1-2.400c-.2-.6-.5-.5-.7-.5z'/%3E%3C/svg%3E") center/60% no-repeat;z-index:20}
+@media(min-width:861px){.gallery{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none}.gallery .stage{width:min(100%,calc(100svh - 150px));height:auto;background:transparent}.gallery .stage img{object-fit:contain}.gallery .thumbs{position:absolute;left:0;bottom:22px;pointer-events:auto}}
 @media(max-width:860px){.product{grid-template-columns:1fr;gap:26px}.gallery{position:static}.opt span{min-height:46px;padding:0 14px}}
 </style>
 <link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script>
@@ -123,4 +124,6 @@ if(new URLSearchParams(location.search).get("checkout")==="cancelled")document.g
 </script>
 
 <script src="data:text/javascript," defer></script>
+<script>(function(){var g=document.querySelector(".gallery"),mq=matchMedia("(min-width:861px)");function place(){g.style.marginTop="";if(!mq.matches)return;var t=g.getBoundingClientRect().top+window.scrollY;g.style.marginTop=(-t)+"px"}place();addEventListener("resize",place);addEventListener("load",place);setTimeout(place,600)})();
+</script>
 </body></html>
