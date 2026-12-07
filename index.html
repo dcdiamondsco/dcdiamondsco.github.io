@@ -2527,7 +2527,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
       if(sh<3&&praw>cap[sh]){
         if(now-lastT>=1300){sh++;lastT=now;if(sh<3&&praw>cap[sh])(clampT=now,scrollTo(0,yOf(cap[sh])));}else{(clampT=now,scrollTo(0,yOf(cap[sh])));}
       }else if(sh>0&&praw<flo[sh]){
-        if(now-lastT>=1300){sh--;lastT=now;if(sh>0&&praw<flo[sh])(clampT=now,scrollTo(0,yOf(flo[sh])));}else{(clampT=now,scrollTo(0,yOf(flo[sh])));}
+        while(sh>0&&praw<flo[sh])sh--;lastT=now;
       }
       lastP=praw;
     }
