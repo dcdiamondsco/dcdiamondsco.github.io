@@ -87,7 +87,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 </div>
 </div>
 <form class="info" id="buyForm" novalidate>
-<p class="price" id="price">&pound;9,999<small id="priceNote">Lab-grown Diamond</small></p>
+<p class="price" id="price">&pound;9,999</p>
 
 <fieldset><legend>Diamond</legend><div class="opts">
 <label class="opt"><input type="radio" name="stone" value="Lab" checked /><span><b>Lab-grown Diamond</b></span></label>
@@ -122,7 +122,7 @@ var PRICE={Lab:9999,Natural:19999},form=document.getElementById("buyForm"),img=d
 var q=function(n){return form.querySelector('input[name="'+n+'"]:checked')};
 function fmt(n){return "\u00a3"+n.toLocaleString("en-GB")}
 function sync(){var s=q("stone").value,m=q("metal"),k=m.dataset.img;var gc={gold:"#e0b04a",rose:"#d99a86",platinum:"#d4d7dc"}[k];var gr=document.querySelector(".grades");if(gr)gr.style.setProperty("--metal",gc);
-document.getElementById("price").firstChild.nodeValue=fmt(PRICE[s]);document.getElementById("priceNote").textContent=s==="Lab"?"Lab-grown Diamond":"Natural Diamond";
+document.getElementById("price").firstChild.nodeValue=fmt(PRICE[s]);
 img.src="/Images/perfect-ring-"+k+"-"+view+".webp?v=4";img.classList.toggle("is-side",view==="side");img.alt="The Perfect Ring in "+m.value+", "+view+" view";
 document.getElementById("t1").src="/Images/perfect-ring-"+k+"-front.webp?v=4";document.getElementById("t2").src="/Images/perfect-ring-"+k+"-side.webp?v=4"}
 form.addEventListener("change",sync);document.getElementById("engraving").addEventListener("input",function(){document.getElementById("engCount").textContent=this.value.length>=20?"Maximum 20 characters":""});
