@@ -134,7 +134,7 @@ btn.disabled=true;btn.textContent="Opening secure checkout...";
 try{if(window.gtag)gtag("event","begin_checkout",{currency:"GBP",value:PRICE[q("stone").value],items:[{item_name:"The Perfect Ring"}]})}catch(x){}
 fetch("/.netlify/functions/create-perfect-ring-session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:"pr"+rid+Date.now().toString(36),engraving:document.getElementById("engraving").value,selections:{stoneType:q("stone").value,metal:q("metal").value,ringSize:size},attribution:attribution})})
 .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){if(!x.ok||!x.j.url)throw new Error(x.j.error||"Checkout could not be started.");location.href=x.j.url})
-.catch(function(ex){err.textContent=ex.message||"Checkout could not be started. Please try again.";btn.disabled=false;btn.textContent="Buy securely"})});
+.catch(function(ex){err.textContent=ex.message||"Checkout could not be started. Please try again.";btn.disabled=false;btn.textContent="Order securely"})});
 if(new URLSearchParams(location.search).get("checkout")==="cancelled")document.getElementById("err").textContent="Checkout was cancelled. Your choices are still here.";
 })();
 </script>
