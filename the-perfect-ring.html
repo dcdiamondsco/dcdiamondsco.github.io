@@ -64,7 +64,7 @@ legend,.lbl{font-size:.66rem;letter-spacing:.2em;color:#8d887e;font-weight:700;m
 .sw{width:14px;height:14px;flex-basis:14px}
 select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-size:.88rem;border-color:rgba(255,255,255,.2)}
 .buy{border-radius:2px;min-height:54px;margin-top:32px;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
-.about h2{font-weight:500}
+.about h2{font-weight:500}@media(max-width:560px){.opts--metal{flex-wrap:nowrap;gap:6px}.opts--metal .opt{flex:1 1 0;min-width:0}.opts--metal .opt span{padding:0 6px;gap:6px;font-size:.74rem;white-space:nowrap;justify-content:center;min-height:44px;letter-spacing:0}.opts--metal .sw{width:11px;height:11px;flex-basis:11px}}
 </style>
 <style id="grades-css">.grades{margin:6px 0 30px;display:grid;gap:22px}.gr-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}.gr-h b{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#8d887e}.gr-h em{font-style:normal;font-size:.85rem;color:#fff;font-weight:700}
 .gr-s{list-style:none;margin:0;padding:0;display:flex;gap:3px}.gr-s li{flex:1 1 0;min-width:0;text-align:center;padding:9px 2px;border:1px solid rgba(255,255,255,.12);font-size:.7rem;color:#77726a;border-radius:2px}.gr-s li.on{background:#fff;color:#000;border-color:#fff;font-weight:800}.gr-s li span{display:block;overflow:hidden;text-overflow:ellipsis}
@@ -94,7 +94,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 <label class="opt"><input type="radio" name="stone" value="Natural" /><span><b>Natural Diamond</b></span></label>
 </div></fieldset>
 
-<fieldset><legend>Metal</legend><div class="opts">
+<fieldset><legend>Metal</legend><div class="opts opts--metal">
 <label class="opt"><input type="radio" name="metal" value="18k Yellow Gold" data-img="gold" checked /><span><i class="sw gold"></i>18k Gold</span></label>
 <label class="opt"><input type="radio" name="metal" value="18k Rose Gold" data-img="rose" /><span><i class="sw rose"></i>18k Rose Gold</span></label>
 <label class="opt"><input type="radio" name="metal" value="Platinum" data-img="platinum" /><span><i class="sw plat"></i>Platinum</span></label>
