@@ -37,7 +37,7 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend,.lbl{font-weight:800;font-siz
 .opt input:checked+span{border-color:#fff;background:rgba(255,255,255,.1)}.opt input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
 .sw{width:18px;height:18px;border-radius:50%;flex:0 0 18px;border:1px solid rgba(255,255,255,.4)}.sw.gold{background:linear-gradient(135deg,#f6d57a,#c89a2c)}.sw.rose{background:linear-gradient(135deg,#f3c3b0,#c98974)}.sw.plat{background:linear-gradient(135deg,#f4f4f4,#a9adb3)}
 .opt em{display:block;font-style:normal;font-weight:500;font-size:.78rem;color:#c0c0c0}
-select{width:100%;max-width:260px;min-height:48px;padding:0 14px;border-radius:12px;background:#0b0b0b;color:#fff;border:1px solid rgba(255,255,255,.28);font:inherit;font-weight:700}
+input[type=text]{width:100%;max-width:360px;min-height:48px;padding:0 14px;border-radius:12px;background:#0b0b0b;color:#fff;border:1px solid rgba(255,255,255,.28);font:inherit}input[type=text]::placeholder{color:#7d786f}select{width:100%;max-width:260px;min-height:48px;padding:0 14px;border-radius:12px;background:#0b0b0b;color:#fff;border:1px solid rgba(255,255,255,.28);font:inherit;font-weight:700}
 .help{font-size:.82rem;color:#b9b4aa;margin:8px 0 0}
 .buy{display:flex;width:100%;min-height:58px;margin-top:26px;border:0;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;align-items:center;justify-content:center}
 .buy[disabled]{opacity:.6;cursor:wait}.err{color:#ff9d9d;min-height:1.4em;margin:10px 0 0;font-size:.9rem}
@@ -84,6 +84,9 @@ select{width:100%;max-width:260px;min-height:48px;padding:0 14px;border-radius:1
 <div style="margin-top:20px"><label class="lbl" for="ringSize" style="display:block">UK ring size</label>
 <select id="ringSize" required><option value="">Select your size</option><option value="H">H</option><option value="H 1/2">H 1/2</option><option value="I">I</option><option value="I 1/2">I 1/2</option><option value="J">J</option><option value="J 1/2">J 1/2</option><option value="K">K</option><option value="K 1/2">K 1/2</option><option value="L">L</option><option value="L 1/2">L 1/2</option><option value="M">M</option><option value="M 1/2">M 1/2</option><option value="N">N</option><option value="N 1/2">N 1/2</option><option value="O">O</option><option value="O 1/2">O 1/2</option><option value="P">P</option><option value="P 1/2">P 1/2</option><option value="Q">Q</option><option value="Q 1/2">Q 1/2</option><option value="R">R</option><option value="R 1/2">R 1/2</option><option value="S">S</option><option value="S 1/2">S 1/2</option><option value="T">T</option><option value="T 1/2">T 1/2</option><option value="U">U</option><option value="U 1/2">U 1/2</option><option value="V">V</option><option value="V 1/2">V 1/2</option><option value="W">W</option><option value="W 1/2">W 1/2</option><option value="X">X</option><option value="X 1/2">X 1/2</option><option value="Y">Y</option><option value="Z">Z</option><option value="Z+1">Z+1</option><option value="Z+2">Z+2</option></select></div>
 
+<div style="margin-top:20px"><label class="lbl" for="engraving" style="display:block">Engraving <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional, max 20 characters)</span></label>
+<input id="engraving" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Forever yours" /><p class="help" id="engCount">0 / 20</p></div>
+
 <button class="buy" id="buyBtn" type="submit">Buy securely</button>
 <p class="err" id="err" role="alert"></p>
 
@@ -115,7 +118,7 @@ function sync(){var s=q("stone").value,m=q("metal"),k=m.dataset.img;
 document.getElementById("price").firstChild.nodeValue=fmt(PRICE[s]);document.getElementById("priceNote").textContent=s==="Lab"?"Lab-grown":"Natural";
 img.src="/Images/perfect-ring-"+k+"-"+view+".webp";img.alt="The Perfect Ring in "+m.value+", "+view+" view";
 document.getElementById("t1").src="/Images/perfect-ring-"+k+"-front.webp";document.getElementById("t2").src="/Images/perfect-ring-"+k+"-side.webp"}
-form.addEventListener("change",sync);
+form.addEventListener("change",sync);document.getElementById("engraving").addEventListener("input",function(){document.getElementById("engCount").textContent=this.value.length+" / 20"});
 document.querySelectorAll(".thumbs button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;document.querySelectorAll(".thumbs button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});sync()})});
 var rid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g,"").slice(0,60).padEnd(12,"x");
 form.addEventListener("submit",function(e){e.preventDefault();var err=document.getElementById("err"),btn=document.getElementById("buyBtn"),size=document.getElementById("ringSize").value;err.textContent="";
@@ -123,7 +126,7 @@ if(!size){err.textContent="Please choose your ring size.";document.getElementByI
 var attribution={};try{var p=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid"].forEach(function(k){if(p.get(k))attribution[k]=p.get(k)})}catch(x){}
 btn.disabled=true;btn.textContent="Opening secure checkout...";
 try{if(window.gtag)gtag("event","begin_checkout",{currency:"GBP",value:PRICE[q("stone").value],items:[{item_name:"The Perfect Ring"}]})}catch(x){}
-fetch("/.netlify/functions/create-perfect-ring-session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:"pr"+rid+Date.now().toString(36),selections:{stoneType:q("stone").value,metal:q("metal").value,ringSize:size},attribution:attribution})})
+fetch("/.netlify/functions/create-perfect-ring-session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:"pr"+rid+Date.now().toString(36),engraving:document.getElementById("engraving").value,selections:{stoneType:q("stone").value,metal:q("metal").value,ringSize:size},attribution:attribution})})
 .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){if(!x.ok||!x.j.url)throw new Error(x.j.error||"Checkout could not be started.");location.href=x.j.url})
 .catch(function(ex){err.textContent=ex.message||"Checkout could not be started. Please try again.";btn.disabled=false;btn.textContent="Buy securely"})});
 if(new URLSearchParams(location.search).get("checkout")==="cancelled")document.getElementById("err").textContent="Checkout was cancelled. Your choices are still here.";
