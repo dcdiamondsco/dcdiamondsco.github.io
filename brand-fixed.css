@@ -78,3 +78,5 @@ html body main .hero .hero-visual .home-start-actions a#ringBrowseLink,html body
 /* Site-wide fonts: Manrope for text and controls, Cormorant Garamond for headings */
 html body,html body button,html body input,html body select,html body textarea,html body .btn{font-family:Manrope,system-ui,sans-serif!important}
 html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant Garamond",Georgia,serif!important;letter-spacing:0}
+/* Quick enquiry strip: centred on mobile */
+@media(max-width:860px){html body .hero-enquiry-strip{text-align:center}html body .hero-enquiry-strip h2{text-align:center!important}html body .hero-enquiry-options{display:flex!important;flex-wrap:wrap;justify-content:center!important}html body .hero-enquiry-input,html body .hero-enquiry-strip textarea{text-align:center}html body .hero-enquiry-input::placeholder{text-align:center}html body .hero-enquiry-strip .hero-enquiry-status,html body .hero-enquiry-strip [id$="Status"],html body .hero-enquiry-strip [role="status"],html body .hero-enquiry-strip .error,html body .hero-enquiry-strip small{text-align:center!important}}
