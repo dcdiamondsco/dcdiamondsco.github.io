@@ -68,7 +68,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 </style>
 <style id="grades-css">.grades{margin:6px 0 30px;display:grid;gap:22px}.gr-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:0}.gr-h b{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#8d887e}.grades{--metal:#e0b04a}.gr{position:relative}.gr-h em{position:absolute;right:0;top:0;width:calc(100%/var(--n));text-align:center;font-style:normal;font-size:1.05rem;line-height:1.2;color:var(--metal);font-weight:600;white-space:nowrap}
 .gr-s{list-style:none;margin:0;padding:34px 0 0;display:flex;gap:0}.gr-s li{position:relative;flex:1 1 0;min-width:0;text-align:center;padding:14px 2px 6px;border-top:1px solid rgba(255,255,255,.28);font-size:.74rem;color:#77726a}.gr-s li::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:8px;background:rgba(255,255,255,.28)}.gr-s li.on{color:var(--metal);font-weight:700;background:none}.gr-s li.on span{visibility:hidden}.gr-s li.on::before{width:2px;height:20px;margin-left:-1px;background:var(--metal)}.gr-s li span{display:block;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){.gr-s li{font-size:.56rem;padding:12px 0 6px}.gr-h em{font-size:.8rem}.gr-s li span{overflow:visible;text-overflow:clip}}@media(max-width:860px){.gallery .stage{width:min(100%,calc(100svh - 270px));margin-left:auto;margin-right:auto}.gallery .thumbs{justify-content:flex-start;margin-top:6px}}.ptitle{position:relative;z-index:3;font-size:clamp(1.5rem,2.4vw,2rem)!important;margin:30px 0 0!important;padding-left:6px}@media(max-width:860px){.ptitle{margin:22px 0 0!important;font-size:1.35rem!important}}@media(max-width:560px){.product .sub{text-align:center;max-width:none;font-size:clamp(.68rem,3.3vw,.9rem)}}@media(min-width:561px) and (max-width:860px){.product .sub{text-align:center}}</style>
+@media(max-width:560px){.gr-s li{font-size:.56rem;padding:12px 0 6px}.gr-h em{font-size:.8rem}.gr-s li span{overflow:visible;text-overflow:clip}}@media(max-width:860px){.gallery .stage{width:min(100%,calc(100svh - 270px));margin-left:auto;margin-right:auto}.gallery .thumbs{justify-content:flex-start;margin-top:6px}}.ptitle{position:relative;z-index:3;font-size:clamp(1.5rem,2.4vw,2rem)!important;margin:30px 0 0!important;padding-left:6px}@media(max-width:860px){.ptitle{margin:22px 0 0!important;font-size:1.35rem!important}}@media(max-width:560px){.psub{font-size:clamp(.68rem,3.3vw,.9rem)}}.psub{position:relative;z-index:3;max-width:none;margin:6px 0 0;padding-left:6px}</style>
 <link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script>
 </head>
 <body data-reveal-none>
@@ -76,6 +76,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 <header class="topbar"><div class="shell"><a class="brand" href="/" aria-label="Ladfox home"><img class="brand-logo" src="/Images/ladfox-logo-420.webp" alt="Ladfox" width="1536" height="1021" /></a></div></header>
 <main id="main-content"><div class="shell">
 <h1 class="ptitle">The perfect engagement ring</h1>
+<p class="sub psub">Hand-crafted and made to order.<br class="mb"> A flawless 1ct diamond in a gorgeous floral setting.</p>
 
 <div class="product">
 <div class="gallery">
@@ -86,7 +87,6 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 </div>
 </div>
 <form class="info" id="buyForm" novalidate>
-<p class="sub">Hand-crafted and made to order.<br class="mb"> A flawless 1ct diamond in a gorgeous floral setting.</p>
 <p class="price" id="price">&pound;9,999<small id="priceNote">Lab-grown Diamond</small></p>
 
 <fieldset><legend>Diamond</legend><div class="opts">
