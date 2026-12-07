@@ -2338,12 +2338,11 @@
               <h1><span class="hero-kicker">Specialists in Bespoke Engagement Rings</span> <span class="hero-heading-line">Created personally for the one you love.</span></h1>
               <div class="hero-subcopy-row">
                 <div class="hero-subcopy">
-                  <p>We’ve been there -<br>It’s an important decision<br>and there’s many choices to make.</p><p class="hero-promise-title"><strong>Our promise:</strong></p><ul class="hero-promise"><li>A one of a kind beautifully crafted ring</li><li>Personal guidance from design to finish</li><li>Lifetime Warranty</li></ul>
+                  <p>We know how you’re feeling<br>It’s an important decision<br>and there’s many choices to make.</p><p class="hero-promise-title"><strong>Our promise:</strong></p><ul class="hero-promise"><li>A one of a kind beautifully crafted ring</li><li>Personal guidance from design to finish</li><li>Lifetime Warranty for extra peace of mind</li></ul>
                 </div>
 
                 <div class="home-start-actions">
                   <a class="btn btn-soft" id="ringBrowseLink" href="/ring-gallery">View rings</a>
-                  <a class="btn btn-soft" id="ringPriceLink" href="/account?start=price">Get a price</a>
                   <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design">Get a design</a>
                 </div>
               </div>
@@ -2448,6 +2447,7 @@
         </section>
 
         <section class="home-process home-section" aria-labelledby="processShowHeading">
+          <div class="hp-pin">
           <div class="home-section-heading">
             <h2 id="processShowHeading">Our Bespoke Process</h2>
           </div>
@@ -2458,11 +2458,12 @@
               <figure class="hp-step"><div class="hp-media hp-media--black"><img src="Images/jamie-finished-ring-900.webp?v=2" alt="The finished platinum solitaire engagement ring" loading="lazy" decoding="async" style="aspect-ratio:900/900" /></div><figcaption><span>3</span><strong>Final piece</strong><em>Once you approve the design, your ring is created.</em></figcaption><a class="btn btn-primary hp-step-cta" href="/account?start=design">Design yours</a></figure>
             </div>
           </article>
+          </div>
 <style>.hero-subcopy .hero-promise{list-style:none;margin:.35em 0 0;padding:0}.hero-subcopy .hero-promise li{margin:.25em 0}.hero-subcopy .hero-promise li::before{content:"\2605";color:#fbbc04;margin-right:.55em;font-size:.95em}.hero-subcopy .hero-promise-title{margin-top:.9em}</style>
 <style>
 @media (max-width:720px){
 .home-process .hp-steps{display:grid!important;position:relative;height:420vh;align-items:start;gap:0;overflow:visible}
-.home-process .home-section-heading{position:sticky;top:0;z-index:6;margin:0 0 12px!important;padding:14px 0 10px;background:#000;text-align:center}
+.home-process .home-section-heading{position:sticky;top:0;z-index:6;margin:0 0 12px!important;padding:14px 0 10px;background:transparent;text-align:center;pointer-events:none}
 .home-process .hp-step{grid-area:1/1;position:sticky;top:76px;transition:opacity 1.1s ease-in-out;display:flex;flex-direction:column;gap:12px;margin:0;padding:16px;background:#0b0b0b;border:1px solid rgba(255,255,255,.14);border-radius:22px;will-change:opacity}
 html body .home-process .hp-step .hp-media{aspect-ratio:auto!important;width:100%!important;height:min(calc(100vw - 40px),calc(100vh - 290px),calc(100svh - 290px))!important;min-height:220px}
 .home-process .hp-step figcaption{min-height:84px;align-content:start}
@@ -2471,7 +2472,7 @@ html body .home-process .hp-step .hp-media{aspect-ratio:auto!important;width:100
 .home-process .hp-step-cta.is-in{opacity:1;pointer-events:auto}
 html body main .home-process .hp-step-cta{background:#000!important;color:#fff!important;border:1.5px solid #fff!important;box-shadow:none!important}
 html body main .home-process .hp-step-cta:hover,html body main .home-process .hp-step-cta:focus-visible{background:#fff!important;color:#000!important}
-.home-process .hp-step-cta{display:inline-flex!important;align-items:center;justify-content:center;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:0!important;padding:0 24px!important;margin:0;box-shadow:none!important;font-size:.85rem!important;font-weight:800;text-decoration:none;white-space:nowrap}
+.home-process .hp-step-cta{display:inline-flex!important;align-items:center;justify-content:center;position:absolute;left:0;right:0;margin:0 auto!important;bottom:22px;transform:none!important;width:fit-content!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:0!important;padding:0 24px!important;box-shadow:none!important;font-size:.85rem!important;font-weight:800;text-decoration:none;white-space:nowrap}
 .home-process .hp-actions{display:none!important}
 }
 @media (min-width:721px){.home-process .hp-step-cta{display:none!important}}
@@ -2483,19 +2484,33 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
   if(!wrap)return;
   var steps=[].slice.call(wrap.querySelectorAll(".hp-step")),n=steps.length,ticking=false;
   if(n<2)return;
-  function clear(){var hd0=document.querySelector(".home-process .home-section-heading");if(hd0)hd0.style.top="";steps.forEach(function(s){s.style.opacity="";s.style.pointerEvents="";s.style.top="";});var c=wrap.querySelector(".hp-step-cta");if(c)c.classList.remove("is-in");}
+  var sh=-1,lastT=0,lastP=0,clampT=0;
+  function clear(){
+    var hd0=document.querySelector(".home-process .home-section-heading");
+    if(hd0){hd0.style.top="";hd0.style.minHeight="";hd0.style.removeProperty("margin-bottom");}
+    steps.forEach(function(s){s.style.opacity="";s.style.pointerEvents="";s.style.top="";});
+    var c=wrap.querySelector(".hp-step-cta");if(c)c.classList.remove("is-in");
+    sh=-1;
+  }
   function update(){
     ticking=false;
     if(!mq.matches){clear();return;}
-    var hd=document.querySelector(".home-process .home-section-heading"),hh=hd?hd.offsetHeight:0,ch=0;
-    steps.forEach(function(s){ch=Math.max(ch,s.offsetHeight);});
+    var hd=document.querySelector(".home-process .home-section-heading"),ch=0,hh=0;
+    if(hd){hd.style.minHeight="";hd.style.removeProperty("margin-bottom");hh=hd.offsetHeight;}
+    steps.forEach(function(s){s.style.top="";ch=Math.max(ch,s.offsetHeight);});
     var pin=Math.max(8,Math.round((innerHeight-(hh+12+ch))/2));
-    if(hd)hd.style.top=pin+"px";
-    steps.forEach(function(s){s.style.top=(pin+hh+12)+"px";});
     var top=pin+hh+12;
+    if(hd){
+      hd.style.top=pin+"px";
+      /* heading box reaches down to the bottom of the cards, so title and stages are released together at the end */
+      hd.style.minHeight=(hh+12+ch)+"px";
+      hd.style.setProperty("margin-bottom",(-ch)+"px","important");
+    }
+    steps.forEach(function(s){s.style.top=top+"px";});
     var r=wrap.getBoundingClientRect(),h=steps[0].offsetHeight;
     var span=Math.max(1,r.height-h);
-    var p=Math.max(0,Math.min(1,(top-r.top)/span));
+    var praw=(top-r.top)/span;
+    var p=Math.max(0,Math.min(1,praw));
     var active=Math.min(n-1,Math.floor(p/0.8*n));
     var cta=wrap.querySelector(".hp-step-cta");
     if(cta)cta.classList.toggle("is-in",p>=0.88);
@@ -2503,6 +2518,19 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
       s.style.opacity=(i===active)?"1":"0";
       s.style.pointerEvents=(i===active)?"auto":"none";
     });
+    /* pace control: each stage is held for a set time, however hard the swipe, so nobody flies past the stages */
+    if(!rm.matches){
+      var now=Date.now(),cap=[0.255,0.52,0.86],flo=[0,0.285,0.555,0.875];
+      var yOf=function(pp){return Math.round(pageYOffset+(r.top-top)+pp*span);};
+      if(sh<0||(lastP<0&&now-clampT>1200)){sh=0;lastT=now;}
+      else if(lastP>1&&now-clampT>1200){sh=3;lastT=now-5000;}
+      if(sh<3&&praw>cap[sh]){
+        if(now-lastT>=1300){sh++;lastT=now;if(sh<3&&praw>cap[sh])(clampT=now,scrollTo(0,yOf(cap[sh])));}else{(clampT=now,scrollTo(0,yOf(cap[sh])));}
+      }else if(sh>0&&praw<flo[sh]){
+        if(now-lastT>=1300){sh--;lastT=now;if(sh>0&&praw<flo[sh])(clampT=now,scrollTo(0,yOf(flo[sh])));}else{(clampT=now,scrollTo(0,yOf(flo[sh])));}
+      }
+      lastP=praw;
+    }
   }
   function req(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
   addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
