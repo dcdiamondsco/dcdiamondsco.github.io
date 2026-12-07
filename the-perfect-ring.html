@@ -11,13 +11,13 @@
 <meta property="og:title" content="The Perfect Ring | LADFOX" />
 <meta property="og:description" content="1ct round D Flawless diamond in our signature floral setting. Lab-grown or natural." />
 <meta property="og:url" content="https://ladfox.com/the-perfect-ring" />
-<meta property="og:image" content="https://ladfox.com/Images/perfect-ring-gold-front.webp?v=3" />
+<meta property="og:image" content="https://ladfox.com/Images/perfect-ring-gold-front.webp?v=4" />
 <link rel="icon" type="image/png" sizes="1024x1024" href="/Images/Logo%20Inverted.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#000000" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"The Perfect Ring","description":"1ct round D Flawless diamond, excellent cut, polish and symmetry, no fluorescence, in a signature floral setting.","brand":{"@type":"Brand","name":"LADFOX"},"image":["https://ladfox.com/Images/perfect-ring-gold-front.webp?v=3","https://ladfox.com/Images/perfect-ring-rose-front.webp?v=3","https://ladfox.com/Images/perfect-ring-platinum-front.webp?v=3"],"offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"9999","highPrice":"19999","offerCount":"2","availability":"https://schema.org/MadeToOrder"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"The Perfect Ring","description":"1ct round D Flawless diamond, excellent cut, polish and symmetry, no fluorescence, in a signature floral setting.","brand":{"@type":"Brand","name":"LADFOX"},"image":["https://ladfox.com/Images/perfect-ring-gold-front.webp?v=4","https://ladfox.com/Images/perfect-ring-rose-front.webp?v=4","https://ladfox.com/Images/perfect-ring-platinum-front.webp?v=4"],"offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"9999","highPrice":"19999","offerCount":"2","availability":"https://schema.org/MadeToOrder"}}</script>
 <style>
 *{box-sizing:border-box}html{background:#000}body{margin:0;background:#000;color:#f3f1ec;font-family:Manrope,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}.shell{width:min(1180px,100% - 40px);margin:0 auto}
@@ -58,10 +58,10 @@ input[type=text]{width:100%;max-width:360px;min-height:48px;padding:0 14px;borde
 <a class="crumb" href="/">&larr; Back</a>
 <div class="product">
 <div class="gallery">
-<div class="stage"><img id="mainImg" src="/Images/perfect-ring-gold-front.webp?v=3" alt="The Perfect Ring in 18k yellow gold, front view" width="1100" height="1100" /></div>
+<div class="stage"><img id="mainImg" src="/Images/perfect-ring-gold-front.webp?v=4" alt="The Perfect Ring in 18k yellow gold, front view" width="1100" height="1100" /></div>
 <div class="thumbs" role="group" aria-label="Choose a view">
-<button type="button" data-view="front" aria-pressed="true" aria-label="Front view"><img id="t1" src="/Images/perfect-ring-gold-front.webp?v=3" alt="" loading="lazy" /></button>
-<button type="button" data-view="side" aria-pressed="false" aria-label="Side view"><img id="t2" src="/Images/perfect-ring-gold-side.webp?v=3" alt="" loading="lazy" /></button>
+<button type="button" data-view="front" aria-pressed="true" aria-label="Front view"><img id="t1" src="/Images/perfect-ring-gold-front.webp?v=4" alt="" loading="lazy" /></button>
+<button type="button" data-view="side" aria-pressed="false" aria-label="Side view"><img id="t2" src="/Images/perfect-ring-gold-side.webp?v=4" alt="" loading="lazy" /></button>
 </div>
 </div>
 <form class="info" id="buyForm" novalidate>
@@ -104,8 +104,8 @@ var q=function(n){return form.querySelector('input[name="'+n+'"]:checked')};
 function fmt(n){return "\u00a3"+n.toLocaleString("en-GB")}
 function sync(){var s=q("stone").value,m=q("metal"),k=m.dataset.img;
 document.getElementById("price").firstChild.nodeValue=fmt(PRICE[s]);document.getElementById("priceNote").textContent=s==="Lab"?"Lab-grown Diamond":"Natural Diamond";
-img.src="/Images/perfect-ring-"+k+"-"+view+".webp?v=3";img.classList.toggle("is-side",view==="side");img.alt="The Perfect Ring in "+m.value+", "+view+" view";
-document.getElementById("t1").src="/Images/perfect-ring-"+k+"-front.webp?v=3";document.getElementById("t2").src="/Images/perfect-ring-"+k+"-side.webp?v=3"}
+img.src="/Images/perfect-ring-"+k+"-"+view+".webp?v=4";img.classList.toggle("is-side",view==="side");img.alt="The Perfect Ring in "+m.value+", "+view+" view";
+document.getElementById("t1").src="/Images/perfect-ring-"+k+"-front.webp?v=4";document.getElementById("t2").src="/Images/perfect-ring-"+k+"-side.webp?v=4"}
 form.addEventListener("change",sync);document.getElementById("engraving").addEventListener("input",function(){document.getElementById("engCount").textContent=this.value.length>=20?"Maximum 20 characters":""});
 document.querySelectorAll(".thumbs button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;document.querySelectorAll(".thumbs button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});sync()})});
 var rid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g,"").slice(0,60).padEnd(12,"x");
