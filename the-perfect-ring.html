@@ -109,7 +109,7 @@ select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-s
 <div style="margin-top:20px"><label class="lbl" for="engraving" style="display:block">Engraving</label>
 <input id="engraving" form="buyForm" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Forever yours" /><p class="help" id="engCount" style="min-height:1.3em;margin-top:6px"></p></div>
 
-<button class="buy" id="buyBtn" type="submit" form="buyForm">Order securely</button><p class="make-note" style="margin:14px 0 0;color:#a29d93;font-size:.9rem;line-height:1.6">All of our rings are hand-made to order and<br>take up to 5 weeks to be lovingly created.</p>
+<button class="buy" id="buyBtn" type="submit" form="buyForm">Checkout securely</button><p class="make-note" style="margin:14px 0 0;color:#a29d93;font-size:.9rem;line-height:1.6">All of our rings are hand-made to order and<br>take up to 5 weeks to be lovingly created.</p>
 <p class="err" id="err" role="alert"></p>
 </div></section>
 </div></main>
@@ -140,7 +140,7 @@ btn.disabled=true;btn.textContent="Opening secure checkout...";
 try{if(window.gtag)gtag("event","begin_checkout",{currency:"GBP",value:PRICE[q("stone").value],items:[{item_name:"The Perfect Ring"}]})}catch(x){}
 fetch("/.netlify/functions/create-perfect-ring-session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:"pr"+rid+Date.now().toString(36),engraving:document.getElementById("engraving").value,selections:{stoneType:q("stone").value,metal:q("metal").value,ringSize:size},attribution:attribution})})
 .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){if(!x.ok||!x.j.url)throw new Error(x.j.error||"Checkout could not be started.");location.href=x.j.url})
-.catch(function(ex){err.textContent=ex.message||"Checkout could not be started. Please try again.";btn.disabled=false;btn.textContent="Order securely"})});
+.catch(function(ex){err.textContent=ex.message||"Checkout could not be started. Please try again.";btn.disabled=false;btn.textContent="Checkout securely"})});
 if(new URLSearchParams(location.search).get("checkout")==="cancelled")document.getElementById("err").textContent="Checkout was cancelled. Your choices are still here.";
 })();
 </script>
@@ -149,4 +149,5 @@ if(new URLSearchParams(location.search).get("checkout")==="cancelled")document.g
 <script>(function(){var g=document.querySelector(".gallery"),mq=matchMedia("(min-width:861px)");function place(){g.style.marginTop="";if(!mq.matches)return;var t=g.getBoundingClientRect().top+window.scrollY;g.style.marginTop=(-t)+"px"}place();addEventListener("resize",place);addEventListener("load",place);setTimeout(place,600)})();
 </script>
 <script>(function(){var mq=matchMedia("(min-width:861px)"),info=document.getElementById("buyForm"),th=document.querySelector(".thumbs"),mo=document.querySelector(".opts--metal");if(!info||!th||!mo)return;function al(){info.style.marginTop="";if(!mq.matches)return;var t=th.getBoundingClientRect(),m=mo.getBoundingClientRect();var d=(t.top+t.height/2)-(m.top+m.height/2);if(d>0)info.style.marginTop=d+"px"}function run(){requestAnimationFrame(function(){requestAnimationFrame(al)})}run();addEventListener("load",run);addEventListener("resize",run);document.fonts&&document.fonts.ready&&document.fonts.ready.then(run)})();</script>
+<script>(function(){var n=document.querySelector(".make-note"),b=document.getElementById("buyBtn"),m=document.getElementById("main-content");if(!n||!b||!m)return;function go(){n.style.transform="";n.style.marginTop="";var br=b.getBoundingClientRect(),nr=n.getBoundingClientRect(),line=m.getBoundingClientRect().bottom,gap=line-br.bottom,off=(gap-nr.height)/2-(nr.top-br.bottom);n.style.transform="translateY("+off+"px)"}function run(){requestAnimationFrame(function(){requestAnimationFrame(go)})}run();addEventListener("load",run);addEventListener("resize",run);document.fonts&&document.fonts.ready&&document.fonts.ready.then(run)})();</script>
 </body></html>
