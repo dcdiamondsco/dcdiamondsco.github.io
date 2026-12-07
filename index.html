@@ -2543,39 +2543,7 @@ html body main .home-process .hp-step-cta:hover,html body main .home-process .hp
           </div>
         </section>
 
-        <section class="hp-help" aria-labelledby="hpHelpHeading">
-          <h2 id="hpHelpHeading">What would you like us to help you with?</h2>
-          <div class="hp-help__row">
-            <a href="/account?start=design" data-lfx-start="design">Help me design my ring</a>
-            <a href="/account.html?start=price" data-lfx-start="price">I know what I want - give me a price</a>
-            <button type="button" data-hp-open="hpCad" aria-expanded="false">I&rsquo;ve seen what I want - order a CAD design</button>
-            <div class="hp-panel" id="hpCad" hidden>
-                            <p>See your ring in 3D before it is made. Revisions are included, and the fee is credited towards your ring order. Production only begins after your approval.</p>
-              <button class="btn btn-primary" type="button" id="hpCadBtn">Request CAD</button>
-              <p class="hp-msg" id="hpCadMsg" role="status" aria-live="polite"></p>
-            </div>
-          </div>
-          <style>.hp-help{text-align:center;margin:44px auto 0;max-width:640px;padding:0 4px}.hp-help h2{font-size:1.25rem;margin:0 0 18px}.hp-help__row{display:grid;gap:12px}.hp-help__row>a,.hp-help__row>button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 16px;border:1px solid #3a3e46;border-radius:14px;background:#0b0b0d;color:#fff;text-decoration:none;font:inherit;font-weight:600;line-height:1.25;cursor:pointer;text-align:center}.hp-help__row>a:hover,.hp-help__row>button:hover,.hp-help__row>button[aria-expanded="true"]{border-color:#dfe3ea}.hp-panel{text-align:left;border:1px solid #2a2d33;border-radius:14px;background:#0b0b0d;padding:18px}.hp-panel[hidden]{display:none}.hp-panel label{display:block;margin:12px 0 5px;font-size:.85rem;color:#c8ccd4}.hp-panel input,.hp-panel textarea,.hp-panel select{width:100%;box-sizing:border-box;background:#000;border:1px solid #3a3e46;border-radius:10px;color:#fff;padding:11px 12px;font:inherit}.hp-panel textarea{min-height:96px}.hp-panel .btn{margin-top:16px;width:100%}.hp-msg{margin:10px 0 0;font-size:.9rem}.hp-fine{margin:10px 0 0;font-size:.8rem;color:#9a9fa8}.hp-fine a{color:#c8ccd4}.hp-cadprice{font-size:1.1rem;margin:0 0 8px}.hp-help__beat{display:block;margin-top:20px;color:#c8ccd4;text-decoration:none;line-height:1.5}.hp-help__trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:16px 0 0;font-size:.85rem;color:#c8ccd4}</style>
-          <script>
-          (function(){
-            var $=function(i){return document.getElementById(i)};
-            document.querySelectorAll("[data-hp-open]").forEach(function(b){b.addEventListener("click",function(){
-              var p=$(b.dataset.hpOpen),open=p.hidden;
-              document.querySelectorAll(".hp-panel").forEach(function(x){x.hidden=true});
-              document.querySelectorAll("[data-hp-open]").forEach(function(x){x.setAttribute("aria-expanded","false")});
-              if(open){p.hidden=false;b.setAttribute("aria-expanded","true");p.scrollIntoView({behavior:"smooth",block:"nearest"});}
-            })});
-            function post(u,d){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})}
-            $("hpCadBtn").addEventListener("click",function(){
-              var m=$("hpCadMsg"),b=this;b.disabled=true;m.textContent="Opening secure checkout…";
-              var id=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g,"").padEnd(12,"x");
-              post("/.netlify/functions/create-cad-checkout-session",{requestId:id}).then(function(r){
-                if(r.ok&&r.j.url){location.assign(r.j.url)}else{b.disabled=false;m.textContent=(r.j&&r.j.error)||"Checkout could not start. Please try again."}
-              }).catch(function(){b.disabled=false;m.textContent="Checkout could not start. Please try again."});
-            });
-          })();
-          </script>
-        </section>
+        
 
       </div>
     </section>
