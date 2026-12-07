@@ -49,6 +49,23 @@ input[type=text]{width:100%;max-width:360px;min-height:48px;padding:0 14px;borde
 @media(min-width:861px){.gallery{position:relative;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none}.gallery .stage{width:min(100%,calc(100svh - 150px));height:auto;background:transparent;margin-top:130px}.gallery .stage img{object-fit:contain}.gallery .thumbs{position:absolute;left:0;bottom:22px;pointer-events:auto}}
 @media(max-width:860px){.product{grid-template-columns:1fr;gap:26px}.gallery{position:static}.opt span{min-height:46px;padding:0 14px}}
 </style>
+<style id="premium">
+@media(min-width:861px){.product{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px}.gallery .stage{width:min(100%,calc(100svh - 70px))}.gallery{justify-content:flex-start}}
+.crumb{position:relative;z-index:3}.stage img{transform:scale(.94)}.stage img.is-side{transform:scale(.8)}
+h1{font-weight:500;font-size:clamp(2rem,3.2vw,2.7rem);letter-spacing:.01em;margin:0 0 10px}
+.sub{font-size:.95rem;color:#a29d93;margin:0 0 24px;max-width:34ch;line-height:1.6}
+.price{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.5rem;line-height:1;margin:0}
+.price small{display:block;margin:8px 0 0;font-family:Manrope,sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#8d887e;font-weight:600}
+fieldset{margin-top:30px}
+legend,.lbl{font-size:.66rem;letter-spacing:.2em;color:#8d887e;font-weight:700;margin-bottom:12px}
+.opts{gap:8px}
+.opt span{min-height:44px;padding:0 16px;border-radius:3px;border:1px solid rgba(255,255,255,.2);font-weight:600;font-size:.84rem;letter-spacing:.02em;background:transparent}
+.opt input:checked+span{border-color:#fff;background:transparent;box-shadow:inset 0 -2px 0 #fff}
+.sw{width:14px;height:14px;flex-basis:14px}
+select,input[type=text]{border-radius:3px;min-height:44px;font-weight:600;font-size:.88rem;border-color:rgba(255,255,255,.2)}
+.buy{border-radius:2px;min-height:54px;margin-top:32px;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
+.about h2{font-weight:500}
+</style>
 <link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script>
 </head>
 <body data-reveal-none>
