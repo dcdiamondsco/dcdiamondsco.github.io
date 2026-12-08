@@ -82,7 +82,7 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 @media(max-width:860px){html body .hero-enquiry-strip{text-align:center}html body .hero-enquiry-strip h2{text-align:center!important}html body .hero-enquiry-options{display:flex!important;flex-wrap:wrap;justify-content:center!important}html body .hero-enquiry-input,html body .hero-enquiry-strip textarea{text-align:center}html body .hero-enquiry-input::placeholder{text-align:center}html body .hero-enquiry-strip .hero-enquiry-status,html body .hero-enquiry-strip [id$="Status"],html body .hero-enquiry-strip [role="status"],html body .hero-enquiry-strip .error,html body .hero-enquiry-strip small{text-align:center!important}}
 
 /* consistent site footer */
-.lfx-footer{background:#000!important;color:#a9a9a9!important;border-top:1px solid rgba(255,255,255,.12)!important;margin:48px 0 0!important;padding:32px 20px 40px!important;text-align:center!important;font:400 .8125rem/1.7 Manrope,system-ui,sans-serif!important;position:relative!important}
+.lfx-footer{background:#000!important;color:#a9a9a9!important;border-top:0!important;margin:48px 0 0!important;padding:32px 20px 40px!important;text-align:center!important;font:400 .8125rem/1.7 Manrope,system-ui,sans-serif!important;position:relative!important}
 .lfx-footer *{font-family:inherit!important}
 .lfx-footer__in{max-width:720px;margin:0 auto}
 .lfx-footer p{margin:0 0 12px!important;color:#a9a9a9!important;font-size:.8125rem!important}
