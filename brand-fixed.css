@@ -99,3 +99,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 /*lfx-stepgap*/@media(max-width:720px){html body .home-process .hp-step{top:163px!important}}
 
 /*lfx-marquee*/.proposal-showcase{width:100vw!important;max-width:100vw!important;position:relative;left:50%;margin-left:-50vw!important;margin-right:0!important}.proposal-marquee{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.proposal-marquee::before,.proposal-marquee::after{display:none!important}
+
+/*lfx-nobox2*/.hero-enquiry-strip,.article-note,.lfx-review,.similar-cta,.intro,.direct-options,.principle,.faq-item,.jump-nav,details,.wk-cmp,main .container{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}.section-card,.hero-figure{border:0!important;box-shadow:none!important}
