@@ -161,3 +161,4 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .l
 .form-card,.review-card,.trust-item,.hero-stat{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
 .lfx-cta-video{z-index:-1}
 html body main .hero .lfx-moved-actions a#ringBrowseLink{isolation:isolate}
+.lfx-cta-video{-webkit-mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%)}
