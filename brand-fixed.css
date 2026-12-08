@@ -239,3 +239,6 @@ html body main .home-process{margin-bottom:84px!important}
 html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{opacity:1}
 html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{opacity:1}
 }
+/*lfx-cta-text-dim*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{color:rgba(255,255,255,.55)!important;transition:color .35s ease,transform .25s ease,opacity .9s ease!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a.lfx-active{color:#fff!important}
