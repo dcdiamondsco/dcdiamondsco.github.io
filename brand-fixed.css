@@ -163,7 +163,7 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .l
 html body main .hero .lfx-moved-actions a#ringBrowseLink{isolation:isolate}
 .lfx-cta-video{-webkit-mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%)}
 /*lfx-cta-right*/
-.lfx-cta-video{transform:translateX(17%) scale(.82);transform-origin:50% 50%}
+.lfx-cta-video{transform:translateX(17%) scale(.68);transform-origin:50% 50%}
 html body main .hero .lfx-moved-actions a#ringBrowseLink{justify-content:flex-start!important;padding-left:9%!important;text-align:left}
 /*lfx-cta-hover*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringBrowseLink:active{background-image:none!important;background-color:#000!important;opacity:1!important;transform:none!important;filter:grayscale(1)!important}
