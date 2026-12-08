@@ -201,3 +201,6 @@ html body .lfx-happy{margin-bottom:40px!important}
 .hero-promise-title{margin-bottom:22px!important}
 /*lfx-promise-bold*/
 .hero-promise-title,.hero-promise-title strong,.hero-promise,.hero-promise li{font-weight:800!important}
+/*lfx-design-img*/
+html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{background-image:none!important;position:relative!important;isolation:isolate}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cta-img) center/72% auto no-repeat;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%)}
