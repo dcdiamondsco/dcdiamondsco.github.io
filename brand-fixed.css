@@ -230,3 +230,7 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink{padding-left:16%!import
 @media(max-width:720px){
 html body main .home-process .hp-story .hp-step-cta.lfx-cta-fixed{position:static!important;display:flex!important;opacity:1!important;pointer-events:auto!important;margin:8px auto 0!important;left:auto!important;right:auto!important;bottom:auto!important;width:fit-content!important}
 }
+@media(max-width:720px){
+html body main .home-process .hp-story .hp-step-cta.lfx-cta-fixed{margin:34px auto 0!important}
+html body main .home-process{margin-bottom:84px!important}
+}
