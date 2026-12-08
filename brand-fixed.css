@@ -93,3 +93,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 /* seamless background under the enquiry strip and footer */
 .lfx-capture{border-top:0!important;background:transparent!important}
 .lfx-footer{background:transparent!important}
+
+/*lfx-nobox*/.hero-card,.contents,.article-card,.cta-card,.related-card,.option-card,.question-card,.guide-card,.info-card,.direct-card,.supplier-card,.trust-card,.spec-card,.contact-card,.category-card,.terms-panel,.size-panel,.price-panel,.panel,.process-strip,.faq-panel,.related-panel,.card{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
