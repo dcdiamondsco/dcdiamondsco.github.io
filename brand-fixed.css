@@ -118,3 +118,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 .testimonials-controls{gap:8px!important;flex-wrap:wrap;justify-content:center;padding:0 16px}
 
 .testimonial{align-content:start!important;row-gap:0!important}.testimonial::before{margin-bottom:6px!important}.testimonial>strong{margin-top:8px!important}
+
+.testimonials-controls{display:none!important}
