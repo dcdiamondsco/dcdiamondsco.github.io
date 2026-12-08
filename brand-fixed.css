@@ -95,3 +95,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 .lfx-footer{background:transparent!important}
 
 /*lfx-nobox*/.hero-card,.contents,.article-card,.cta-card,.related-card,.option-card,.question-card,.guide-card,.info-card,.direct-card,.supplier-card,.trust-card,.spec-card,.contact-card,.category-card,.terms-panel,.size-panel,.price-panel,.panel,.process-strip,.faq-panel,.related-panel,.card{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+
+/*lfx-stepgap*/@media(max-width:720px){html body .home-process .hp-step{top:163px!important}}
