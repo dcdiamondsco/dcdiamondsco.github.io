@@ -75,3 +75,41 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/*lfx-reveal-all*/
+(function(){
+  if(document.body.hasAttribute('data-reveal-none')||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function init(){
+    var sel='main > *, main section, main .container > *, main article > *, main .guides > *, main .art-fig, main .faq-list > *, footer, .lfx-footer, .lfx-former, main h2, main h3, main p, main figure, main ul, main ol, main table, main details, main .card, main .panel';
+    var all=Array.prototype.slice.call(document.querySelectorAll(sel));
+    var set=new Set(all);
+    var vh=window.innerHeight;
+    var t=all.filter(function(e){
+      if(e.classList.contains('scroll-blackout')||e.closest('.scroll-blackout'))return false;
+      if(e.closest('header,.topbar,#quickMessagePanel,.hero,.home-process,.lfx-qm,.wk-hero'))return false;
+      var cs=getComputedStyle(e);
+      if(cs.position==='fixed'||cs.position==='sticky')return false;
+      if(e.getBoundingClientRect().top<vh*0.85)return false;
+      var p=e.parentElement;while(p){if(set.has(p)&&p.classList.contains('lfx-ra'))return false;p=p.parentElement}
+      e.classList.add('lfx-ra');return true;
+    });
+    // keep only outermost
+    t=t.filter(function(e){var p=e.parentElement;while(p){if(p.classList&&p.classList.contains('lfx-ra'))return false;p=p.parentElement}return true});
+    document.querySelectorAll('.lfx-ra').forEach(function(e){if(t.indexOf(e)<0)e.classList.remove('lfx-ra')});
+    if(!t.length)return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('is-visible',en.isIntersecting)})},{threshold:0,rootMargin:'0px 0px 10% 0px'});
+    t.forEach(function(e){e.classList.add('scroll-blackout');io.observe(e)});
+  }
+  if(document.readyState==='complete')setTimeout(init,50);else window.addEventListener('load',function(){setTimeout(init,50)});
+})();
+
+/*lfx-cta-reveal*/
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  function init(){
+    var e=document.querySelector('.lfx-moved-actions');if(!e||e.classList.contains('scroll-blackout'))return;
+    e.classList.add('scroll-blackout');
+    new IntersectionObserver(function(es){es.forEach(function(en){e.classList.toggle('is-visible',en.isIntersecting)})},{threshold:.4}).observe(e);
+  }
+  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();
