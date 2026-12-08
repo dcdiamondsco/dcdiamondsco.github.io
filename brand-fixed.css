@@ -138,3 +138,5 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero 
 /*lfx-gallery-blend*/
 .g-item{background:transparent!important;border-radius:0!important}
 .g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+
+.hero-promise-title{margin-top:44px!important}
