@@ -107,9 +107,11 @@
 (function(){
   if(!('IntersectionObserver' in window))return;
   function init(){
-    var e=document.querySelector('.lfx-moved-actions');if(!e||e.classList.contains('scroll-blackout'))return;
-    e.classList.add('scroll-blackout');
-    new IntersectionObserver(function(es){es.forEach(function(en){e.classList.toggle('is-visible',en.isIntersecting)})},{threshold:.4}).observe(e);
+    var box=document.querySelector('.lfx-moved-actions');if(!box)return;
+    box.classList.remove('scroll-blackout','is-visible');
+    var els=[document.getElementById('ringBrowseLink'),document.getElementById('ringDesignerLink')].filter(Boolean);
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('is-visible',en.isIntersecting)})},{threshold:.5});
+    els.forEach(function(e){e.classList.add('scroll-blackout');io.observe(e)});
   }
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
