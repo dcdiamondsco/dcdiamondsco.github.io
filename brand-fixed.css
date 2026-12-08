@@ -270,7 +270,6 @@ html body main #personalHeading{font-weight:800!important}
 /*lfx-no-family-team*/
 .home-personal .home-eyebrow{display:none!important}
 /*lfx-no-process-heading*/
-html body main .home-process .hp-pin .home-section-heading{display:none!important}
 /*lfx-video-grow-from-small*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{transform:translateX(24%) scale(.42)!important}
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(24%) scale(.44)!important}
@@ -321,3 +320,9 @@ html body .hero h1 .hero-heading-line,html body .hero-promise-title,html body .h
 html body .testimonials .testimonial>strong{text-align:right!important;justify-self:end!important;width:100%!important}
 /*lfx-testimonial-name-left*/
 html body .testimonials .testimonial>strong{padding-right:28px!important;box-sizing:border-box!important}
+/*lfx-process-heading-back*/
+html body main .home-process .hp-pin .home-section-heading{display:block!important}
+html body main #processShowHeading{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important;color:#fff!important;text-align:center!important;font-size:23px!important;line-height:1.2!important}
+@media(min-width:721px){html body main #processShowHeading{font-size:clamp(34px,3.6vw,50px)!important}}
+html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important;color:#fff!important;text-align:center!important;font-size:23px!important;line-height:1.2!important}
+@media(min-width:721px){html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:clamp(34px,3.6vw,50px)!important}}
