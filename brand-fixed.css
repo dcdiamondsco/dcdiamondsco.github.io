@@ -248,3 +248,12 @@ html body .lfx-design-cta-wrap+.lfx-former{margin-top:80px!important}
 /*lfx-testimonial-bigger*/
 .testimonial{grid-template-columns:minmax(0,1fr) 128px!important}
 .testimonial-photo{width:128px!important}
+/*lfx-cta-animate*/
+.lfx-cta-video{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important;transform:scale(.94)}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(15%) scale(.6)}
+html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible::before{transform:scale(1.04)}
+@media(max-width:720px){
+html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(17%) scale(.6)}
+html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{transform:scale(1.04)}
+}
