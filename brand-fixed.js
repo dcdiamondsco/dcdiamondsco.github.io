@@ -157,3 +157,13 @@
   }
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
+/*lfx-process-heading-free*/
+(function(){
+  function init(){
+    var h=document.getElementById('processShowHeading');if(!h)return;
+    function strip(){['font-size','font-weight','line-height','letter-spacing','font-family'].forEach(function(p){if(h.style.getPropertyValue(p))h.style.removeProperty(p)})}
+    strip();
+    new MutationObserver(strip).observe(h,{attributes:true,attributeFilter:['style']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
