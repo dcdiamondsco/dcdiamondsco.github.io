@@ -215,3 +215,5 @@ html body .lfx-footer__in{display:flex;flex-direction:column;gap:0}
 html body .lfx-design-cta{display:inline-flex;align-items:center;justify-content:center;padding:15px 34px;border:1.5px solid #fff!important;border-radius:999px;background:transparent!important;color:#fff!important;font:700 1rem/1 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:none!important;transition:background .2s,color .2s}
 html body .lfx-design-cta:hover,html body .lfx-design-cta:focus-visible{background:#fff!important;color:#000!important}
 html body .lfx-design-cta-wrap+.lfx-former{margin-top:36px!important}
+/*lfx-promise-title-match*/
+html body .hero-promise-title,html body .hero-promise-title strong{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
