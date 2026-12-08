@@ -79,30 +79,31 @@
 (function(){
   if(document.body.hasAttribute('data-reveal-none')||!('IntersectionObserver' in window))return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function stuck(e){var p=e;while(p&&p!==document.body){var pos=getComputedStyle(p).position;if(pos==='fixed'||pos==='sticky')return true;p=p.parentElement}return false}
   function init(){
-    var sel='main > *, main section, main .container > *, main article > *, main .guides > *, main .art-fig, main .faq-list > *, footer, .lfx-footer, .lfx-former, main h2, main h3, main p, main figure, main ul, main ol, main table, main details, main .card, main .panel';
-    var all=Array.prototype.slice.call(document.querySelectorAll(sel));
-    var set=new Set(all);
+    var sel='main p, main h1, main h2, main h3, main h4, main li, main figure, main img, main details, main .btn, main a.btn, main button, main label, main blockquote, main table, main .art-fig, footer p, footer a, footer h2, footer h3, .lfx-former';
     var vh=window.innerHeight;
+    var skip='header,.topbar,#quickMessagePanel,.home-process,.lfx-qm,.wk-hero,.lfx-moved-actions,.scroll-blackout,.testimonials,.quick-message-bubble,.xs-btns,.xmas-strip,.hp-steps,[data-ring-rotator],.lfx-pin,.lfx-pin-tag,.lfx-pin-review,nav,.menu-toggle,.cookie,[id*=cookie],[class*=cookie]';
+    var all=Array.prototype.slice.call(document.querySelectorAll(sel));
     var t=all.filter(function(e){
-      if(e.classList.contains('scroll-blackout')||e.closest('.scroll-blackout'))return false;
-      if(e.closest('header,.topbar,#quickMessagePanel,.hero,.home-process,.lfx-qm,.wk-hero'))return false;
-      var cs=getComputedStyle(e);
-      if(cs.position==='fixed'||cs.position==='sticky')return false;
-      if(e.getBoundingClientRect().top<vh*0.85)return false;
-      var p=e.parentElement;while(p){if(set.has(p)&&p.classList.contains('lfx-ra'))return false;p=p.parentElement}
-      e.classList.add('lfx-ra');return true;
+      if(e.closest(skip))return false;
+      if(e.querySelector&&e.querySelector('main p, main li, main h2, main h3, main figure, main details, main img, main .btn')&&!e.matches('figure,details'))return false;
+      if(e.tagName==='IMG'&&e.closest('figure,.btn,a,button,label'))return false;
+      if(e.matches('li')&&e.closest('details'))return false;
+      var r=e.getBoundingClientRect();
+      if(r.height===0||r.top<vh*0.85)return false;
+      if(stuck(e))return false;
+      return true;
     });
-    // keep only outermost
-    t=t.filter(function(e){var p=e.parentElement;while(p){if(p.classList&&p.classList.contains('lfx-ra'))return false;p=p.parentElement}return true});
-    document.querySelectorAll('.lfx-ra').forEach(function(e){if(t.indexOf(e)<0)e.classList.remove('lfx-ra')});
+    // nested duplicates: drop descendants of other targets
+    var set=new Set(t);
+    t=t.filter(function(e){var p=e.parentElement;while(p){if(set.has(p))return false;p=p.parentElement}return true});
     if(!t.length)return;
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('is-visible',en.isIntersecting)})},{threshold:0,rootMargin:'0px 0px 10% 0px'});
-    t.forEach(function(e){e.classList.add('scroll-blackout');io.observe(e)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('is-visible',en.isIntersecting)})},{threshold:0,rootMargin:'0px 0px -6% 0px'});
+    t.forEach(function(e){e.classList.add('scroll-blackout','lfx-ra');io.observe(e)});
   }
-  if(document.readyState==='complete')setTimeout(init,50);else window.addEventListener('load',function(){setTimeout(init,50)});
+  if(document.readyState==='complete')setTimeout(init,60);else window.addEventListener('load',function(){setTimeout(init,60)});
 })();
-
 /*lfx-cta-reveal*/
 (function(){
   if(!('IntersectionObserver' in window))return;

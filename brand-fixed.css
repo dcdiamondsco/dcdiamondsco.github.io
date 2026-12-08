@@ -170,8 +170,6 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .h
 html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:active{background-image:var(--cta-img)!important;background-color:#000!important;opacity:1!important;transform:none!important;filter:grayscale(1)!important}
 html body main .hero .lfx-moved-actions a:hover{color:#fff!important}
 .hero-promise-title{margin-top:90px!important}
-/*lfx-happy-sans*/
-html body .lfx-happy{font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;text-align:left!important;letter-spacing:-.01em;font-size:clamp(1.25rem,5vw,1.7rem)!important;padding:0 16px}
 /*lfx-cta-onebyone*/
 html body main .hero .lfx-moved-actions a.scroll-blackout{opacity:0!important;transform:translateY(40px)!important;transition:opacity .9s ease,transform .9s ease!important}
 html body main .hero .lfx-moved-actions a.scroll-blackout.is-visible{opacity:1!important;transform:none!important}
@@ -181,3 +179,6 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-vi
 /*lfx-cta-wobble*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible{transition:transform .25s ease,opacity .9s ease!important}
 html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visible:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{transform:translateY(-4px) scale(1.012)!important}
+
+.lfx-happy{text-align:center!important}
+.testimonial::before{display:none!important;content:none!important}
