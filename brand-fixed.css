@@ -124,3 +124,6 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 html body main .hero .testimonials,html body main .testimonials{margin-top:96px!important}
 
 .lfx-qm textarea{min-height:210px!important;height:210px}
+
+html body main .hero .home-start-actions.lfx-moved-actions{display:flex!important;justify-content:center;gap:12px;margin:36px auto 0!important;padding:0 16px;order:0!important;width:100%;max-width:520px}.lfx-moved-actions .btn{flex:1 1 0;min-width:0}
+html body main .hero .home-start-actions.lfx-moved-actions{margin-bottom:64px!important}.lfx-moved-actions .btn{font-size:1rem!important;font-weight:700!important}
