@@ -90,3 +90,6 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 .lfx-footer a{color:#e6e6e6!important;text-decoration:none!important}
 .lfx-footer a:hover{text-decoration:underline!important}
 .lfx-footer__links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:6px}
+/* seamless background under the enquiry strip and footer */
+.lfx-capture{border-top:0!important;background:transparent!important}
+.lfx-footer{background:transparent!important}
