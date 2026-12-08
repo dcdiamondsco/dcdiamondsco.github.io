@@ -113,3 +113,16 @@
   }
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
+/*lfx-cta-video*/
+(function(){
+  function init(){
+    var a=document.getElementById('ringBrowseLink');
+    if(!a||a.querySelector('video'))return;
+    var v=document.createElement('video');
+    v.src='/Images/oval-hidden-halo.mp4';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.className='lfx-cta-video';
+    a.insertBefore(v,a.firstChild);
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }
+  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();

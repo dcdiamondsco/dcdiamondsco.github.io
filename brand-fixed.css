@@ -150,3 +150,6 @@ html body main .hero .home-start-actions.lfx-moved-actions{width:100vw!important
 html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{width:100%!important;height:46vw!important;min-height:200px!important;max-height:420px!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;font-size:0!important;color:transparent!important;text-shadow:none!important;background-color:#000!important;background-image:var(--cta-img)!important;background-size:cover!important;background-position:center!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
 html body main .hero .lfx-moved-actions a#ringBrowseLink{--cta-img:url(/Images/jamie-finished-poster.jpg)}
 html body main .hero .lfx-moved-actions a#ringDesignerLink{--cta-img:url(/Images/josh-sketch.jpg)}
+/*lfx-cta-video*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink{position:relative!important;overflow:hidden;background-image:none!important}
+.lfx-cta-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;background:#000;pointer-events:none}
