@@ -2338,7 +2338,7 @@
               <h1><span class="hero-kicker">Specialists in Bespoke Engagement Rings</span> <span class="hero-heading-line">Created personally for the one you love.</span></h1>
               <div class="hero-subcopy-row">
                 <div class="hero-subcopy">
-                  <p class="hero-getit"><span>We get it</span><span class="gi-sep"> - </span><span>It’s a big decision</span></p><p class="hero-promise-title"><strong>Our promise to you:</strong></p><ul class="hero-promise"><li>A one of a kind beautifully crafted ring</li><li>Personal guidance from design to finish</li><li>Lifetime warranty for extra peace of mind</li></ul>
+                  <p class="hero-getit"><span>We get it</span><span class="gi-sep"> - </span><span>It’s a big decision</span></p><p class="hero-promise-title"><strong>Our promise to you:</strong></p><ul class="hero-promise" data-promise-reveal><li>A one of a kind beautifully crafted ring</li><li>Personal guidance from design to finish</li><li>Lifetime warranty for extra peace of mind</li></ul>
                 </div>
               </div>
             </div>
@@ -3340,7 +3340,28 @@ fetch("/.netlify/functions/account-auth",{method:"POST",headers:{"Content-Type":
 <style>/* Design Your Ring sits below the paragraph on every screen size */.hero .hero-subcopy{order:1!important;margin-top:30px!important;margin-bottom:0!important}.hero .hero-visual .home-start-actions{order:2!important;margin-top:24px!important;margin-bottom:34px!important}@media (max-width:720px){.hero .hero-subcopy{margin-top:30px!important;margin-bottom:0!important}.hero .hero-visual .home-start-actions{margin-top:24px!important;margin-bottom:0!important}}</style>
 <style>@media (max-width:720px){.hero .hero-visual{padding-bottom:0!important}.hero .testimonials{margin-top:48px!important}}</style>
 <script src="/assets/journey-events.js?v=20261205-1" defer></script>
-<script>(function(){function f(){var a=document.querySelector(".hero-heading-line"),b=document.getElementById("processShowHeading");if(!a||!b)return;b.style.setProperty("font-size",getComputedStyle(a).fontSize,"important");b.style.setProperty("line-height","1.25","important");b.style.setProperty("font-weight",getComputedStyle(a).fontWeight,"important")}addEventListener("load",f);addEventListener("resize",f);document.addEventListener("DOMContentLoaded",f);document.fonts&&document.fonts.ready&&document.fonts.ready.then(f);f()})();</script></body>
+<script>(function(){function f(){var a=document.querySelector(".hero-heading-line"),b=document.getElementById("processShowHeading");if(!a||!b)return;b.style.setProperty("font-size",getComputedStyle(a).fontSize,"important");b.style.setProperty("line-height","1.25","important");b.style.setProperty("font-weight",getComputedStyle(a).fontWeight,"important")}addEventListener("load",f);addEventListener("resize",f);document.addEventListener("DOMContentLoaded",f);document.fonts&&document.fonts.ready&&document.fonts.ready.then(f);f()})();</script><style>
+@media (prefers-reduced-motion: no-preference){
+  .hero-promise[data-promise-reveal].promise-ready > li{opacity:0;transform:translateY(32px);filter:brightness(0) saturate(0) blur(12px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+  .hero-promise[data-promise-reveal].promise-ready.promise-visible > li{opacity:1;transform:none;filter:none}
+  .hero-promise.promise-visible > li:nth-child(2){transition-delay:.12s}
+  .hero-promise.promise-visible > li:nth-child(3){transition-delay:.24s}
+}
+</style>
+<script>
+(function(){
+  var list=document.querySelector('[data-promise-reveal]');
+  if(!list||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.hasAttribute('data-reveal-none'))return;
+  list.classList.add('scroll-blackout','is-visible','promise-ready');
+  var io=new IntersectionObserver(function(entries){
+    if(entries.some(function(e){return e.isIntersecting})){
+      list.classList.add('promise-visible');io.disconnect();
+    }
+  },{threshold:0,rootMargin:'0px 0px 0px 0px'});
+  io.observe(list);
+})();
+</script>
+</body>
 </html>
 
 
