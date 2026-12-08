@@ -203,7 +203,7 @@ html body .lfx-happy{margin-bottom:40px!important}
 .hero-promise-title,.hero-promise-title strong,.hero-promise,.hero-promise li{font-weight:800!important}
 /*lfx-design-img*/
 html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{background-image:none!important;position:relative!important;isolation:isolate}
-html body main .hero .lfx-moved-actions a#ringDesignerLink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cta-img) center/72% auto no-repeat;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%)}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cta-img) center/72% auto no-repeat;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%)}
 /*lfx-footer-even*/
 html body .lfx-former{margin:48px auto 0!important;padding:0 16px!important;line-height:1.7!important}
 html body .lfx-footer{margin-top:0!important;padding:14px 20px 40px!important}
@@ -218,7 +218,7 @@ html body .lfx-design-cta-wrap+.lfx-former{margin-top:36px!important}
 /*lfx-promise-title-match*/
 html body .hero-promise-title,html body .hero-promise-title strong{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
 /*lfx-cta-fade-hover*/
-.lfx-cta-video{opacity:.55;transition:opacity .35s ease}
+.lfx-cta-video{opacity:.35;transition:opacity .35s ease}
 html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:opacity .35s ease}
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{opacity:1}
 html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible::before{opacity:1}
@@ -240,7 +240,7 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-vid
 html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{opacity:1}
 }
 /*lfx-cta-text-dim*/
-html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{color:rgba(255,255,255,.55)!important;transition:color .35s ease,transform .25s ease,opacity .9s ease!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{color:#fff!important;transition:transform .25s ease,opacity .9s ease!important}
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a.lfx-active{color:#fff!important}
 /*lfx-design-cta-space*/
 .lfx-design-cta-wrap{margin-top:110px!important}
