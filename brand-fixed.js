@@ -57,3 +57,21 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/*lfx-testimonial-height*/
+(function(){
+  function init(){
+    var sl=document.querySelector('[data-testimonials-slider]');
+    var tr=sl&&sl.querySelector('.testimonials-track');
+    if(!sl||!tr)return;
+    var items=[].slice.call(tr.querySelectorAll('.testimonial'));
+    if(!items.length)return;
+    sl.style.transition='height .35s ease';
+    function idx(){var m=/translateX\(-?([\d.]+)%\)/.exec(tr.style.transform||'');return m?Math.round(parseFloat(m[1])/100):0;}
+    function fit(){var a=items[Math.min(idx(),items.length-1)];if(a)sl.style.height=a.offsetHeight+'px';}
+    new MutationObserver(fit).observe(tr,{attributes:true,attributeFilter:['style']});
+    window.addEventListener('resize',fit);window.addEventListener('load',fit);
+    [].forEach.call(sl.querySelectorAll('img'),function(i){i.addEventListener('load',fit)});
+    fit();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
