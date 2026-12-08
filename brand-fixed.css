@@ -267,3 +267,5 @@ html body main section.hero h1 span.hero-kicker,html body main section.home-proc
 html body main .hero h1 .hero-heading-line,html body main .hero h1 .hero-heading-line *,html body main #personalHeading,html body main .home-personal p:not(.home-eyebrow),html body main .home-faq summary,html body main .home-faq details p,html body main .home-faq details a{font-family:Manrope,system-ui,sans-serif!important;font-size:.96rem!important;line-height:1.65!important;letter-spacing:0!important}
 html body main .hero h1 .hero-heading-line,html body main #personalHeading{font-weight:800!important}
 @media(min-width:721px){html body main .hero h1 .hero-heading-line{font-size:.96rem!important}}
+/*lfx-no-before-start*/
+.home-faq .home-section-heading{display:none!important}
