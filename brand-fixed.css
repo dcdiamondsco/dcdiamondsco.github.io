@@ -199,3 +199,5 @@ html body main .home-process .hp-step.lfx-on .hp-step-cta{opacity:1!important;po
 html body .lfx-happy{margin-bottom:40px!important}
 /*lfx-promise-gap*/
 .hero-promise-title{margin-bottom:22px!important}
+/*lfx-promise-bold*/
+.hero-promise-title,.hero-promise-title strong,.hero-promise,.hero-promise li{font-weight:800!important}
