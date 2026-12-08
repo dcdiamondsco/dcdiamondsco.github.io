@@ -226,3 +226,7 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html bo
 .testimonial-photo{border-radius:0!important;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%);mask-composite:intersect}
 /*lfx-viewrings-right*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink{padding-left:16%!important}
+/*lfx-steps-cta-always*/
+@media(max-width:720px){
+html body main .home-process .hp-story .hp-step-cta.lfx-cta-fixed{position:static!important;display:flex!important;opacity:1!important;pointer-events:auto!important;margin:8px auto 0!important;left:auto!important;right:auto!important;bottom:auto!important;width:fit-content!important}
+}
