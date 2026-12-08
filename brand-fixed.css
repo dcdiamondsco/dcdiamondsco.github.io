@@ -283,3 +283,5 @@ html body .hero-promise li{font-size:clamp(.74rem,3.55vw,.95rem)!important;white
 html body .hero-subcopy .hero-promise li{margin:0 0 1.15em!important}
 /*lfx-happy-original*/
 html body .lfx-happy{font-family:inherit!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;letter-spacing:normal!important;text-transform:none!important;color:inherit!important;line-height:1.2!important;font-weight:inherit!important}
+/*lfx-kicker-up*/
+html body .hero h1 .hero-kicker{position:relative!important;top:-14px!important}
