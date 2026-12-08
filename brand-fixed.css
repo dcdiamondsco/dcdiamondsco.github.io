@@ -258,15 +258,13 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-vid
 html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{transform:scale(1.04)}
 }
 /*lfx-eyebrow-all*/
-html body .lfx-tag,html body .lfx-pin-tag,html body .hero-kicker,html body .lfx-happy,html body main .home-process .home-section-heading h2,html body #processShowHeading,html body #faqHeading,html body .home-faq .home-section-heading h2{font-family:Manrope,system-ui,sans-serif!important;font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important;line-height:1.7!important}
-html body .topbar .brand-block .lfx-tag,html body .hero h1 .hero-kicker,html body main .home-process .home-section-heading #processShowHeading,html body main .home-process .hp-pin .home-section-heading h2{font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;font-family:Manrope,system-ui,sans-serif!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important}
-@media(min-width:721px){html body .hero h1 .hero-kicker{font-size:.72rem!important}}
-html body main section.hero h1 span.hero-kicker,html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;font-family:Manrope,system-ui,sans-serif!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important;line-height:1.7!important}
-@media(min-width:721px){html body main section.hero h1 span.hero-kicker,html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:.72rem!important}}
+html body .lfx-tag,html body .lfx-pin-tag,html body .lfx-happy,html body main .home-process .home-section-heading h2,html body #processShowHeading,html body #faqHeading,html body .home-faq .home-section-heading h2{font-family:Manrope,system-ui,sans-serif!important;font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important;line-height:1.7!important}
+html body .topbar .brand-block .lfx-tag,html body main .home-process .home-section-heading #processShowHeading,html body main .home-process .hp-pin .home-section-heading h2{font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;font-family:Manrope,system-ui,sans-serif!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important}
+html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;font-family:Manrope,system-ui,sans-serif!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important;line-height:1.7!important}
+@media(min-width:721px){html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:.72rem!important}}
 /*lfx-match-promise*/
-html body main .hero h1 .hero-heading-line,html body main .hero h1 .hero-heading-line *,html body main #personalHeading,html body main .home-personal p:not(.home-eyebrow),html body main .home-faq summary,html body main .home-faq details p,html body main .home-faq details a{font-family:Manrope,system-ui,sans-serif!important;font-size:.96rem!important;line-height:1.65!important;letter-spacing:0!important}
-html body main .hero h1 .hero-heading-line,html body main #personalHeading{font-weight:800!important}
-@media(min-width:721px){html body main .hero h1 .hero-heading-line{font-size:.96rem!important}}
+html body main #personalHeading,html body main .home-personal p:not(.home-eyebrow),html body main .home-faq summary,html body main .home-faq details p,html body main .home-faq details a{font-family:Manrope,system-ui,sans-serif!important;font-size:.96rem!important;line-height:1.65!important;letter-spacing:0!important}
+html body main #personalHeading{font-weight:800!important}
 /*lfx-no-before-start*/
 .home-faq .home-section-heading{display:none!important}
 /*lfx-no-family-team*/
