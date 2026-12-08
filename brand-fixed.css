@@ -313,3 +313,5 @@ html body .testimonials .testimonial>strong{align-self:start!important;margin:0!
 html body .testimonials .testimonial>.testimonial-photo{align-self:center!important}
 /*lfx-happy-font*/
 html body .lfx-happy{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important;font-size:1.05rem!important;line-height:1.45!important;color:rgba(255,255,255,.92)!important}
+/*lfx-happy-bigger*/
+html body .lfx-happy{font-size:clamp(.9rem,4.35vw,1.9rem)!important;text-wrap:balance!important;line-height:1.35!important}
