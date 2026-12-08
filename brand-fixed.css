@@ -131,3 +131,5 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero 
 .testimonial{align-self:flex-start!important}html body main .hero .home-start-actions.lfx-moved-actions{margin-top:24px!important}
 
 .lfx-topfade{position:fixed;top:0;left:0;right:0;height:140px;pointer-events:none;z-index:40;opacity:0;background:linear-gradient(180deg,#000 0,#000 38%,rgba(0,0,0,.6) 70%,rgba(0,0,0,0) 100%)}
+
+.lfx-happy{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1,"onum" 0!important}
