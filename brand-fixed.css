@@ -317,3 +317,5 @@ html body .lfx-happy{font-family:"Cormorant Garamond",Georgia,serif!important;fo
 html body .lfx-happy{font-size:clamp(.9rem,4.35vw,1.9rem)!important;text-wrap:balance!important;line-height:1.35!important}
 /*lfx-italic-serif-lines*/
 html body .hero h1 .hero-heading-line,html body .hero-promise-title,html body .hero-promise-title strong{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important}
+/*lfx-testimonial-name-right*/
+html body .testimonials .testimonial>strong{text-align:right!important;justify-self:end!important;width:100%!important}
