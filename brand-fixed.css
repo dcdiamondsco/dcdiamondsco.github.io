@@ -137,7 +137,7 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero 
 @media (prefers-reduced-motion:reduce){.scroll-blackout,.scroll-blackout.is-visible{opacity:1;transform:none;filter:none;transition:none}}
 /*lfx-gallery-blend*/
 .g-item{background:transparent!important;border-radius:0!important}
-.g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
 
 .hero-promise-title{margin-top:44px!important}
 /*lfx-cta-big*/
@@ -330,3 +330,6 @@ html body main section.home-process .hp-pin .home-section-heading h2#processShow
 html body .hero h1 .hero-heading-line{display:block!important;margin-top:18px!important}
 /*lfx-no-header-line*/
 html body header.topbar,html body .topbar.lfx-pin-host,html body .lfx-pin-host{border-bottom:0!important;box-shadow:none!important}
+/*lfx-gallery-blend*/
+html body .g-grid .g-item{background:#000!important}
+html body .g-grid .g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
