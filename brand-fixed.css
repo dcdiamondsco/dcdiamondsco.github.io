@@ -165,3 +165,8 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink{isolation:isolate}
 /*lfx-cta-right*/
 .lfx-cta-video{transform:translateX(17%)}
 html body main .hero .lfx-moved-actions a#ringBrowseLink{justify-content:flex-start!important;padding-left:9%!important;text-align:left}
+/*lfx-cta-hover*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringBrowseLink:active{background-image:none!important;background-color:#000!important;opacity:1!important;transform:none!important;filter:grayscale(1)!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:active{background-image:var(--cta-img)!important;background-color:#000!important;opacity:1!important;transform:none!important;filter:grayscale(1)!important}
+html body main .hero .lfx-moved-actions a:hover{color:#fff!important}
+.hero-promise-title{margin-top:90px!important}
