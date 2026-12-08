@@ -273,8 +273,9 @@ html body main .hero h1 .hero-heading-line,html body main #personalHeading{font-
 .home-personal .home-eyebrow{display:none!important}
 /*lfx-no-process-heading*/
 html body main .home-process .hp-pin .home-section-heading{display:none!important}
-/*lfx-video-right-nogrow*/
-html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(24%) scale(.52)!important}
 /*lfx-video-grow-from-small*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{transform:translateX(24%) scale(.42)!important}
-html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(24%) scale(.6)!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(24%) scale(.6)!important}
+@media(max-width:720px){html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(24%) scale(.6)!important}}
+/*lfx-personal-oneline*/
+html body main #personalHeading{white-space:nowrap!important}
