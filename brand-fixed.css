@@ -300,3 +300,5 @@ html body .testimonials .testimonial>p{text-align:left!important;hyphens:manual;
 html body .testimonials .testimonial{column-gap:10px!important}
 /*lfx-happy-sentence*/
 html body .lfx-happy{max-width:30em!important;margin-left:auto!important;margin-right:auto!important;line-height:1.8!important}
+/*lfx-promise-list-down*/
+html body .hero-promise{position:relative!important;top:24px!important;margin-bottom:24px!important}
