@@ -11,7 +11,7 @@
       }
       var tag=document.querySelector('.lfx-tag');
       var tagHome=tag?{p:tag.parentNode,n:tag.nextSibling}:null;
-      if(!tag){tag=document.createElement('p');tag.textContent='Family-run Hatton Garden jeweller';}
+      if(!tag){tag=document.createElement('p');tag.textContent='Family Hatton Garden jeweller';}
       var aHome={p:a.parentNode,n:a.nextSibling};
       function apply(){
         if(mq.matches){
