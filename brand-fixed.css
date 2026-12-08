@@ -184,3 +184,14 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visi
 .testimonial::before{display:none!important;content:none!important}
 /*lfx-happy-tag*/
 html body .lfx-happy{font-family:Manrope,system-ui,sans-serif!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.12em!important;font-size:clamp(.85rem,3.6vw,1.05rem)!important;text-align:center!important}
+/*lfx-steps-auto*/
+@media(max-width:720px){
+html body main .home-process .hp-steps{height:auto!important;min-height:0!important}
+html body main .home-process .hp-step{position:relative!important;top:auto!important;opacity:0!important;pointer-events:none!important;transition:opacity .8s ease!important}
+html body main .home-process .hp-step.lfx-on{opacity:1!important;pointer-events:auto!important}
+html body main .home-process .hp-pin .home-section-heading{position:static!important;transform:none!important}
+html body main .home-process .hp-step .hp-step-cta{opacity:0!important;pointer-events:none!important}
+html body main .home-process .hp-step.lfx-on .hp-step-cta{opacity:1!important;pointer-events:auto!important}
+}
+/*lfx-no-quickconv*/
+.home-personal .home-enquiry{display:none!important}

@@ -129,3 +129,19 @@
   }
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
+/*lfx-steps-auto*/
+(function(){
+  function init(){
+    var wrap=document.querySelector('.home-process .hp-steps');if(!wrap)return;
+    var steps=[].slice.call(wrap.querySelectorAll('.hp-step'));if(steps.length<2)return;
+    var i=0,timer=null;
+    function show(k){steps.forEach(function(s,j){s.classList.toggle('lfx-on',j===k)})}
+    function start(){if(timer)return;timer=setInterval(function(){i=(i+1)%steps.length;show(i)},3200)}
+    function stop(){clearInterval(timer);timer=null}
+    show(0);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start()}else{stop();i=0;show(0)}})},{threshold:.3}).observe(wrap);
+    }else start();
+  }
+  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();
