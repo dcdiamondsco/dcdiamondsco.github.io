@@ -38,3 +38,22 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
+/*lfx-heading-release*/
+(function(){
+  var mq=window.matchMedia('(max-width:720px)');
+  function init(){
+    var h=document.querySelector('.home-process .hp-pin .home-section-heading');
+    var pin=document.querySelector('.home-process .hp-pin');
+    var st=document.querySelector('.home-process .hp-step');
+    if(!h||!pin||!st)return;
+    function upd(){
+      if(!mq.matches){h.style.transform='';return;}
+      var topv=parseFloat(getComputedStyle(st).top)||0;
+      var limit=topv+st.offsetHeight;          // pin bottom when the last step is released
+      var off=pin.getBoundingClientRect().bottom-limit;
+      h.style.transform=off<0?'translateY('+off+'px)':'';
+    }
+    window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
