@@ -302,3 +302,5 @@ html body .testimonials .testimonial{column-gap:10px!important}
 html body .lfx-happy{max-width:30em!important;margin-left:auto!important;margin-right:auto!important;line-height:1.8!important}
 /*lfx-promise-list-down*/
 html body .hero-promise{position:relative!important;top:24px!important;margin-bottom:24px!important}
+/*lfx-cta-smaller*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{height:34vw!important;min-height:140px!important;max-height:300px!important}
