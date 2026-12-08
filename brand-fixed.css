@@ -162,3 +162,6 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .l
 .lfx-cta-video{z-index:-1}
 html body main .hero .lfx-moved-actions a#ringBrowseLink{isolation:isolate}
 .lfx-cta-video{-webkit-mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%)}
+/*lfx-cta-right*/
+.lfx-cta-video{transform:translateX(17%)}
+html body main .hero .lfx-moved-actions a#ringBrowseLink{justify-content:flex-start!important;padding-left:9%!important;text-align:left}
