@@ -114,3 +114,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 .lfx-happy{text-align:center;margin:0 0 18px!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;line-height:1.2}
 
 .testimonial{display:grid!important;grid-template-columns:minmax(0,1fr) 92px;column-gap:16px;align-items:start}.testimonial::before{grid-column:1/-1;grid-row:1}.testimonial>p{grid-column:1;grid-row:2}.testimonial>strong{grid-column:1;grid-row:3}.testimonial-photo{grid-column:2;grid-row:2/4;display:block;width:92px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0;filter:grayscale(1)}
+
+.testimonials-controls{gap:8px!important;flex-wrap:wrap;justify-content:center;padding:0 16px}
