@@ -223,7 +223,7 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:op
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{opacity:1}
 html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible::before{opacity:1}
 /*lfx-testimonial-feather*/
-.testimonial-photo{border-radius:0!important;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+.testimonial-photo{border-radius:0!important;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
 /*lfx-viewrings-right*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink{padding-left:16%!important}
 /*lfx-steps-cta-always*/
