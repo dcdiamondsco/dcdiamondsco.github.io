@@ -195,3 +195,5 @@ html body main .home-process .hp-step.lfx-on .hp-step-cta{opacity:1!important;po
 }
 /*lfx-no-quickconv*/
 .home-personal .home-enquiry{display:none!important}
+/*lfx-qm-sub*/
+.lfx-qm .lfx-qm-sub{margin:-4px 0 14px!important;text-align:center;font-size:1rem;color:rgba(255,255,255,.72)}
