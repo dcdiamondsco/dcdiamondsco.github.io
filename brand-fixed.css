@@ -269,3 +269,5 @@ html body main .hero h1 .hero-heading-line,html body main #personalHeading{font-
 @media(min-width:721px){html body main .hero h1 .hero-heading-line{font-size:.96rem!important}}
 /*lfx-no-before-start*/
 .home-faq .home-section-heading{display:none!important}
+/*lfx-no-family-team*/
+.home-personal .home-eyebrow{display:none!important}
