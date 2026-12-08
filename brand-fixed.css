@@ -288,3 +288,8 @@ html body .hero-promise-title{margin-bottom:44px!important}
 /*lfx-testimonial-text-small*/
 html body .testimonials .testimonial>p,html body .testimonials .testimonial blockquote,html body .testimonials .testimonial q{font-size:.84rem!important;line-height:1.55!important}
 html body .testimonials .testimonial>strong,html body .testimonials .testimonial cite{font-size:.78rem!important}
+/*lfx-promise-ticks*/
+html body .hero-promise{list-style:none!important;padding-left:0!important;margin-left:0!important;text-align:center!important}
+html body .hero-promise li{list-style:none!important;display:block!important}
+html body .hero-promise li::marker{content:""!important}
+html body .hero-promise li::before{content:"\2713"!important;display:inline-block!important;margin-right:.6em!important;color:rgba(255,255,255,.9)!important;font-weight:400!important}
