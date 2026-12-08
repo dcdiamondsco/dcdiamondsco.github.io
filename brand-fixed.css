@@ -304,3 +304,5 @@ html body .lfx-happy{max-width:30em!important;margin-left:auto!important;margin-
 html body .hero-promise{position:relative!important;top:24px!important;margin-bottom:24px!important}
 /*lfx-cta-smaller*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{height:34vw!important;min-height:140px!important;max-height:300px!important}
+/*lfx-happy-fullwidth*/
+html body .lfx-happy{max-width:none!important;width:100%!important;padding:0!important;letter-spacing:.1em!important;font-size:.64rem!important}
