@@ -333,3 +333,6 @@ html body header.topbar,html body .topbar.lfx-pin-host,html body .lfx-pin-host{b
 /*lfx-gallery-blend*/
 html body .g-grid .g-item{background:#000!important}
 html body .g-grid .g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+
+/* Remove decorative section eyebrow bubbles site-wide. */
+html body main .eyebrow{display:none!important}
