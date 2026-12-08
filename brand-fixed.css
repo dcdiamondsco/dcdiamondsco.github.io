@@ -110,6 +110,7 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 
 .lfx-qm-detail{margin-top:14px}.lfx-qm-detail input{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:1rem}.lfx-qm-detail input::placeholder{color:rgba(255,255,255,.55)}.lfx-qm-detail[hidden]{display:none!important}.lfx-qm-b.is-on{background:#fff;color:#000}.lfx-qm-status{margin:12px 0 0;font-size:.92rem;color:rgba(255,255,255,.8)}.lfx-qm-status.is-error{color:#ffb4b4}.lfx-qm-go:disabled{opacity:.6}
 
-.testimonial-photo{display:block;width:min(220px,60%);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;margin:0 auto 16px}
 
 .lfx-happy{text-align:center;margin:0 0 18px!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;line-height:1.2}
+
+.testimonial{display:grid!important;grid-template-columns:minmax(0,1fr) 92px;column-gap:16px;align-items:start}.testimonial::before{grid-column:1/-1;grid-row:1}.testimonial>p{grid-column:1;grid-row:2}.testimonial>strong{grid-column:1;grid-row:3}.testimonial-photo{grid-column:2;grid-row:2/4;display:block;width:92px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0;filter:grayscale(1)}
