@@ -120,3 +120,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 .testimonial{align-content:start!important;row-gap:0!important}.testimonial::before{margin-bottom:6px!important}.testimonial>strong{margin-top:8px!important}
 
 .testimonials-controls{display:none!important}
+
+html body main .testimonials{margin-top:88px!important}
