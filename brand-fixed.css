@@ -273,8 +273,8 @@ html body main #personalHeading{font-weight:800!important}
 html body main .home-process .hp-pin .home-section-heading{display:none!important}
 /*lfx-video-grow-from-small*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{transform:translateX(24%) scale(.42)!important}
-html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(24%) scale(.48)!important}
-@media(max-width:720px){html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(24%) scale(.48)!important}}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(24%) scale(.44)!important}
+@media(max-width:720px){html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(24%) scale(.44)!important}}
 /*lfx-personal-oneline*/
 html body main #personalHeading{white-space:nowrap!important}
 /*lfx-promise-list*/
