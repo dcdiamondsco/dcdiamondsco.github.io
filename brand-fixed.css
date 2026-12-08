@@ -242,3 +242,6 @@ html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{op
 /*lfx-cta-text-dim*/
 html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{color:rgba(255,255,255,.55)!important;transition:color .35s ease,transform .25s ease,opacity .9s ease!important}
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a.lfx-active{color:#fff!important}
+/*lfx-design-cta-space*/
+.lfx-design-cta-wrap{margin-top:110px!important}
+html body .lfx-design-cta-wrap+.lfx-former{margin-top:80px!important}
