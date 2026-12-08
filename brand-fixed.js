@@ -57,25 +57,3 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-/*lfx-hero-away*/
-(function(){
-  function init(){
-    var hero=document.querySelector('main .hero')||document.querySelector('.hero');
-    var tgt=document.querySelector('.lfx-happy');
-    if(!hero||!tgt)return;
-    var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,tick=false;
-    function upd(){
-      tick=false;
-      var vh=window.innerHeight,top=tgt.getBoundingClientRect().top;
-      var p=Math.max(0,Math.min(1,(vh*0.62-top)/(vh*0.34)));
-      hero.style.opacity=String(1-p);
-      hero.style.transform=(rm||p===0)?'':'translateY('+(-p*70).toFixed(1)+'px)';
-      hero.style.filter=(rm||p===0)?'':'blur('+(p*6).toFixed(1)+'px)';
-      hero.style.pointerEvents=p>0.9?'none':'';
-      hero.style.willChange=p>0&&p<1?'opacity,transform':'';
-    }
-    function on(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-    window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);upd();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
