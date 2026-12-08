@@ -109,3 +109,5 @@ html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant 
 .lfx-qm-choices{flex-wrap:nowrap!important;gap:10px!important}.lfx-qm-b{flex:1 1 0;min-width:0!important;padding:14px 10px!important}
 
 .lfx-qm-detail{margin-top:14px}.lfx-qm-detail input{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:1rem}.lfx-qm-detail input::placeholder{color:rgba(255,255,255,.55)}.lfx-qm-detail[hidden]{display:none!important}.lfx-qm-b.is-on{background:#fff;color:#000}.lfx-qm-status{margin:12px 0 0;font-size:.92rem;color:rgba(255,255,255,.8)}.lfx-qm-status.is-error{color:#ffb4b4}.lfx-qm-go:disabled{opacity:.6}
+
+.testimonial-photo{display:block;width:min(220px,60%);height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;margin:0 auto 16px}
