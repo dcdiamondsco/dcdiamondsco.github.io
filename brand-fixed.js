@@ -75,3 +75,16 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/*lfx-top-fade*/
+(function(){
+  function init(){
+    if(document.querySelector('.lfx-topfade'))return;
+    var d=document.createElement('div');d.className='lfx-topfade';d.setAttribute('aria-hidden','true');
+    document.body.appendChild(d);
+    var tick=false;
+    function upd(){tick=false;d.style.opacity=Math.min(Math.max(window.scrollY/50,0),1).toFixed(3);}
+    function on(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+    window.addEventListener('scroll',on,{passive:true});upd();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
