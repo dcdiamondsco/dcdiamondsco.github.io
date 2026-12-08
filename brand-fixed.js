@@ -146,3 +146,14 @@
   }
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
+/*lfx-cta-active*/
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  function init(){
+    var els=[document.getElementById('ringBrowseLink'),document.getElementById('ringDesignerLink')].filter(Boolean);
+    if(!els.length)return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('lfx-active',en.isIntersecting)})},{rootMargin:'-46% 0px -46% 0px',threshold:0});
+    els.forEach(function(e){io.observe(e)});
+  }
+  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();
