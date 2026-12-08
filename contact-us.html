@@ -593,22 +593,10 @@
 
   <main id="main-content" class="shell">
     <div class="layout">
-      <section class="intro">
-        <h1>Get in Touch</h1>
-        <p>Whether you have a design in mind or simply don't know where to start, we're here to help.</p>
-        <p>Personal advice, no pressure and no obligation.</p>
-        <div class="direct-options">
-          <div class="direct-grid">
-            <div class="direct-card"><span>WhatsApp</span><p>Send us your ideas or ask a question.</p><a href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer">Message us</a></div>
-            <div class="direct-card"><span>Call</span><p>Talk through your ideas with us.</p><a href="tel:+441182111872">0118 211 1872</a></div>
-            <div class="direct-card"><span>Email</span><p>Get in touch at a time that suits you.</p><a href="mailto:hello@ladfox.com">hello@ladfox.com</a></div>
-          </div>
-        </div>
-      </section>
-      <section class="right-col">
+      <section class="right-col"><h1 class="contact-title">Contact Us</h1>
         <div id="contactContent" class="form-card">
-          <h2>How can we help?</h2>
-          <p class="consult-note">Choose how you would like us to get in touch.</p>
+          
+          
 
           <form
             name="contact-us"
@@ -685,6 +673,7 @@
           </form>
         </div>
 
+        <nav class="contact-links" aria-label="Other ways to contact us"><a href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+441182111872">Call Us</a><a href="mailto:hello@ladfox.com">Email Us</a></nav>
         <div class="thank-you-message" id="thankYou">
           <span class="eyebrow">Received</span>
           <h2>Thank you. Your LADFOX enquiry is in.</h2>
@@ -841,7 +830,13 @@ html body main#main-content .direct-card p{margin:5px 0 10px!important}
 html body main#main-content .form-card{padding:clamp(18px,3vw,32px)!important}
 @media(max-width:720px){html body main#main-content .layout{display:flex!important;flex-direction:column!important;gap:24px!important}html body main#main-content .intro,html body main#main-content .right-col{width:100%!important;box-sizing:border-box!important}html body main#main-content .direct-card{padding:12px 16px!important}}
 </style>
-</body>
+<style>
+html body main#main-content .layout{display:block!important;max-width:620px!important;margin:0 auto!important}
+html body main#main-content .right-col{width:100%!important;min-width:0!important}
+html body main#main-content .contact-title{text-align:center!important;margin:0 0 24px!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;font-size:clamp(23px,3.6vw,50px)!important}
+html body main#main-content .contact-links{display:flex!important;flex-wrap:wrap;justify-content:center;gap:16px 28px;margin:24px 0 32px}
+html body main#main-content .contact-links a{color:#fff;text-decoration:underline;text-underline-offset:5px;font-size:.96rem}
+</style></body>
 </html>
 
 
