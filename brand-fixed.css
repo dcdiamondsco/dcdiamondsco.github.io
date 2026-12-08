@@ -217,3 +217,8 @@ html body .lfx-design-cta:hover,html body .lfx-design-cta:focus-visible{backgrou
 html body .lfx-design-cta-wrap+.lfx-former{margin-top:36px!important}
 /*lfx-promise-title-match*/
 html body .hero-promise-title,html body .hero-promise-title strong{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
+/*lfx-cta-fade-hover*/
+.lfx-cta-video{opacity:.55;transition:opacity .35s ease}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:opacity .35s ease}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{opacity:1}
+html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible::before{opacity:1}
