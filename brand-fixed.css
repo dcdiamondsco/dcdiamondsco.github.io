@@ -296,5 +296,7 @@ html body .hero-promise li::before{content:"\2713"!important;display:inline-bloc
 /*lfx-promise-gap3*/
 html body .hero-promise-title{margin-bottom:68px!important}
 /*lfx-testimonial-fill*/
-html body .testimonials .testimonial>p{text-align:justify!important;text-justify:inter-word;hyphens:manual;width:100%!important;max-width:none!important}
+html body .testimonials .testimonial>p{text-align:left!important;hyphens:manual;width:100%!important;max-width:none!important}
 html body .testimonials .testimonial{column-gap:10px!important}
+/*lfx-happy-sentence*/
+html body .lfx-happy{max-width:30em!important;margin-left:auto!important;margin-right:auto!important;line-height:1.8!important}
