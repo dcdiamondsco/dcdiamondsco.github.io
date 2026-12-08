@@ -285,3 +285,6 @@ html body .hero-subcopy .hero-promise li{margin:0 0 1.15em!important}
 html body .hero h1 .hero-kicker{position:relative!important;top:-14px!important}
 /*lfx-promise-gap2*/
 html body .hero-promise-title{margin-bottom:44px!important}
+/*lfx-testimonial-text-small*/
+html body .testimonials .testimonial>p,html body .testimonials .testimonial blockquote,html body .testimonials .testimonial q{font-size:.84rem!important;line-height:1.55!important}
+html body .testimonials .testimonial>strong,html body .testimonials .testimonial cite{font-size:.78rem!important}
