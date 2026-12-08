@@ -328,3 +328,5 @@ html body main section.home-process .hp-pin .home-section-heading h2#processShow
 @media(min-width:721px){html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:clamp(34px,3.6vw,50px)!important}}
 /*lfx-heading-line-down*/
 html body .hero h1 .hero-heading-line{display:block!important;margin-top:18px!important}
+/*lfx-no-header-line*/
+html body header.topbar,html body .topbar.lfx-pin-host,html body .lfx-pin-host{border-bottom:0!important;box-shadow:none!important}
