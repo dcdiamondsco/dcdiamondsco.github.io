@@ -167,3 +167,12 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/*lfx-gallery-dim*/
+(function(){
+  function init(){
+    var items=document.querySelectorAll('.g-grid .g-item');if(!items.length||!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('lfx-g-on',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px',threshold:0});
+    items.forEach(function(i){io.observe(i)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

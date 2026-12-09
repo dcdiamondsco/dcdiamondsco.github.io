@@ -342,3 +342,6 @@ html body main#main-content :is(.intro,.right-col,.section-card,.hero-card,.sect
 @media(min-width:721px){html body main#main-content :is(.intro,.right-col,.section-card,.hero-card,.section-intro,.section-body) :is(h1,h2){font-size:clamp(34px,3.6vw,50px)!important}}
 html body main#main-content :is(.intro,.right-col,.section-card,.section-body,.hero-card) p{font-family:Manrope,system-ui,sans-serif!important;font-size:.96rem!important;line-height:1.65!important;letter-spacing:0!important}
 html body main#main-content :is(.intro,.right-col,.section-card) .btn{font-family:Manrope,system-ui,sans-serif!important;font-size:.95rem!important;font-weight:700!important}
+/*lfx-gallery-dim*/
+html body .g-grid .g-item img{filter:brightness(.45);transition:filter .7s ease!important}
+html body .g-grid .g-item.lfx-g-on img,html body .g-grid .g-item:hover img{filter:brightness(1)}
