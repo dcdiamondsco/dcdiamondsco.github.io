@@ -1,0 +1,53 @@
+# Local tooling and repository data
+.git/
+.agents/
+.netlify/
+.vscode/
+node_modules/
+test/
+tmp/
+output/
+
+# Source photography, customer material and working folders
+1234/
+Advert Photos/
+Antigua/
+Comparison/
+Customers/
+Random Ring Pics/
+Sketches/
+
+# Backups and superseded project copies
+backup-before-seo-update-*/
+dc-diamonds-server/
+final-clean-deploy/
+ladfox-stripe-checkout-starter/
+mid-deploy/
+test-deploy/
+ring-deploy/
+dream-deploy/
+gallery-deploy/
+netlify-deploy/
+
+# Local notes and source-only files
+*.zip
+desktop.ini
+sitemap - Copy.xml
+TRACKING.md
+TRILOGY-APPROVAL-RESPONSE.md
+LG659458956.pdf
+generate.js
+
+# Unused root-level source documents and design working files
+Images/gallery.html
+Initial Rough Sketch.png
+low profile.png
+Note - Google Docs.pdf
+Ornate 4ct Oval Sketch.png
+Ts & C's.pdf
+.env.example
+README.md
+.github/
+scripts/
+
+# Work in progress: publish when the Ring Collection split is complete

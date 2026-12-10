@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LADFOX Admin</title>
+  <meta name="description" content="Secure LADFOX customer project administration." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta property="og:image" content="https://ladfox.com/Images/og-banner.jpg" />
+  <link rel="canonical" href="https://ladfox.com/ladfox-admin" />
+  <link rel="stylesheet" href="assets/site-common.css" />
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+    .wrap{max-width:980px;margin:0 auto}
+    h1{font-size:1.4rem;margin:0 0 14px}
+    .card{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:18px;margin:0 0 14px}
+    input,select,textarea{width:100%;background:#0b0b0b;border:1px solid #333;color:#fff;border-radius:10px;padding:10px 12px;font:inherit}
+    textarea{min-height:70px}
+    label{display:block;font-size:.78rem;color:#aaa;margin:10px 0 4px}
+    button{background:#fff;color:#000;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+    button.danger{background:#d92b2b;color:#fff}
+    button.ghost{background:none;color:#fff;border:1px solid #444}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}}
+    .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#aaa}
+    .new{background:#ffd36b;color:#000;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;margin-left:6px}
+    .meta{color:#bbb;font-size:.88rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+    .log{margin-top:10px;max-height:190px;overflow:auto;font-size:.85rem;border-top:1px solid #2a2a2a;padding-top:8px}
+    .log div{margin:5px 0;color:#ccc}.log b{color:#fff}
+    .hidden{display:none}
+    .sec{margin-top:16px;border-top:1px solid #2a2a2a;padding-top:12px}
+    .sec h3{margin:0 0 8px;font-size:.95rem}
+    .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;align-items:flex-start}
+    .thumb{width:160px;font-size:.72rem;color:#bbb;word-break:break-word}
+    .thumb img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;border-radius:8px;border:1px solid #333}
+    .thumb button{margin-top:4px;padding:4px 10px;font-size:.72rem}
+    .pay{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:.9rem}
+    .pill{border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700}
+    .pill.paid{background:#9fe3b0;color:#000}.pill.due{background:#ffd36b;color:#000}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+    .row label{margin:0;display:flex;gap:6px;align-items:center;color:#ddd;font-size:.9rem}
+    .row input[type=checkbox]{width:auto}
+    .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin:14px 0 6px}
+    .fact{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
+    .fact span{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#8b9099;margin:0 0 3px}
+    .fact b{font-weight:600;color:#fff;font-size:.95rem}
+    .say{margin:10px 0 6px;padding:12px 14px;background:rgba(255,255,255,.05);border-radius:12px}
+    .say span{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#8b9099;margin:0 0 4px}
+    .say p{margin:0;white-space:pre-wrap;color:#e6e8ec;line-height:1.55}
+    .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+    .stat{background:#151515;border-radius:14px;padding:14px}.stat b{display:block;font-size:1.7rem}.stat span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8b9099}
+    .erow{display:flex;gap:12px;align-items:center;background:#151515;border-radius:14px;padding:13px 16px;margin:0 0 8px;cursor:pointer;width:100%;text-align:left;color:#fff;border:0;font:inherit}
+    .erow:hover{background:#1d1d1d}.erow .who{flex:1;min-width:0}.erow .who strong{display:block}.erow .who small{display:block;color:#8b9099;white-space:normal;overflow-wrap:anywhere}
+    .erow .dot{width:9px;height:9px;border-radius:50%;background:transparent;flex:none}.erow .dot.on{background:#9fe3b0}
+    .erow .stg{font-size:.72rem;background:rgba(255,255,255,.08);border-radius:999px;padding:3px 10px;white-space:nowrap}
+    .erow .nb{font-size:.68rem;font-weight:700;background:#fff;color:#000;border-radius:999px;padding:3px 9px}
+    @media(max-width:600px){.erow{flex-wrap:wrap;row-gap:8px}.erow .who{flex:1 1 calc(100% - 30px)}.erow .nb,.erow .stg{margin-left:21px}.erow .nb+.stg{margin-left:0}}
+    #status{margin:10px 0;color:#9fe3b0;min-height:1.2em}#status.err{color:#ff9d9d}
+  </style>
+</head>
+<body>
+<a class="site-skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" class="wrap">
+  <h1>LADFOX customer projects</h1>
+  <form id="login" class="card">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required />
+    <div class="row"><button type="submit">Open</button></div>
+  </form>
+  <div id="status" role="status"></div>
+  <div id="app" class="hidden">
+    <div class="row" style="margin:0 0 14px"><button class="ghost" id="reload" type="button">Refresh</button><button class="ghost" id="addBtn" type="button">Change customer details</button><button class="ghost" id="out" type="button">Lock</button></div>
+    <form id="addForm" class="card hidden">
+      <div class="grid">
+        <div><label>Customer</label><select id="a-cust"></select></div>
+        <div><label>Customer name</label><input id="a-name" /></div>
+        <div><label>Ring / project</label><select id="a-proj"></select></div>
+        <div><label>Ring / title</label><input id="a-title" /></div>
+        <div><label>Partner's name</label><input id="a-partner" /></div>
+      </div>
+      <label>Details</label><textarea id="a-details"></textarea>
+      <div class="row"><button type="submit">Save changes</button></div>
+      <div class="sec"><h3>Same person twice? Merge this customer into another</h3>
+        <div class="row"><select id="m-to"></select><button type="button" id="m-go" class="ghost">Merge</button></div>
+        <p class="muted">Moves all of this customer's projects, files and videos onto the other customer, then removes this one. No email is sent.</p></div>
+    </form>
+    <div id="dash">
+      <div id="stats" class="stats"></div>
+      <div class="row" style="margin:0 0 10px"><input id="q" placeholder="Search name, email or ring" style="max-width:320px" /><select id="flt" style="max-width:200px"><option value="all">All enquiries</option><option value="noreply">Needs reply</option><option value="unread">New messages</option><option value="open">In progress</option><option value="done">Delivered</option></select></div>
+      <div id="list"></div>
+    </div>
+    <div id="detail" class="hidden"><button class="ghost" id="back" type="button" style="margin:0 0 12px">&larr; Back to dashboard</button><div id="detailBody"></div></div>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const API = "/.netlify/functions/admin";
+  let pw = ""; try { pw = sessionStorage.getItem("lfx_admin") || ""; } catch {}
+  // Marks this browser as ours, so opening a customer's dashboard link here doesn't send a Telegram ping.
+  try { localStorage.setItem("lfx_owner", "1"); } catch {}
+  let STAGES = [];
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  /* [label](https://...) and bare https:// links show as clickable links; everything else is plain text. */
+  const richText = (parent, text) => {
+    const re = /\[([^\]\n]{1,200})\]\((https:\/\/[^\s)<>"']{4,500})\)|(https:\/\/[^\s<>"']{4,500})/g;
+    const str = String(text == null ? "" : text); let last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) parent.append(document.createTextNode(str.slice(last, m.index)));
+      const a = document.createElement("a"); a.href = m[2] || m[3]; a.textContent = m[1] || m[3];
+      a.target = "_blank"; a.rel = "noopener noreferrer"; a.style.cssText = "color:#dfe3ea;text-decoration:underline";
+      parent.append(a); last = m.index + m[0].length;
+    }
+    if (last < str.length) parent.append(document.createTextNode(str.slice(last)));
+  };
+  const status = (t, err) => { $("status").textContent = t || ""; $("status").className = err ? "err" : ""; };
+  const call = async (body) => {
+    const res = await fetch(API, { method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + pw, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    let data = {}; try { data = await res.json(); } catch {}
+    return { res, data };
+  };
+  const readB64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
+  async function prepareFile(file) {
+    if (file.type === "application/pdf") {
+      if (file.size > 4 * 1024 * 1024) throw new Error("PDF must be under 4 MB.");
+      return { type: file.type, data: await readB64(file) };
+    }
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Use a JPG, PNG, WebP or PDF.");
+    let bmp;
+    try { bmp = await createImageBitmap(file); }
+    catch {
+      try {
+        bmp = await new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = u; });
+        bmp = { width: bmp.naturalWidth, height: bmp.naturalHeight, img: bmp };
+      } catch {
+        if (file.size <= 3 * 1024 * 1024) return { type: file.type, data: await readB64(file) };
+        throw new Error("This photo could not be read (it may be an iPhone HEIC photo). Export it as JPG or PNG and try again.");
+      }
+    }
+    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * scale); cv.height = Math.round(bmp.height * scale);
+    const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(bmp.img || bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.88));
+    return { type: "image/jpeg", data: await readB64(blob) };
+  }
+  const fmt = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+  /* The client's journey, built only from what the site already records (no extra tracking). */
+  function journey(p, u) {
+    const ev = [];
+    const add = (at, text) => { if (at && !isNaN(Date.parse(at))) ev.push([at, text]); };
+    add(u.createdAt, "Created their account" + (u.lastLoginMethod === "sign-up" && u.loginCount === 1 ? " (instant sign-up)" : ""));
+    if (u.startAt) add(u.startAt, "Chose \u201c" + startLabel(u.startKind) + "\u201d");
+    const src = sourceOf(p.attribution);
+    add(p.createdAt, "Sent this enquiry" + (src ? " \u00b7 came from " + src : ""));
+    if (p.nudgedAt) add(p.nudgedAt, "Follow-up nudge sent");
+    if (p.respondedAt) add(p.respondedAt, "You replied" + (p.respondedBy === "gmail" ? " by email" : ""));
+    (p.updates || []).slice(1).forEach((x) => {
+      const txt = String(x.text || "").replace(/\s+/g, " ");
+      add(x.at, x.by === "customer" ? "They wrote: \u201c" + (txt.length > 90 ? txt.slice(0, 90) + "\u2026" : txt) + "\u201d" : x.kind === "msg" ? "You messaged them" : txt);
+    });
+    const opens = (u.logins || []).filter((t) => !u.createdAt || Math.abs(Date.parse(t) - Date.parse(u.createdAt)) > 60000);
+    opens.forEach((t) => add(t, "Opened their dashboard"));
+    if (u.linkLoginCount) add(u.lastLoginAt, "Signed in with a dashboard link (" + u.linkLoginCount + " time" + (u.linkLoginCount > 1 ? "s" : "") + " in total)");
+    ev.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    const d = document.createElement("details"); d.className = "sec"; d.open = openSecs.has("journey");
+    d.addEventListener("toggle", () => { if (d.open) openSecs.add("journey"); else openSecs.delete("journey"); });
+    const sm = document.createElement("summary"); sm.style.cssText = "cursor:pointer;margin:10px 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#aeb3bd";
+    sm.textContent = "Journey (" + ev.length + ")"; d.append(sm);
+    const facts = [];
+    if (u.ringFor) facts.push("Ring for: " + (u.ringFor === "A loved one" ? "a loved one" + (u.ringName ? " (" + u.ringName + ")" : "") : "themselves"));
+    facts.push("Came from: " + (src || "no ad or campaign tag (Google search, social, direct or a link you sent)"));
+    if (u.loginCount) facts.push(u.loginCount + " dashboard visit" + (u.loginCount > 1 ? "s" : "") + " recorded");
+    d.append(el("div", "meta", facts.join("\n")));
+    const ol = document.createElement("ol"); ol.style.cssText = "margin:8px 0 0;padding-left:18px;font-size:.9rem;line-height:1.6";
+    for (const [at, text] of ev) { const li = document.createElement("li"); li.append(el("span", "", DATA.when(at) + " \u2014 "), document.createTextNode(text)); li.firstChild.style.opacity = ".65"; ol.append(li); }
+    d.append(ol);
+    return d;
+  }
+  function card(p) {
+    const c = el("div", "card");
+    const head = el("div"); head.append(el("div", "tag", (p.type === "order" ? "Order" : "Design request") + (p.orderReference ? " · " + p.orderReference : "")));
+    const t = el("strong", "", clientName(p) + " \u00b7 " + (p.title || "Enquiry")); if (p.customerUnread) t.append(el("span", "new", "NEW MESSAGE"));
+    head.append(t);
+    c.append(head);
+    const shownEmail = /@whatsapp\.ladfox\.invalid$/.test(p.email) ? ((String(p.details || "").match(/^Email:\s*(\S+@\S+)/mi) || [])[1] || "") : p.email;
+    c.append(el("div", "meta", [p.name, shownEmail].filter(Boolean).join(" \u00b7 ") + (p.name || shownEmail ? "\n" : "") + "Created " + fmt(p.createdAt)));
+    {
+      const lk = el("a", "", "Copy dashboard link"); lk.href = "#"; lk.style.cssText = "color:#dfe3ea;font-size:.9rem;display:inline-block;margin:4px 0 6px";
+      lk.onclick = async (ev) => {
+        ev.preventDefault();
+        const { res, data } = await call({ action: "login-link", email: p.email });
+        if (!res.ok || !data.url) { status(data.error || "Could not make a link.", true); return; }
+        try { await navigator.clipboard.writeText(data.url); status("Dashboard link copied. Paste it into WhatsApp."); } catch (e) { prompt("Copy this link and send it to the customer:", data.url); }
+      };
+      c.append(lk);
+      /* Signed up with "Prefer email" before the fix: the account sits on a placeholder address, so our emails never reached them. */
+      const typed = ((String(p.details || "").match(/^Email[^:\n]*:\s*(\S+@\S+\.\S+)/mi) || [])[1] || "").toLowerCase();
+      if (isPlaceholder(p.email) && typed && !isPlaceholder(typed)) {
+        const exists = (DATA.cs || []).some((x) => x.email === typed);
+        const mv = el("button", "ghost", exists ? "Merge into their existing account (" + typed + ")" : "Move this account to " + typed); mv.type = "button"; mv.style.cssText = "display:block;margin:4px 0 8px";
+        mv.onclick = async () => {
+          if (!confirm("Move everything onto " + typed + "? Emails will then go to that address. No email is sent now; they will need a new dashboard link (Copy dashboard link).")) return;
+          mv.disabled = true;
+          const { res, data } = await call({ action: "merge-customer", from: p.email, to: typed });
+          mv.disabled = false;
+          if (!res.ok) return status(data.error || "Could not move.", true);
+          status("Moved to " + typed + "."); location.hash = ""; load();
+        };
+        c.append(mv);
+      }
+    }
+    {
+      const cu = (DATA && DATA.cs || []).find((x) => x.email === p.email) || {};
+      const on = isOn(cu.lastSeenAt);
+      const lo = el("div", "meta", cu.lastSeenAt ? `Last online ${DATA.when(cu.lastSeenAt)} (${on ? "online now" : DATA.ago(cu.lastSeenAt)})` : "Not online yet");
+      if (on) lo.style.color = "#9fe3b0";
+      c.append(lo);
+      c.append(journey(p, cu));
+    }
+    {
+      const row = el("div", "row"); row.style.cssText = "margin:8px 0;gap:12px;flex-wrap:wrap";
+      // The tick boxes are only for replies the system can't see (WhatsApp, phone, Gmail). Once a real reply is recorded, they give way to a plain line.
+      const note1 = (txt) => { const sp = el("span", "", txt); sp.style.opacity = ".75"; return sp; };
+      const ph = (String(p.details || "").match(/^Phone:\s*(.+)$/mi) || [])[1];
+      if (ph) {
+        let d = ph.replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "44" + d.slice(1);
+        const first = String(p.name || "").trim().split(/\s+/)[0];
+        const msg = `Hi ${first || "there"}, it's Lydia from LADFOX. Thanks for sending your ring request! A quick question so we can start your design: is there a style or shape you're drawn to, or shall we surprise you?`;
+        const wa = el("a", "", "WhatsApp them"); wa.href = "https://wa.me/" + d + "?text=" + encodeURIComponent(msg); wa.target = "_blank"; wa.rel = "noopener noreferrer"; wa.style.cssText = "color:#dfe3ea;font-size:.9rem";
+        row.append(wa);
+      }
+      c.append(row);
+    }
+    const facts = [], said = [];
+    for (const raw of String(p.details || "").split("\n")) {
+      const line = raw.trim(); if (!line || /^\[.*\]$/.test(line)) continue;
+      const m = line.match(/^([A-Za-z][A-Za-z ]{0,24}):\s*(.+)$/);
+      if (m) facts.push([m[1], m[2]]); else said.push(line);
+    }
+    if (p.budget && !facts.some((x) => x[0] === "Budget")) facts.push(["Budget", p.budget]);
+    { const ie = facts.findIndex((x) => x[0] === "Email"), ib = facts.findIndex((x) => x[0] === "Budget"); if (ie >= 0 && ib >= 0) [facts[ie], facts[ib]] = [facts[ib], facts[ie]]; }
+    if (facts.length) {
+      const gridF = el("div", "facts");
+      for (const [k, v] of facts) { const d = el("div", "fact"); d.append(el("span", "", k.replace(/^Ring is for$/, "For")), el("b", "", v)); gridF.append(d); }
+      c.append(gridF);
+    }
+    if (said.length) { const sy = el("div", "say"); sy.append(el("span", "", "Their message"), el("p", "", said.join("\n"))); c.append(sy); }
+    const g = el("div", "grid");
+    const sWrap = el("div"); sWrap.append(el("label", "", "Stage"));
+    const sel = el("select"); STAGES.forEach((s, i) => { const o = el("option", "", s); o.value = i; if (i === p.stage) o.selected = true; sel.append(o); }); sWrap.append(sel);
+    const upBtn = el("button", "", "Update"); upBtn.type = "button";
+    const lab = el("label"); const ck = el("input"); ck.type = "checkbox"; ck.checked = false; lab.append(ck, document.createTextNode("Email them this update"));
+    const upRow = el("div", "row"); upRow.append(lab, upBtn); sWrap.append(upRow);
+    c.append(sWrap);
+    const note = { value: "" };
+    upBtn.onclick = async () => {
+      upBtn.disabled = true;
+      const { res, data } = await call({ action: "update", email: p.email, id: p.id, stage: sel.value, note: note.value, notify: ck.checked, videoUrl: vck.checked ? vidIn.value : "", removeVideo: !vck.checked });
+      upBtn.disabled = false;
+      if (!res.ok) return status(data.error || "Failed", true);
+      status("");
+      load();
+    };
+    // ----- design files -----
+    const fsec = el("div", "sec"); fsec.append(el("h3", "", "Designs, Sketches & Inspiration (JPG, PNG, WebP or PDF)"));
+    const thumbs = el("div", "thumbs");
+    for (const f of p.files || []) {
+      const t = el("div", "thumb");
+      if (f.type === "application/pdf") { t.append(el("div", "", "PDF")); }
+      else {
+        const img = el("img"); img.alt = f.name; t.append(img);
+        fetch(`/.netlify/functions/account-file?p=${encodeURIComponent(p.id)}&f=${encodeURIComponent(f.id)}&e=${encodeURIComponent(p.email)}`, { headers: { Authorization: "Bearer " + pw } })
+          .then((r) => r.ok ? r.blob() : null).then((b) => { if (b) img.src = URL.createObjectURL(b); });
+      }
+      const cap = f.by === "customer" ? "Added by customer" : (f.note || ""); if (cap) t.append(el("div", "", cap));
+      const del = el("button", "ghost", "Remove");
+      del.onclick = async () => { if (!confirm("Remove this file?")) return; const { res, data } = await call({ action: "delete-file", email: p.email, id: p.id, fileId: f.id }); if (!res.ok) return status(data.error || "Failed", true); load(); };
+      t.append(del); thumbs.append(t);
+    }
+    fsec.append(thumbs);
+    const fileIn = el("input"); fileIn.type = "file"; fileIn.accept = "image/jpeg,image/png,image/webp,application/pdf";
+    const fnote = el("input"); fnote.placeholder = "Note for the customer (optional), e.g. Complimentary sketch";
+    const frow = el("div", "row"); const flab = el("label"); const fck = el("input"); fck.type = "checkbox"; fck.checked = false; flab.append(fck, document.createTextNode("Email them"));
+    const fbtn = el("button", "", "Upload"); frow.append(flab, fbtn);
+    fsec.append(fileIn, fnote, frow);
+    fbtn.onclick = async () => {
+      const file = fileIn.files[0]; if (!file) return status("Choose a file first.", true);
+      fbtn.disabled = true; status("");
+      try {
+        const { type, data } = await prepareFile(file);
+        const { res, data: out } = await call({ action: "upload", email: p.email, id: p.id, name: file.name, data, note: fnote.value, notify: fck.checked });
+        if (!res.ok) throw new Error(out.error || "Upload failed");
+        status(""); load();
+      } catch (e) { status(e.message, true); }
+      fbtn.disabled = false;
+    };
+    c.append(fsec);
+
+    // ----- payments -----
+    const psec = el("div", "sec"); psec.append(el("h3", "", "Payment"));
+    const estIn = el("input"); estIn.placeholder = "Estimated delivery date (shown to customer)"; estIn.value = p.estimate || ""; estIn.maxLength = 80;
+    const trkIn = el("input"); trkIn.placeholder = "Tracking link (optional, shown once dispatched)"; trkIn.value = p.trackingUrl || "";
+    const delsec = el("div", "sec"); delsec.append(el("h3", "", "Delivery"), estIn, trkIn);
+    const dbtn = el("button", "", "Update delivery"); dbtn.type = "button";
+    dbtn.onclick = async () => {
+      dbtn.disabled = true;
+      const { res, data } = await call({ action: "update", email: p.email, id: p.id, estimate: estIn.value, trackingUrl: trkIn.value });
+      dbtn.disabled = false;
+      if (!res.ok) return status(data.error || "Failed", true);
+      status("Delivery details saved."); load();
+    };
+    const drow = el("div", "row"); drow.append(dbtn); delsec.append(drow);
+    const vidIn = el("input"); vidIn.placeholder = "Video link (https, shown to the customer)"; vidIn.value = p.videoUrl || "";
+    const vsec = el("div"); vsec.style.marginTop = "16px";
+    const vck = el("input"); vck.type = "checkbox"; vck.checked = true; vck.style.cssText = "width:auto;margin:0";
+    const vlab = el("label"); vlab.style.cssText = "display:flex;gap:8px;align-items:center;color:#ddd;font-size:.95rem;margin:10px 0"; vlab.append(vck, document.createTextNode("Upload MP4 videos for this client (up to 60 MB each)"));
+    const vbox = el("div");
+    const vcur = el("div");
+    for (const v of p.videos || []) {
+      const r = el("div", "row"); r.style.cssText = "justify-content:space-between;margin:6px 0";
+      r.append(el("span", "muted", `${v.name} (${(v.size / 1048576).toFixed(1)} MB)`));
+      const rm = el("button", "ghost", "Remove"); rm.type = "button";
+      rm.onclick = async () => { if (!confirm("Remove this video?")) return; const { res, data } = await call({ action: "video-delete", email: p.email, id: p.id, videoId: v.id }); if (!res.ok) return status(data.error || "Failed", true); load(); };
+      r.append(rm); vcur.append(r);
+    }
+    const vfile = el("input"); vfile.type = "file"; vfile.accept = "video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm";
+    const vup = el("button", "", (p.videos || []).length ? "Add another video" : "Upload video"); vup.type = "button";
+    
+    vbox.append(vcur, vfile, vup, vidIn, el("p", "muted", "Link changes need Save update. Untick and save to remove all videos."));
+    vbox.style.display = vck.checked ? "" : "none";
+    vck.onchange = () => { vbox.style.display = vck.checked ? "" : "none"; };
+    vup.onclick = async () => {
+      const file = vfile.files[0]; if (!file) return status("Choose a video first.", true);
+      const CH = 3 * 1024 * 1024, total = Math.ceil(file.size / CH);
+      if (file.size > 60 * 1024 * 1024) return status("That video is over 60 MB. Trim or compress it first.", true);
+      vup.disabled = true; status("");
+      const vid = Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => b.toString(16).padStart(2, "0")).join("");
+      try {
+        for (let i = 0; i < total; i++) {
+          vup.textContent = `Uploading ${Math.round((i / total) * 100)}%`;
+          const data = await readB64(file.slice(i * CH, (i + 1) * CH));
+          let out, res;
+          for (let t = 0; t < 3; t++) {
+            ({ res, data: out } = await call({ action: "video-chunk", email: p.email, id: p.id, vid, index: i, total, size: file.size, name: file.name, data }));
+            if (res.ok || res.status < 500) break;
+          }
+          if (!res.ok) throw new Error(out.error || "Video upload failed");
+        }
+        status(""); load();
+      } catch (e) { status(e.message, true); }
+      vup.disabled = false; vup.textContent = (p.videos || []).length ? "Add another video" : "Upload video";
+    };
+    vsec.append(vlab, vbox);
+    for (const pay of p.payments || []) {
+      const r = el("div", "pay");
+      r.append(el("span", "pill " + (pay.status === "paid" ? "paid" : "due"), pay.status === "paid" ? "PAID" : "DUE"), document.createTextNode(`£${((pay.status === "paid" ? (pay.paidPence || pay.amountPence) : pay.payPence ?? pay.amountPence) / 100).toFixed(2)} · ${pay.label}` + (pay.status !== "paid" && pay.sale === false && pay.saleEndsAt ? " (sale ended, higher price)" : pay.status !== "paid" && pay.sale ? " (sale price)" : "")));
+      if (pay.status !== "paid" && pay.sale && pay.saleEndsAt) r.append(cdSpan(pay.saleEndsAt));
+      if (pay.status !== "paid") {
+        const cancel = el("button", "ghost", "Change price");
+        cancel.onclick = async () => { const { res, data } = await call({ action: "cancel-payment", email: p.email, id: p.id, paymentId: pay.id }); if (!res.ok) return status(data.error || "Failed", true); load(); };
+        r.append(cancel);
+      }
+      psec.append(r);
+    }
+    if (!(p.payments || []).some((x) => x.status === "requested") && !(p.payments || []).some((x) => x.status === "paid")) {
+      const prow = el("div", "grid");
+      const amt = el("input"); amt.type = "number"; amt.min = "1"; amt.step = "0.01"; amt.placeholder = "£";
+      const lab2 = { value: "Full payment" };
+      const itemName = el("input"); itemName.type = "text"; itemName.maxLength = 80; itemName.value = "Bespoke Engagement Ring"; itemName.placeholder = "Item name on Stripe checkout";
+      const itemDesc = el("textarea"); itemDesc.maxLength = 300; itemDesc.rows = 3; itemDesc.placeholder = "Description shown under the item name on Stripe checkout (about two lines is ideal)";
+      prow.append(amt); psec.append(prow); psec.append(itemName); psec.append(itemDesc);
+      const prow2 = el("div", "row"); const plab = el("label"); const pck = el("input"); pck.type = "checkbox"; pck.checked = false; plab.append(pck, document.createTextNode("Email them"));
+      const slab = el("label"); const sck = el("input"); sck.type = "checkbox"; sck.checked = false; slab.append(sck, document.createTextNode("Apply sale price (entered amount is the sale price)"));
+      const pbtn = el("button", "", "Add price"); prow2.append(slab, plab, pbtn); psec.append(prow2);
+      pbtn.onclick = async () => {
+        const { res, data } = await call({ action: "request-payment", email: p.email, id: p.id, amount: amt.value, label: lab2.value, itemName: itemName.value, itemDescription: itemDesc.value, applySale: sck.checked, notify: pck.checked });
+        if (!res.ok) return status(data.error || "Failed", true);
+        status(""); load();
+      };
+    }
+    fsec.append(vsec); c.append(delsec); c.append(psec);
+
+    const csec = el("div", "sec"); csec.append(el("h3", "", "Message"));
+    const msg = el("textarea"); msg.placeholder = "Write a message to the customer"; csec.append(msg);
+    const mrow = el("div", "row"); const mlab = el("label"); const mck = el("input"); mck.type = "checkbox"; mck.checked = true; mlab.append(mck, document.createTextNode("Email them"));
+    const msend = el("button", "", "Send message"); mrow.append(mlab, msend); csec.append(mrow); c.append(csec);
+    msend.onclick = async () => {
+      if (!msg.value.trim()) return;
+      msend.disabled = true;
+      const { res, data } = await call({ action: "message", email: p.email, id: p.id, text: msg.value, notify: mck.checked });
+      msend.disabled = false;
+      if (!res.ok) return status(data.error || "Could not send.", true);
+      status(""); load();
+    };
+    const log = el("div", "log");
+    for (const u of p.updates.filter((x) => x.kind === "msg" || (x.by === "customer" && x.stage === undefined))) { const d = el("div"); const tx = el("span"); richText(tx, u.text); d.append(el("b", "", (u.by === "customer" ? "Customer" : "You") + " · " + fmt(u.at) + ": "), tx);
+      if (u.by !== "customer" && u.kind === "msg") {
+        const ed = el("button", "ghost", "Edit"), rm = el("button", "ghost", "Delete"); ed.type = rm.type = "button"; ed.style.cssText = rm.style.cssText = "margin-left:8px;padding:2px 10px;font-size:.8rem";
+        ed.onclick = async () => { const t = prompt("Edit this message (the customer sees the change on their account page; an email already sent can't be changed):", u.text); if (t === null || !t.trim() || t.trim() === u.text) return; const { res, data } = await call({ action: "edit-message", email: p.email, id: p.id, at: u.at, text: t.trim() }); if (!res.ok) return status(data.error || "Failed", true); u.text = t.trim(); u.editedAt = new Date().toISOString(); tx.nodeValue = u.text; status("Message edited."); };
+        rm.onclick = async () => { if (!confirm("Delete this message from the customer's account? An email already sent can't be unsent.")) return; const { res, data } = await call({ action: "delete-message", email: p.email, id: p.id, at: u.at }); if (!res.ok) return status(data.error || "Failed", true); d.remove(); status("Message deleted."); };
+        d.append(ed, rm);
+      }
+      log.append(d); }
+    c.append(log);
+    const dsec = el("div", "sec"); const del = el("button", "danger", "Delete project");
+    del.onclick = async () => {
+      if (!confirm("Delete \u201c" + p.title + "\u201d for " + p.email + " permanently, including its files? This cannot be undone.")) return;
+      del.disabled = true;
+      const { res, data } = await call({ action: "delete-project", email: p.email, id: p.id });
+      del.disabled = false;
+      if (!res.ok) return status(data.error || "Could not delete.", true);
+      status(""); load();
+    };
+    dsec.append(del); c.append(dsec);
+    return c;
+  }
+
+  let DATA = null;
+  const startLabel = (k) => (k === "design" ? "Help me design my ring" : k === "price" ? "Give me a price" : "");
+  const isPlaceholder = (e) => /@whatsapp\.ladfox\.invalid$/.test(e || "");
+  const custOf = (p) => (DATA && DATA.cs || []).find((x) => x.email === p.email) || {};
+  /* The client's name leads; with no name we fall back to their number, then a real email. */
+  const clientName = (p, u) => {
+    u = u || custOf(p);
+    const typedEmail = (String(p.details || "").match(/^Email[^:\n]*:\s*(\S+@\S+)/mi) || [])[1] || "";
+    const phone = u.phone || (String(p.details || "").match(/^(?:Phone|WhatsApp):\s*(.+)$/mi) || [])[1] || "";
+    return (u.name || p.name || "").trim() || phone.trim() || (isPlaceholder(p.email) ? typedEmail : p.email) || "New customer";
+  };
+  const sourceOf = (a) => {
+    a = a || {};
+    if (a.gclid || a.gbraid || a.wbraid) return "Google Ads" + (a.utm_campaign ? " (" + a.utm_campaign + ")" : "");
+    if (a.utm_source) return a.utm_source + (a.utm_medium ? " / " + a.utm_medium : "") + (a.utm_campaign ? " (" + a.utm_campaign + ")" : "");
+    return "";
+  };
+  const cdText = (iso) => { const r = Date.parse(iso) - Date.now(); if (!(r > 0)) return "sale ended"; return Math.floor(r / 864e5) + "d " + String(Math.floor(r % 864e5 / 36e5)).padStart(2, "0") + "h " + String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0") + "m " + String(Math.floor(r % 6e4 / 1e3)).padStart(2, "0") + "s left"; };
+  const cdSpan = (iso) => { const sp = document.createElement("span"); sp.style.cssText = "color:#c95858;font-weight:700;margin-left:10px;font-size:.85rem"; const t = () => { if (!sp.isConnected && sp._seen) { clearInterval(sp._iv); return; } if (sp.isConnected) sp._seen = true; sp.textContent = cdText(iso); }; t(); sp._iv = setInterval(t, 1000); return sp; };
+  const openSecs = new Set();
+  const isOn = (iso) => iso && Date.now() - Date.parse(iso) < 5 * 60 * 1000;
+  function render() {
+    if (!DATA) return;
+    const { rows, cs, ago } = DATA;
+    const m = location.hash.match(/^#p=(.+)$/);
+    const cur = m && rows.find((p) => p.id === decodeURIComponent(m[1]));
+    $("dash").classList.toggle("hidden", !!cur); $("detail").classList.toggle("hidden", !cur);
+    if (cur) { $("detailBody").replaceChildren(card(cur)); window.scrollTo(0, 0); return; }
+    const today = new Date().toDateString();
+    const stat = (n, l) => { const d = el("div", "stat"); d.append(el("b", "", String(n)), el("span", "", l)); return d; };
+    $("stats").replaceChildren(stat(rows.length, "Enquiries"), stat(rows.filter((p) => p.stage < 8).length, "Open"), stat(rows.filter((p) => p.customerUnread).length, "New messages"));
+    const q = ($("q").value || "").toLowerCase(), f = $("flt").value;
+    const vis = rows.filter((p) => (f === "all" || (f === "unread" && p.customerUnread) || (f === "noreply" && p.type === "design-request" && p.stage === 0 && !p.responded) || (f === "open" && p.stage < 8) || (f === "done" && p.stage >= 8)) && (!q || (p.title + " " + p.email + " " + clientName(p) + " " + (custOf(p).ringName || "")).toLowerCase().includes(q)));
+    const needsAction = (p) => !!p.customerUnread || (p.type === "design-request" && p.stage === 0 && !p.responded);
+    const mkRow = (p) => {
+      const u = cs.find((x) => x.email === p.email) || {};
+      const b = el("button", "erow"); b.type = "button";
+      const w = el("div", "who"); w.append(el("strong", "", clientName(p, u)), el("small", "", (p.title || "Enquiry") + (startLabel(u.startKind) && p.stage === 0 ? " \u00b7 chose: " + startLabel(u.startKind) : "") + " \u00b7 " + (u.lastSeenAt ? (isOn(u.lastSeenAt) ? "online now" : "online " + ago(u.lastSeenAt)) : "not online yet")));
+      b.append(el("span", "dot" + (isOn(u.lastSeenAt) ? " on" : "")), w);
+      if (p.customerUnread) b.append(el("span", "nb", "NEW MESSAGE"));
+      if (p.type === "design-request" && p.stage === 0 && !p.responded) b.append(el("span", "nb", p.nudgedAt ? "NEEDS REPLY \u00b7 NUDGED" : "NEEDS REPLY"));
+      const sp0 = (p.payments || []).find((x) => x.status !== "paid" && x.sale && x.saleEndsAt);
+      if (sp0) b.append(cdSpan(sp0.saleEndsAt));
+      b.append(el("span", "stg", STAGES[p.stage] || ""));
+      b.onclick = () => { location.hash = "p=" + encodeURIComponent(p.id); };
+      return b;
+    };
+    const head = (t, n) => { const h = el("h3", "", t + " (" + n + ")"); h.style.cssText = "margin:18px 0 8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#aeb3bd"; return h; };
+    const act = vis.filter(needsAction), done = vis.filter((p) => !needsAction(p));
+    const out = [];
+    if (act.length) out.push(head("Action required", act.length), ...act.map(mkRow));
+    const sec = (nm, g) => {
+      const d = document.createElement("details"); d.open = openSecs.has(nm) || !!q;
+      const sm = document.createElement("summary"); sm.style.cssText = "cursor:pointer;margin:14px 0 8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#aeb3bd"; sm.textContent = nm + " (" + g.length + ")";
+      d.append(sm, ...g.map(mkRow));
+      d.addEventListener("toggle", () => { if (d.open) openSecs.add(nm); else openSecs.delete(nm); });
+      return d;
+    };
+    const sketch = done.filter((p) => p.stage === 0);
+    STAGES.forEach((nm, i) => {
+      if (i === 0) { if (sketch.length) out.push(sec("Sketch required", sketch)); return; }
+      const g = done.filter((p) => p.stage === i); if (g.length) out.push(sec(nm, g));
+    });
+    const odd = done.filter((p) => !STAGES[p.stage]); if (odd.length) out.push(sec("Other", odd));
+    $("list").replaceChildren(...(out.length ? out : [el("p", "meta", "Nothing here.")]));
+  }
+  window.addEventListener("hashchange", render);
+
+  async function load() {
+    const { res, data } = await call();
+    if (res.status === 401) { status("Wrong password.", true); $("app").classList.add("hidden"); $("login").classList.remove("hidden"); return; }
+    if (!res.ok) return status(data.error || "Could not load.", true);
+    STAGES = data.stages;
+    const rows = data.projects.sort((a, b) => (b.customerUnread ? 1 : 0) - (a.customerUnread ? 1 : 0) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    const ago = (iso) => { if (!iso) return ""; const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000); if (s < 90) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; if (s < 86400) return Math.round(s / 3600) + " hr ago"; { const d = Math.round(s / 86400); return d + (d === 1 ? " day ago" : " days ago"); } };
+    const when = (iso) => iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+    const cs = (Array.isArray(data.customers) ? data.customers : []).slice().sort((a, b) => String(b.lastSeenAt || b.createdAt).localeCompare(String(a.lastSeenAt || a.createdAt)));
+    DATA = { rows, cs, ago, when, projects: data.projects };
+    render();
+    $("login").classList.add("hidden"); $("app").classList.remove("hidden"); status("");
+  }
+  $("login").addEventListener("submit", (e) => { e.preventDefault(); pw = $("pw").value; try { sessionStorage.setItem("lfx_admin", pw); } catch {} load(); });
+  $("reload").onclick = load;
+  $("back").onclick = () => { location.hash = ""; };
+  $("q").oninput = render; $("flt").onchange = render;
+  $("out").onclick = () => { pw = ""; try { sessionStorage.removeItem("lfx_admin"); } catch {} location.reload(); };
+  const custs = () => {
+    const seen = new Map();
+    for (const p of DATA.projects) if (!seen.has(p.email)) seen.set(p.email, p.name || "");
+    for (const u of DATA.cs) if (!seen.has(u.email)) seen.set(u.email, u.name || "");
+    for (const u of DATA.cs) if (u.name) seen.set(u.email, u.name);
+    return [...seen.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+  };
+  const custLabel = (e, n) => { const u = DATA.cs.find((x) => x.email === e) || {}; const c = isPlaceholder(e) ? (u.phone || "no email") : e; return (n ? n + " \u00b7 " : "") + c; };
+  const fillProj = () => {
+    const email = $("a-cust").value, ps = DATA.projects.filter((p) => p.email === email);
+    $("a-proj").replaceChildren(...ps.map((p) => { const o = document.createElement("option"); o.value = p.id; o.textContent = p.title || p.id; return o; }));
+    if (!ps.length) { const o = document.createElement("option"); o.value = ""; o.textContent = "(no projects)"; $("a-proj").append(o); }
+    fillFields();
+  };
+  const fillFields = () => {
+    const email = $("a-cust").value, c = custs().find((x) => x[0] === email);
+    $("a-name").value = c ? c[1] : "";
+    const cu = DATA.cs.find((x) => x.email === email); $("a-partner").value = cu && cu.ringFor === "A loved one" ? cu.ringName || "" : "";
+    const p = DATA.projects.find((x) => x.email === email && x.id === $("a-proj").value);
+    $("a-title").value = p ? p.title || "" : ""; $("a-details").value = p ? p.details || "" : "";
+  };
+  $("addBtn").onclick = () => {
+    const f = $("addForm"); f.classList.toggle("hidden");
+    if (f.classList.contains("hidden")) return;
+    $("a-cust").replaceChildren(...custs().map(([e, n]) => { const o = document.createElement("option"); o.value = e; o.textContent = custLabel(e, n); return o; }));
+    fillProj(); fillMerge();
+  };
+  const fillMerge = () => { $("m-to").replaceChildren(...custs().filter(([e]) => e !== $("a-cust").value).map(([e, n]) => { const o = document.createElement("option"); o.value = e; o.textContent = custLabel(e, n); return o; })); };
+  $("m-go").onclick = async () => {
+    const from = $("a-cust").value, to = $("m-to").value; if (!from || !to) return;
+    if (!confirm("Merge " + from + " into " + to + "? Their projects move to " + to + " and " + from + " is removed. This cannot be undone.")) return;
+    const { res, data } = await call({ action: "merge-customer", from, to });
+    if (!res.ok) return status(data.error || "Failed", true);
+    $("addForm").classList.add("hidden"); status("Merged (" + data.moved + " project" + (data.moved === 1 ? "" : "s") + " moved)."); load();
+  };
+  $("a-cust").onchange = () => { fillProj(); fillMerge(); }; $("a-proj").onchange = fillFields;
+  $("addForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { res, data } = await call({ action: "update-customer", email: $("a-cust").value, name: $("a-name").value, projectId: $("a-proj").value, title: $("a-title").value, partner: $("a-partner").value, details: $("a-details").value });
+    if (!res.ok) return status(data.error || "Failed", true);
+    e.target.classList.add("hidden"); status("Saved."); load();
+  });
+  if (pw) load();
+})();
+</script>
+</body>
+</html>

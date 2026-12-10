@@ -48,10 +48,7 @@
     window.fetch = function (input, init) {
       const url = typeof input === "string" ? input : (input && input.url) || "";
       const method = (init && init.method) || (input && input.method) || "GET";
-      let anon = false;
-      try { const b = init && init.body; anon = typeof b === "string" && /"anonymous"\s*:\s*true/.test(b); } catch (e) { /* ignore */ }
-      /* A plain click through to the enquiry page creates an anonymous account: that is not a lead. */
-      const lead = isLeadRequest(url, method) && !anon;
+      const lead = isLeadRequest(url, method);
       const p = original(input, init);
       if (lead) {
         p.then((res) => { if (res && res.ok) window.lfxFireLead("fetch-form", /account-auth/.test(url) ? "signup" : undefined); }).catch(() => {});
