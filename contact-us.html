@@ -600,7 +600,7 @@
   <main id="main-content" class="shell">
     <div class="layout">
       <section class="right-col"><h1 class="contact-title">Contact Us</h1>
-<nav class="contact-actions" aria-label="Contact LADFOX"><a class="btn" href="tel:+441182111872">Call Us</a><a class="btn" href="mailto:hello@ladfox.com">Email Us</a></nav>
+
 <div id="contactContent" class="form-card">
           
 
@@ -632,18 +632,20 @@
             <input type="hidden" name="preferred_contact" value="Send a message" />
             <div class="field-grid">
               <div><label for="name" class="label">Name</label><input type="text" id="name" name="name" class="input" autocomplete="name" /></div>
-              <div><label for="messageEmail" class="label">Email *</label><input type="email" id="messageEmail" name="email" class="input" autocomplete="email" required /></div>
+              
             </div>
             <div>
               <label for="message" class="label">Message *</label>
               <textarea id="message" name="message" class="textarea" placeholder="Tell us a little about what you have in mind." required></textarea>
             </div>
 
+            <div><label for="messageEmail" class="label">Email address *</label><input type="email" id="messageEmail" name="email" class="input" autocomplete="email" required /></div>
             <div class="submit-row">
               <p class="submit-status" id="submitStatus" aria-live="polite"></p>
               <button type="submit" class="btn">Send</button>
             </div>
           </form>
+          <nav class="contact-actions" aria-label="Contact LADFOX"><a class="btn" href="tel:+441182111872">Call Us</a><a class="btn" href="mailto:hello@ladfox.com">Email Us</a></nav>
         </div>
 
         <div class="thank-you-message" id="thankYou">
@@ -760,6 +762,7 @@
   <script src="assets/privacy-controls.js?v=20261031-1" defer></script>
   <script src="/scroll-reveal.js" defer></script>
 <style>html body main#main-content .layout{display:block!important;max-width:620px!important;margin:0 auto!important}html body main#main-content .right-col{width:100%!important;min-width:0!important}html body main#main-content .contact-title{text-align:center!important;margin:0 0 24px!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;font-size:clamp(23px,3.6vw,50px)!important}html body main#main-content .contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 28px;margin:24px 0 32px}html body main#main-content .contact-links a{color:#fff;text-decoration:underline;text-underline-offset:5px;font-size:.96rem}html body main#main-content .contact-title{max-width:none!important;width:100%!important;white-space:nowrap!important}html body main#main-content .contact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}html body main#main-content .contact-actions a{border:1px solid rgba(255,255,255,.25);text-align:center;box-shadow:none}</style><!-- Contact preview refresh 2026-12-11 -->
+<style>html body main#main-content .submit-row{justify-content:flex-start!important}html body main#main-content .submit-row .submit-status{order:2;flex:1 1 120px}html body main#main-content .contact-actions{margin:24px 0 0!important}html body main#main-content .fields>.field-grid{grid-template-columns:1fr!important}</style>
 </body>
 </html>
 
