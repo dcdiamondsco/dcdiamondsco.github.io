@@ -39,19 +39,19 @@ test("Trilogy pricing includes metal, size, colour and clarity adjustments", () 
   assert.equal(quote.priceGbp, 2937);
 });
 
-test("Trilogy pricing accepts 9k yellow, white and rose gold", () => {
-  const prices = [];
+test("Trilogy offers 14k, 18k and platinum only (no 9k)", () => {
   for (const metal of ["9k Yellow Gold", "9k White Gold", "9k Rose Gold"]) {
-    const selections = validateSelections({
+    assert.throws(() => validateSelections({
       metal, shape: "Round", stoneSize: "2.0 ct", colour: "D", clarity: "SI1", ringSize: "M"
-    });
-    prices.push(priceSelections(selections).salePriceGbp);
+    }), /Invalid metal/);
   }
-  assert.equal(new Set(prices).size, 1);
+  const eighteen = priceSelections(validateSelections({
+    metal: "18k Yellow Gold", shape: "Round", stoneSize: "2.0 ct", colour: "D", clarity: "SI1", ringSize: "M"
+  })).salePriceGbp;
   const fourteen = priceSelections(validateSelections({
     metal: "14k Yellow Gold", shape: "Round", stoneSize: "2.0 ct", colour: "D", clarity: "SI1", ringSize: "M"
   })).salePriceGbp;
-  assert.equal(fourteen - prices[0], 250);
+  assert.equal(eighteen - fourteen, 120);
 });
 
 test("all shop Trilogy arrangements are validated and priced", () => {

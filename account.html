@@ -45,6 +45,9 @@
     @keyframes lfxspin{to{transform:rotate(360deg)}}
     @media (prefers-reduced-motion:reduce){.btn.busy::before{animation-duration:2s}}
     .btn.ghost{background:none;color:#fff;border:1px solid var(--line)}
+    .lfx-alert{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px) scale(.92);opacity:0;z-index:9999;display:flex;align-items:center;gap:12px;max-width:calc(100% - 28px);padding:13px 18px 13px 14px;border:1px solid #3a3e46;border-radius:999px;background:#15161a;color:#fff;font:inherit;font-size:.95rem;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+    .lfx-alert.on{transform:translate(-50%,0) scale(1);opacity:1}.lfx-alert i{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#dfe3ea;color:#0a0a0a;flex:none}.lfx-alert i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 12%;animation:lfxring 1.1s ease .2s 2}.lfx-alert i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #dfe3ea;opacity:0;animation:lfxpulse 1.4s ease-out .2s 3}
+    @keyframes lfxring{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}}@keyframes lfxpulse{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.6)}}@media (prefers-reduced-motion:reduce){.lfx-alert i svg,.lfx-alert i::after{animation:none}}
     .msg{margin-top:14px;font-size:.92rem;min-height:1.2em}
     .msg.err{color:#ff9d9d}.msg.ok{color:#9fe3b0}
     .hidden{display:none!important}
@@ -204,6 +207,8 @@
     <section id="signin" class="hidden">
       <p>Please enter your email to access your personal dashboard, or use WhatsApp instead</p>
       <form id="signinForm" class="card" novalidate>
+        <div class="google-auth" id="googleSignin" hidden></div>
+        <div class="auth-divider" id="googleSigninDivider" hidden><span>or continue with email</span></div>
         <label for="si-name">Your name</label>
         <input id="si-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" />
         <label for="si-email">Email address</label>
@@ -309,13 +314,13 @@
         <textarea id="rq-details" maxlength="2000" placeholder="Anything else you&rsquo;d like us to know?"></textarea>
         <input id="rq-photos" type="file" accept="image/*" multiple hidden />
         <label class="rq-upload" for="rq-photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg><span id="rq-photo-label">Would you like to attach a photo or inspiration image?</span></label>
-        <div id="rqContact" style="margin:14px 0 18px"><label for="rq-phone" style="display:block;white-space:nowrap;font-size:clamp(11px,3.3vw,15px)">What email address should we send your design and quote to?</label>
+        <div id="rqContact" style="margin:14px 0 18px"><div class="google-auth" id="googleEnquiry" hidden></div><div class="auth-divider" id="googleEnquiryDivider" hidden><span>or enter your details</span></div><p id="googleAccount" class="google-account" hidden></p><label for="rq-phone" style="display:block;white-space:nowrap;font-size:clamp(11px,3.3vw,15px)">What email address should we send your design and quote to?</label>
           <input id="rq-phone" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Your email address" aria-label="Email address" required />
           <button type="button" class="chip" id="rq-email-toggle" data-on="true" style="margin:10px auto 0;display:block">Prefer WhatsApp?</button></div>
         <select id="rq-type" class="hidden" aria-hidden="true" tabindex="-1"><option>Engagement ring</option><option>Other ring</option><option>Necklace</option><option>Bracelet</option><option>Wedding band</option><option>Earrings</option><option>Pendant</option><option>Something else</option></select>
         <button class="btn" type="submit">Get my design and price</button>
         <div id="requestMsg" class="msg" role="status" aria-live="polite"></div>
-        <style>.rq-sub{margin:0 0 14px;opacity:.8}.rq-group{margin:0 0 16px}.rq-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 8px}.rq-chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3a3e46;background:#0b0b0d;color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer}.rq-chips.two{display:grid;grid-template-columns:1fr 1fr}.rq-chips.three{display:grid;grid-template-columns:repeat(3,1fr)}.rq-chips.two .chip,.rq-chips.three .chip{text-align:center;padding:10px 6px;white-space:nowrap}.chip:hover{border-color:#dfe3ea}.chip[aria-pressed="true"]{background:#dfe3ea;color:#0b0b0d;border-color:#dfe3ea;font-weight:600}</style>
+        <style>.rq-sub{margin:0 0 14px;opacity:.8}.rq-group{margin:0 0 16px}.rq-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 8px}.rq-chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3a3e46;background:#0b0b0d;color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer}.rq-chips.two{display:grid;grid-template-columns:1fr 1fr}.rq-chips.three{display:grid;grid-template-columns:repeat(3,1fr)}.rq-chips.two .chip,.rq-chips.three .chip{text-align:center;padding:10px 6px;white-space:nowrap}.chip:hover{border-color:#dfe3ea}.chip[aria-pressed="true"]{background:#dfe3ea;color:#0b0b0d;border-color:#dfe3ea;font-weight:600}.google-auth{display:flex;justify-content:center;min-height:44px;margin:0 auto 14px}.auth-divider{display:flex;align-items:center;gap:12px;margin:14px 0 22px;color:#8b9099;font-size:.78rem}.auth-divider::before,.auth-divider::after{content:"";height:1px;background:#33363d;flex:1}.google-account{margin:0 0 16px;padding:11px 14px;border:1px solid #3a3e46;border-radius:12px;text-align:center;color:#dfe3ea;font-size:.9rem}</style>
       </form>
 
       <div id="paidBanner" class="banner hidden" role="status">Thank you. Your payment is being confirmed and will show here in a moment.</div>
@@ -360,6 +365,36 @@
   };
   const post = (url, body) => api(url, { method: "POST", body: JSON.stringify(body) });
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  /* Google Identity Services returns a signed identity token to our own backend. Email and WhatsApp remain available. */
+  const googleMessage = (text, kind) => {
+    const node = $("signin").classList.contains("hidden") ? $("requestMsg") : $("signinMsg");
+    setMsg(node, text, kind);
+  };
+  const googleSignedIn = async (response) => {
+    googleMessage("Signing you in…", "ok");
+    const { res, data } = await post("/.netlify/functions/account-google", { credential: response && response.credential });
+    if (!res.ok) { googleMessage(data.error || "Google sign-in did not work. Please try again.", "err"); return; }
+    if (!$("signin").classList.contains("hidden")) { location.href = "/account?start=design"; return; }
+    window.lfxGoogleEmail = data.email;
+    window.lfxNeedsContact = false;
+    const input = $("rq-phone"), toggle = $("rq-email-toggle"), note = $("googleAccount");
+    toggle.dataset.on = "true"; toggle.textContent = "Prefer WhatsApp?";
+    input.type = "email"; input.setAttribute("inputmode", "email"); input.setAttribute("autocomplete", "email"); input.value = data.email;
+    $("googleEnquiry").hidden = true; $("googleEnquiryDivider").hidden = true;
+    note.textContent = "Signed in with Google as " + data.email; note.hidden = false;
+    if (window.lfxSyncContactCopy) window.lfxSyncContactCopy();
+    googleMessage("Google account connected. Your design brief is still here.", "ok");
+  };
+  const setupGoogle = async () => {
+    try {
+      const cfg = await fetch("/.netlify/functions/account-google", { credentials: "same-origin" }).then((r) => r.json());
+      if (!cfg.enabled || !cfg.clientId) return;
+      await new Promise((resolve, reject) => { if (window.google && google.accounts) return resolve(); const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.defer=true;s.onload=resolve;s.onerror=reject;document.head.append(s); });
+      google.accounts.id.initialize({ client_id: cfg.clientId, callback: googleSignedIn, ux_mode: "popup", context: "signup" });
+      [["googleSignin","googleSigninDivider"],["googleEnquiry","googleEnquiryDivider"]].forEach(([id,divider]) => { const node=$(id); node.hidden=false; $(divider).hidden=false; google.accounts.id.renderButton(node,{ type:"standard",theme:"outline",size:"large",shape:"pill",text:"continue_with",width:320,logo_alignment:"left" }); });
+    } catch (error) { /* Google is optional; the normal contact routes stay available. */ }
+  };
+  setupGoogle();
   /* Messages: [label](https://...) and bare https:// links become safe clickable links; everything else stays plain text. */
   const richText = (parent, text) => {
     const re = /\[([^\]\n]{1,200})\]\((https:\/\/[^\s)<>"']{4,500})\)|(https:\/\/[^\s<>"']{4,500})/g;
@@ -569,11 +604,22 @@
     });
   }
 
+  /* Alert customers when a new LADFOX message arrives while their dashboard is open. */
+  const baseTitle = document.title;
+  let seenMsgs = null, audioCtx = null, alertEl = null, alertTimer = 0;
+  const unlockAudio = () => { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {} };
+  ["pointerdown", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, unlockAudio, { passive: true }));
+  const chime = () => { try { unlockAudio(); if (!audioCtx || audioCtx.state !== "running") return; const t0 = audioCtx.currentTime + .02; [[659.25,0],[880,.16],[1318.5,.34]].forEach(([f,d]) => { const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type="sine";o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.16,t0+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.9);o.start(t0+d);o.stop(t0+d+.95); }); } catch (e) {} try { if (navigator.vibrate) navigator.vibrate([90,60,90]); } catch (e) {} };
+  const hideAlert = () => { clearTimeout(alertTimer); if (alertEl) { alertEl.classList.remove("on"); const old=alertEl; setTimeout(() => old.remove(),400); alertEl=null; } document.title=baseTitle; };
+  const showAlert = (n) => { hideAlert(); const b=el("button","lfx-alert"); b.type="button";b.setAttribute("role","status");b.innerHTML='<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i>';b.append(el("span","",n>1?"You have "+n+" new messages from LADFOX":"You have a new message from LADFOX"));b.addEventListener("click",()=>{const last=Array.from(document.querySelectorAll(".bubble.ladfox")).pop();hideAlert();if(last)last.scrollIntoView({behavior:"smooth",block:"center"});});document.body.append(b);alertEl=b;requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("on")));document.title="("+n+") New message · LADFOX";alertTimer=setTimeout(hideAlert,20000);chime(); };
+  const noteMessages = (projects) => { const ids=new Set();(projects||[]).forEach((p)=>(p.updates||[]).forEach((u)=>{if(u.kind==="msg"&&u.by!=="customer")ids.add(p.id+":"+(u.id||u.at||u.text));}));if(seenMsgs){let fresh=0;ids.forEach((k)=>{if(!seenMsgs.has(k))fresh++;});if(fresh)showAlert(fresh);}seenMsgs=ids; };
+
   async function load() {
     let ownerDevice = false; try { ownerDevice = localStorage.getItem("lfx_owner") === "1"; } catch {}
     const { res, data } = await api("/.netlify/functions/account?open=1", ownerDevice ? { headers: { "X-LFX-Owner": "1" } } : {});
     if (res.status === 401) { show("signin"); return; }
     if (!res.ok) { show("signin"); setMsg($("signinMsg"), "We could not load your account just now. Please try again.", "err"); return; }
+    noteMessages(data.projects);
     hasProjects = data.projects.length > 0; window.lfxHasProj = hasProjects;
     window.lfxNeedsContact = /@whatsapp\.ladfox\.invalid$/i.test(String(data.customer.email || "")) && !data.customer.phone;
     if (window.lfxSyncContactCopy) window.lfxSyncContactCopy();
@@ -598,6 +644,7 @@
       const { res, data } = await api("/.netlify/functions/account");
       if (res.status === 401) { liveStop = true; return; }
       if (!res.ok || !Array.isArray(data.projects)) return;
+      noteMessages(data.projects);
       const wrap = $("projects");
       const old = new Map(Array.from(wrap.children).map((c) => [c.dataset.pid, c]));
       const later = [];
@@ -827,11 +874,15 @@
     if (lab) lab.textContent = on ? (req ? "What email address should we send your design and quote to?" : "Send your design and quote by email?") : "Send your design and quote over WhatsApp?";
   };
   window.lfxSyncContactCopy = syncContactCopy;
+  const contactOk = () => { const v=$("rq-phone").value.trim(); return emailMode() ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.replace(/\D/g,"").length>=7; };
+  const clearContactError = () => { const m=$("requestMsg"); if(m.classList.contains("err")&&/email|WhatsApp/i.test(m.textContent)&&contactOk())setMsg(m,""); };
+  $("rq-phone").addEventListener("input", clearContactError);
   $("rq-email-toggle").addEventListener("click", (e) => {
     const on = !emailMode(), inp = $("rq-phone");
     e.currentTarget.dataset.on = on ? "true" : "false"; e.currentTarget.textContent = on ? "Prefer WhatsApp?" : "Prefer email?";
     inp.value = ""; inp.type = on ? "email" : "tel"; inp.setAttribute("inputmode", on ? "email" : "tel"); inp.setAttribute("autocomplete", on ? "email" : "tel"); inp.maxLength = on ? 120 : 20;
     syncContactCopy();
+    { const m=$("requestMsg"); if(m.classList.contains("err")&&/email|WhatsApp/i.test(m.textContent))setMsg(m,""); }
     inp.focus();
   });
   $("rq-rs-unsure").addEventListener("click", (e) => {

@@ -1,6 +1,6 @@
 import Stripe from "stripe";
-import { cleanMetadata, getSiteUrl, json, readJsonBody } from "./http.mjs";
 import { saleEndsAt } from "./sale.mjs";
+import { cleanMetadata, getSiteUrl, json, readJsonBody } from "./http.mjs";
 import { SALE } from "./pricing.mjs";
 
 const PRODUCT = Object.freeze({
@@ -12,7 +12,7 @@ const PRODUCT = Object.freeze({
 
 const VALID_REQUEST_ID = /^[A-Za-z0-9_-]{12,100}$/;
 const ALLOWED = Object.freeze({
-  metals: new Set(["9k Yellow Gold", "9k White Gold", "9k Rose Gold", "14k Yellow Gold", "18k Yellow Gold", "14k White Gold", "18k White Gold", "14k Rose Gold", "18k Rose Gold", "Platinum"]),
+  metals: new Set(["14k Yellow Gold", "18k Yellow Gold", "14k White Gold", "18k White Gold", "14k Rose Gold", "18k Rose Gold", "Platinum"]),
   colours: new Set(["D", "E", "F", "G"]),
   clarities: new Set(["SI1", "VS2", "VS1", "VVS2", "VVS1", "FL"]),
   ringSizes: new Set(["J", "J 1/2", "K", "K 1/2", "L", "L 1/2", "M", "M 1/2", "N", "N 1/2", "O", "O 1/2", "P", "P 1/2", "Q"]),
@@ -90,9 +90,6 @@ const colourAdjustmentMap = Object.freeze({
 });
 
 const metalAdjustmentMap = Object.freeze({
-  "9k Yellow Gold": -370,
-  "9k White Gold": -370,
-  "9k Rose Gold": -370,
   "14k Yellow Gold": -120,
   "18k Yellow Gold": 0,
   "14k White Gold": -40,

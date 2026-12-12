@@ -652,7 +652,6 @@
                 <label for="trilogyMetalKarat">Gold purity</label>
                 <div class="field-input">
                   <div class="option-slider" data-option-slider="trilogyMetalKarat" aria-label="Gold purity">
-                    <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="9k" aria-pressed="false">9kt</button>
                     <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="14k" aria-pressed="false">14k</button>
                     <button class="option-pill option-pill--yellow-gold" type="button" data-option-value="18k" aria-pressed="false">18k</button>
                   </div>
@@ -722,7 +721,9 @@
 
             <div class="actions">
               <a class="btn btn-primary trilogy-buy-btn" href="/account?start=design" data-config-link>
+                <span class="trilogy-price-compare" data-cta-compare hidden></span>
                 <span data-cta-price>Select options</span>
+                <span data-cta-countdown hidden></span>
               </a>
               <p class="trilogy-sale-countdown" data-sale-note></p>
             </div>
@@ -790,6 +791,26 @@
     const summaryOutput = page.querySelector("[data-summary-output]");
     const ctaPrice = page.querySelector("[data-cta-price]");
     const saleNote = page.querySelector("[data-sale-note]");
+    const ctaCompare = page.querySelector("[data-cta-compare]");
+    const ctaCountdown = page.querySelector("[data-cta-countdown]");
+    // Rolling weekly sale: ends at 00:00 Monday UK time (same rule as netlify/functions/sale.mjs).
+    const saleEndMs = () => {
+      const parts = (d) => Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map((x) => [x.type, x.value]));
+      const offset = (d) => { const p = parts(d); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(d.getTime() / 1000) * 1000; };
+      const p = parts(new Date());
+      const dow = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay();
+      const target = Date.UTC(+p.year, +p.month - 1, +p.day + (((8 - dow) % 7) || 7));
+      let utc = target - offset(new Date(target));
+      utc = target - offset(new Date(utc));
+      return utc;
+    };
+    const tickSale = () => {
+      if (!ctaCountdown || ctaCountdown.hidden) return;
+      const r = saleEndMs() - Date.now();
+      const d = Math.floor(r / 864e5), h = Math.floor((r % 864e5) / 36e5), m = Math.floor((r % 36e5) / 6e4), s = Math.floor((r % 6e4) / 1e3);
+      ctaCountdown.textContent = `Sale ends in ${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    };
+    setInterval(tickSale, 1000);
     const checkoutButton = page.querySelector("[data-config-link]");
     const checkoutStatus = page.querySelector("[data-checkout-status]");
     const termsAccepted = page.querySelector("#trilogyTermsAccepted");
@@ -816,12 +837,13 @@
     let hasShownClarity = true;
     let hasShownRingSize = false;
 
-    if (fields.metalBase) fields.metalBase.value = "";
-    if (fields.metalKarat) fields.metalKarat.value = "";
-    if (fields.metal) fields.metal.value = "";
+    // Default metal on every product: 18k yellow gold (customers can change it).
+    if (fields.metalBase) fields.metalBase.value = "Gold";
+    if (fields.metalKarat) fields.metalKarat.value = "18k";
+    if (fields.metal) fields.metal.value = "18k Yellow Gold";
     if (metalKaratField) {
-      metalKaratField.hidden = true;
-      metalKaratField.style.display = "none";
+      metalKaratField.hidden = false;
+      metalKaratField.style.display = "";
     }
 
     const formatPrice = (value) => `\u00A3${Math.round(value).toLocaleString("en-GB")}`;
@@ -909,17 +931,17 @@
     };
 
     const metalAdjustmentMap = {
-      "9k Yellow Gold": -370,
       "14k Yellow Gold": -120,
       "18k Yellow Gold": 0,
-      "9k White Gold": -370,
       "14k White Gold": -40,
       "18k White Gold": 80,
-      "9k Rose Gold": -370,
       "14k Rose Gold": -40,
       "18k Rose Gold": 80,
       "Platinum": 220
     };
+
+    // Same shape adjustments as the checkout function (Elongated cushion = 55 + 60 elongated extra).
+    const shapeAdjustmentMap = { Round: 0, Oval: 45, Emerald: 85, Radiant: 75, Cushion: 55, "Elongated cushion": 115, Pear: 70, Marquise: 95, Asscher: 0 };
 
     const readSelections = () => ({
       metal: fields.metal.value,
@@ -1075,6 +1097,8 @@
     const updatePrice = () => {
       if (!hasRequiredSelections()) {
         if (ctaPrice) ctaPrice.textContent = "Select options";
+        if (ctaCompare) ctaCompare.hidden = true;
+        if (ctaCountdown) ctaCountdown.hidden = true;
         return;
       }
       const sizeValue = Number.parseFloat(fields.stoneSize.value);
@@ -1084,13 +1108,16 @@
       const basePrice = 1999;
       const price = (basePrice * sizeMultiplier(sizeValue) * (clarityMultiplierMap[clarity] || 1))
         + (colourAdjustmentMap[colour] || 0)
-        + (metalAdjustmentMap[metal] || 0);
+        + (metalAdjustmentMap[metal] || 0)
+        + (shapeAdjustmentMap[fields.shape.value] || 0);
 
       const salePrice = Math.max(1999, Math.round(price));
       const wasPrice = Math.ceil((salePrice * 1.25 + 1) / 10) * 10 - 1;
 
       if (ctaPrice) ctaPrice.textContent = formatPrice(salePrice);
       if (saleNote) saleNote.innerHTML = "Sale price <s>" + formatPrice(wasPrice) + "</s> \u2013 ends midnight Sunday (UK)";
+      if (ctaCompare) { ctaCompare.textContent = formatPrice(wasPrice); ctaCompare.hidden = false; }
+      if (ctaCountdown) { ctaCountdown.hidden = false; tickSale(); }
     };
 
     const beginCheckout = async (event) => {
@@ -1252,7 +1279,7 @@
   var lab=document.createElement('label');lab.textContent='Gold purity';wrap.appendChild(lab);
   var row=document.createElement('div');row.className='lfx-purity-row';row.setAttribute('role','group');row.setAttribute('aria-label','Gold purity');wrap.appendChild(row);
   function pill(v){return slider.querySelector('[data-option-value="'+v+'"]')}
-  [['9k','9k'],['14k','14k'],['18k','18k']].forEach(function(o){
+  [['14k','14k'],['18k','18k']].forEach(function(o){
     var b=document.createElement('button');b.type='button';b.className='lfx-purity-btn';b.dataset.v=o[0];b.textContent=o[1];b.setAttribute('aria-label',o[1]+' gold');
     b.addEventListener('click',function(){var p=pill(o[0]);if(p)p.click();setTimeout(sync,0)});row.appendChild(b);
   });
@@ -1292,7 +1319,7 @@
 (function(){
   /* Information (i) buttons with pop-out explainers */
   var INFO={
-    'gold purity':{t:'Gold purity',h:'<p>Purity is how much of the metal is pure gold, measured in karats out of 24.</p><ul><li><strong>9k</strong> is 37.5% gold: the most affordable and the hardest wearing.</li><li><strong>14k</strong> is 58.5% gold: a balance of colour, strength and price.</li><li><strong>18k</strong> is 75% gold: a richer colour and a higher price, slightly softer.</li></ul><p>The rest of the metal is alloyed to give yellow, white or rose gold and to add strength.</p>'},
+    'gold purity':{t:'Gold purity',h:'<p>Purity is how much of the metal is pure gold, measured in karats out of 24.</p><ul><li><strong>14k</strong> is 58.5% gold: a balance of colour, strength and price.</li><li><strong>18k</strong> is 75% gold: a richer colour and a higher price, slightly softer.</li></ul><p>The rest of the metal is alloyed to give yellow, white or rose gold and to add strength.</p>'},
     'diamond colour':{t:'Diamond colour',h:'<p>Colour is graded from D (completely colourless) downwards.</p><ul><li><strong>D, E, F</strong>: colourless, the whitest and most expensive.</li><li><strong>G, H</strong>: near colourless. A trace of warmth that is very hard to see once the diamond is set.</li></ul><p>A higher grade costs more. Many people choose F or G for a very white look at a sensible price.</p>'},
     'diamond clarity':{t:'Diamond clarity',h:'<p>Clarity describes the tiny natural characteristics inside a diamond.</p><ul><li><strong>VS2, VS1</strong>: very slightly included. Usually not visible to the naked eye.</li><li><strong>VVS2, VVS1</strong>: very, very slightly included. Very hard to see even under magnification.</li><li><strong>IF</strong>: internally flawless. <strong>FL</strong>: flawless, the rarest grade.</li></ul><p>Higher grades are rarer and cost more, but the difference is mostly seen only under magnification.</p>'}
   };

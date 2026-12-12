@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import priceQuote from "../netlify/functions/price-quote.mjs";
 import createCheckout from "../netlify/functions/create-checkout-session.mjs";
 import createCadCheckout from "../netlify/functions/create-cad-checkout-session.mjs";
+import createPerfectRingCheckout from "../netlify/functions/create-perfect-ring-session.mjs";
 
 const post = (body) => new Request("https://ladfox.com/.netlify/functions/test", {
   method: "POST",
@@ -40,7 +41,7 @@ test("checkout endpoints fail safely when Stripe is unavailable", async () => {
   const originalKey = process.env.STRIPE_SECRET_KEY;
   delete process.env.STRIPE_SECRET_KEY;
   try {
-    for (const handler of [createCheckout, createCadCheckout]) {
+    for (const handler of [createCheckout, createCadCheckout, createPerfectRingCheckout]) {
       const response = await handler(post({}));
       assert.equal(response.status, 503);
       assert.deepEqual(await response.json(), { error: "Secure checkout is temporarily unavailable." });

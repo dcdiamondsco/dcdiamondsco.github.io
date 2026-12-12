@@ -2251,6 +2251,8 @@
 
     gtag('config', 'AW-18572715513');
   </script>
+<style>@media(max-width:720px){.topbar .menu-shell{display:none!important}}</style>
+<style>.hero-heading-line--gap{font-size:.72em}</style>
 </head>
 
 <body>
@@ -3401,7 +3403,11 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink::before{content:"";posi
 (function(){if(!matchMedia('(max-width:720px)').matches)return;function init(){document.querySelectorAll('.lfx-cta-video').forEach(function(v){v.pause();v.autoplay=false;v.removeAttribute('src');v.load()});if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lfx-mobile-revealed');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.lfx-moved-actions a').forEach(function(a){io.observe(a)})}if(document.readyState==='complete')init();else window.addEventListener('load',init)})();
 </script>
 <style>@media(max-width:720px){html body main .hero .lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink).scroll-blackout.lfx-mobile-revealed{opacity:1!important;transform:none!important}}</style>
-<style>@media(max-width:720px){html body main .hero .home-start-actions.lfx-moved-actions{padding-top:32px!important;padding-bottom:32px!important}}</style>
+<style>
+@media(max-width:720px){
+html body main .hero .home-start-actions.lfx-moved-actions{padding-top:32px!important;padding-bottom:32px!important}
+}
+</style>
 </body>
 </html>
 

@@ -123,7 +123,7 @@ test("existing Platinum mapping remains separate and populated", () => {
   assert.match(html, /round:\s*\{0\.25:"6BDNEXEML0L1M4Z"/);
 });
 
-test("fresh-page defaults resolve the 18k Yellow Gold Round render", () => {
+test("fresh-page defaults resolve the default 18k Yellow Gold Round render", () => {
   assert.match(html, /id="signatureSetting"[^>]+value="Petal"/);
   assert.match(html, /id="signatureMetalBase"[^>]+value="Gold"/);
   assert.match(html, /id="signatureMetalKarat"[^>]+value="18k"/);

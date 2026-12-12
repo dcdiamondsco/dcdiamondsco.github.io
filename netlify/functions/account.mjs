@@ -3,6 +3,7 @@ import {
   getDb, getSession, getCustomer, upsertCustomer, listProjects, createProject, loadProject, saveProject,
   publicProject, paymentPricing, cleanAttribution, followUpQuestions, clean, sheetEvent, customerKey, followKey, recordVisit, isWhatsAppOnly, accountLink, sendEmail, emailShell, escapeHtml, siteUrl, getStripe, draftKey, plainShell, newToken, sha, LOGIN_TTL_MS, normaliseEmail, validEmail, moveProjects, readCookie, COOKIE_NAME, clientTitle, STAGES
 } from "./account-lib.mjs";
+import { buildEnquiryReply, createGmailDraft, pendingKey } from "./enquiry-reply-lib.mjs";
 import { sendTelegram, telegramReady, skipPingFor } from "./telegram.mjs";
 
 const emailMode = (body) => body.contactMode === "email";
@@ -151,40 +152,19 @@ export default async (request) => {
       ...detailLines,
       ...(Number(body.photos) > 0 ? [`Photos: ${Math.min(Number(body.photos), 3)} attached (see admin)`] : [])
     ]);
+    /* The reply to the customer is a Gmail draft for David to read and send (not sent automatically).
+       Overnight (11pm to 7:12am) it says "Good morning" and enquiry-reply-send sends it at 7:12am if it is still in Drafts. */
     const welcomeJob = (async () => {
+    if (isWhatsAppOnly(email)) return;
     try {
-      const first0 = String(customer.name || "").trim().split(/\s+/)[0];
-      const first = first0 ? first0.charAt(0).toUpperCase() + first0.slice(1) : "";
-      const hi = first ? `Hi ${first},` : "Hi there,";
-      const token = newToken();
-      await db.setJSON(`logins/${sha(token)}`, { email, exp: Date.now() + 10 * LOGIN_TTL_MS, reusable: true });
-      const link = `${siteUrl(request)}/account?token=${encodeURIComponent(token)}`;
-      const WA = "https://wa.me/447853362904", CALL = "tel:+441182111872";
-      const pill = (href, label, solid) => `<a href="${href}" style="display:inline-block;margin:5px 4px;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;${solid ? "background:#dfe3ea;color:#0a0a0a" : "background:#26272b;color:#ffffff"}">${label}</a>`;
-      const gaps = followUpQuestions(project.details);
-      // Only ask about timing when they filled everything in: one clear question gets more replies than three.
-      const ringPhrase = /['\u2019\d]/.test(project.title) ? project.title : project.title.toLowerCase();
-      const questions = [...gaps, ...(gaps.length || /^Timeframe:/mi.test(project.details || "") ? [] : ["Is there a date you are hoping to have it by, or are you just starting to look? It helps us plan around you."])];
-      const qHtml = questions.length ? `${questions.map((q) => `<p style="margin:16px 0 0">${escapeHtml(q)}</p>`).join("")}<p style="margin:12px 0 0">Just reply to this email, or message us from your dashboard.</p>` : "";
-      // Nudge them to add inspiration pictures or extra detail when they have not, so our first design is closer to what they have in mind.
-      const noPhotos = !(Number(body.photos) > 0);
-      const uploadLine = noPhotos
-        ? "If you have any inspiration pictures, screenshots or links, or anything else you would like us to know, you are very welcome to upload them to your dashboard. The more we can see of the look you love, the closer our first design will be."
-        : (gaps.length ? "If there is anything else you would like to add, such as more details or further pictures, you can do that from your dashboard at any time." : "");
-      const uploadHtml = uploadLine ? `<p style="margin:16px 0 0">${escapeHtml(uploadLine)}</p>` : "";
-      const uploadText = uploadLine ? `\n\n${uploadLine}` : "";
-      const signHtml = `<p style="margin:16px 0 0">I look forward to hearing from you.</p><p style="margin:22px 0 0">Kind regards,<br>Lydia</p>`;
-      const qText = questions.length ? `\n\n${questions.join("\n\n")}\n\nJust reply to this email, or message us from your dashboard.` : "";
-      const bodyHtml = `<p style="margin:0">${escapeHtml(hi)} thank you for sending your request. We can’t wait to begin designing your ring.</p><p style="margin:16px 0 0">We will create your complimentary design and be in touch shortly. Your personal dashboard is open whenever you want to check progress, upload inspiration images, add details or message us.</p>${qHtml}${uploadHtml}${signHtml}`;
-      const buttons = `${pill(link, "Go to my dashboard", true)}<p style="margin:30px 0 8px;font-size:14px;color:#8b9099">Prefer to talk it through?</p>${pill(WA, "WhatsApp us")}${pill(CALL, "Call us")}`;
-      await sendEmail({
-        to: email,
-        subject: "Welcome to LADFOX",
-        text: `${hi} thank you for sending your request. We can’t wait to begin designing your ring.\n\nWe will create your complimentary design and be in touch shortly. You can upload inspiration images, add details or message us from your dashboard.${qText}${uploadText}\n\nI look forward to hearing from you.\n\nKind regards,\nLydia\n\nGo to your dashboard:\n${link}\n\nPrefer to talk it through? WhatsApp us: ${WA}\nOr call us: ${CALL}`,
-        html: plainShell("", bodyHtml, buttons, { noSign: true })
-      });
+      const link = await accountLink(request, email);
+      const reply = buildEnquiryReply({ name: customer.name, link, ringType: project.ringType, details: project.details });
+      const messageId = `<enquiry-${project.id}-${newToken().slice(0, 10)}@ladfox.com>`;
+      await createGmailDraft({ to: email, subject: reply.subject, text: reply.text, html: reply.html, messageId });
+      if (reply.overnight) await db.setJSON(pendingKey(project.id), { to: email, messageId, projectId: project.id, sendAfter: new Date().toISOString() });
     } catch (error) {
-      console.error("request confirmation email failed", error.message);
+      console.error("enquiry reply draft failed", error.message);
+      await notifyOwner(request, `Reply draft NOT created for ${customer.name || email}`, [`The automatic Gmail draft could not be made (${error.message}).`, `Please reply to ${email} yourself.`]).catch(() => {});
     }
     })();
     let timer;

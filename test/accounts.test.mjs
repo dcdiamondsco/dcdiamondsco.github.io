@@ -21,6 +21,7 @@ process.env.SITE_URL = "https://ladfox.com";
 
 const sent = [];
 globalThis.__LADFOX_TEST_MAIL = { async sendMail(m) { sent.push({ body: { ...m, to: [m.to] } }); } };
+globalThis.__LADFOX_TEST_DRAFTS = { drafts: [], async create(d) { this.drafts.push(d); }, async sendIfThere() { return "gone"; } };
 
 const auth = (await import("../netlify/functions/account-auth.mjs")).default;
 const account = (await import("../netlify/functions/account.mjs")).default;

@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { json } from "./http.mjs";
 
-const ALLOWED_PRODUCTS = new Set(["signature-petal-collection", "our-trilogy-ring", "bespoke-ring-cad-service"]);
+const ALLOWED_PRODUCTS = new Set(["signature-petal-collection", "the-perfect-ring", "our-trilogy-ring", "bespoke-ring-cad-service"]);
 
 const getStripe = () => {
   const key = String(process.env.STRIPE_SECRET_KEY || "").trim();

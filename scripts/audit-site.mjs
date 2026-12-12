@@ -127,11 +127,16 @@ if (!readFileSync(join(root, "sitemap.xml"), "utf8").includes("https://ladfox.co
 if (existsSync(join(root, "signature-collection.html"))) {
   errors.push("signature-collection.html: legacy page should remain a redirect, not a duplicate document");
 }
-for (const configurator of ["classic-solitaire.html", "trilogy-ring.html"]) {
-  const html = readFileSync(join(root, configurator), "utf8");
-  if (!/data-option-value=["']9k["'][^>]*>9kt</i.test(html)) {
-    errors.push(`${configurator}: 9kt gold purity option is missing`);
-  }
+const classicHtml = readFileSync(join(root, "classic-solitaire.html"), "utf8");
+if (!/data-option-value=["']9k["'][^>]*>9kt</i.test(classicHtml)) {
+  errors.push("classic-solitaire.html: 9kt gold purity option is missing");
+}
+const trilogyHtml = readFileSync(join(root, "trilogy-ring.html"), "utf8");
+if (/data-option-value=["']9k["']/i.test(trilogyHtml)) {
+  errors.push("trilogy-ring.html: unsupported 9kt gold purity option is present");
+}
+if (!/data-option-value=["']18k["']/i.test(trilogyHtml)) {
+  errors.push("trilogy-ring.html: default 18kt gold purity option is missing");
 }
 
 const netlifyIgnore = readFileSync(join(root, ".netlifyignore"), "utf8");
