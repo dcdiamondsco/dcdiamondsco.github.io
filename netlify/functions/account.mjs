@@ -3,7 +3,7 @@ import {
   getDb, getSession, getCustomer, upsertCustomer, listProjects, createProject, loadProject, saveProject,
   publicProject, paymentPricing, cleanAttribution, followUpQuestions, clean, sheetEvent, customerKey, followKey, recordVisit, isWhatsAppOnly, accountLink, sendEmail, emailShell, escapeHtml, siteUrl, getStripe, draftKey, plainShell, newToken, sha, LOGIN_TTL_MS, normaliseEmail, validEmail, moveProjects, readCookie, COOKIE_NAME, clientTitle, STAGES
 } from "./account-lib.mjs";
-import { buildEnquiryReply, createGmailDraft, pendingKey } from "./enquiry-reply-lib.mjs";
+import { buildEnquiryConfirmation, createGmailDraft, pendingKey } from "./enquiry-confirmation.mjs";
 import { sendTelegram, telegramReady, skipPingFor } from "./telegram.mjs";
 
 const emailMode = (body) => body.contactMode === "email";
@@ -152,19 +152,24 @@ export default async (request) => {
       ...detailLines,
       ...(Number(body.photos) > 0 ? [`Photos: ${Math.min(Number(body.photos), 3)} attached (see admin)`] : [])
     ]);
-    /* The reply to the customer is a Gmail draft for David to read and send (not sent automatically).
-       Overnight (11pm to 7:12am) it says "Good morning" and enquiry-reply-send sends it at 7:12am if it is still in Drafts. */
+    /* Send one immediate confirmation with a private dashboard link. The team follows up personally
+       when there is something useful to show; this message makes no promise about stones or videos. */
     const welcomeJob = (async () => {
-    if (isWhatsAppOnly(email)) return;
+    const confirmationTo = contactEmail || (isWhatsAppOnly(email) ? "" : email);
+    if (!confirmationTo) return;
     try {
       const link = await accountLink(request, email);
-      const reply = buildEnquiryReply({ name: customer.name, link, ringType: project.ringType, details: project.details });
-      const messageId = `<enquiry-${project.id}-${newToken().slice(0, 10)}@ladfox.com>`;
-      await createGmailDraft({ to: email, subject: reply.subject, text: reply.text, html: reply.html, messageId });
-      if (reply.overnight) await db.setJSON(pendingKey(project.id), { to: email, messageId, projectId: project.id, sendAfter: new Date().toISOString() });
+      const confirmation = buildEnquiryConfirmation({ name: customer.name, link, when: globalThis.__LADFOX_TEST_NOW || new Date() });
+      if (confirmation.overnight) {
+        const messageId = `<enquiry-${project.id}-${newToken().slice(0, 10)}@ladfox.com>`;
+        await createGmailDraft({ to: confirmationTo, ...confirmation, messageId });
+        await db.setJSON(pendingKey(project.id), { to: confirmationTo, messageId, projectId: project.id, sendAfter: new Date().toISOString() });
+      } else {
+        await sendEmail({ to: confirmationTo, ...confirmation });
+      }
     } catch (error) {
-      console.error("enquiry reply draft failed", error.message);
-      await notifyOwner(request, `Reply draft NOT created for ${customer.name || email}`, [`The automatic Gmail draft could not be made (${error.message}).`, `Please reply to ${email} yourself.`]).catch(() => {});
+      console.error("enquiry confirmation failed", error.message);
+      await notifyOwner(request, `Confirmation email NOT sent to ${customer.name || confirmationTo}`, [`The dashboard email could not be sent (${error.message}).`, `Please send the customer their dashboard link yourself.`]).catch(() => {});
     }
     })();
     let timer;

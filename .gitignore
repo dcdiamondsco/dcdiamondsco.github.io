@@ -12,3 +12,6 @@ Images/Online Return Center_files/
 
 # Local Netlify folder
 .netlify
+
+# Installed dependencies are restored from package-lock.json
+node_modules/
