@@ -34,7 +34,7 @@
   <link rel="preload" as="image" href="/Images/wokingham-town.webp" media="(min-width:801px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="scroll-reveal.css" />
 
   <style>
@@ -783,7 +783,66 @@ html,body{background:#0c0c0c!important}
 @media(max-width:520px){.wk-steps{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/wa-logo.css">
-<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script></head>
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style id="lfx-wokingham-home-type">
+html body main.wk {
+  --lfx-wk-display:23px;
+  --lfx-wk-space:clamp(64px,7.4vw,104px);
+  font-family:"Manrope",system-ui,sans-serif;
+}
+@media(min-width:721px) {
+  html body main.wk { --lfx-wk-display:clamp(34px,3.6vw,50px); }
+}
+html body main.wk .wk-hero h1,
+html body main.wk :is(.wk-sec,.wk-final) > h2 {
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:var(--lfx-wk-display)!important; font-weight:500!important;
+  font-style:italic!important; letter-spacing:.01em!important; line-height:1.2!important;
+  color:#fff!important; white-space:normal!important; text-wrap:balance;
+}
+html body main.wk .wk-hero { text-align:center; }
+html body main.wk .wk-hero h1 > span { display:inline; white-space:normal; }
+html body main.wk .wk-sub {
+  font:700 clamp(.75rem,1.48vw,1.125rem)/1.4 "Manrope",system-ui,sans-serif!important;
+  letter-spacing:.045em; color:#fff; text-wrap:balance;
+}
+html body main.wk .wk-sub > span { display:inline; white-space:normal; }
+html body main.wk .wk-lead {
+  font:400 .96rem/1.65 "Manrope",system-ui,sans-serif!important;
+  margin-inline:auto; color:rgba(255,255,255,.81);
+}
+html body main.wk .wk-herquote {
+  font-family:"Manrope",system-ui,sans-serif!important;
+  text-align:center!important; margin-inline:auto!important;
+}
+html body main.wk :is(.wk-card,.wk-faq,.wk-final) :is(p,li,summary) {
+  font-family:"Manrope",system-ui,sans-serif!important;
+  font-size:.96rem; line-height:1.65;
+}
+html body main.wk :is(.wk-card,.wk-pb) :is(h3,h4) {
+  font:700 1rem/1.5 "Manrope",system-ui,sans-serif!important; color:#fff;
+}
+html body main.wk :is(.wk-sec,.wk-final) { margin-top:var(--lfx-wk-space)!important; }
+html body main.wk .wk-btn {
+  font:700 .86rem/1.25 "Manrope",system-ui,sans-serif!important;
+  min-height:44px; box-sizing:border-box; padding:10px 18px!important;
+  border-radius:999px; box-shadow:none;
+}
+html body main.wk .wk-hero .wk-cta { margin-top:24px!important; justify-content:center; align-items:center; }
+html body main.wk .wk-btn:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+</style><style id="lfx-wokingham-confidence-layout">
+html body main.wk .wk-stone-confidence > .wk-two {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center;
+  gap:clamp(18px,4vw,54px);
+}
+html body main.wk .wk-stone-confidence .wk-vidwrap {
+  width:100%!important; max-width:100%!important; min-width:0; margin:0!important;
+}
+html body main.wk .wk-stone-confidence .wk-vid { object-fit:contain; }
+html body main.wk .wk-stone-confidence .wk-card { min-width:0; }
+@media(max-width:860px) {
+  html body main.wk .wk-stone-confidence > .wk-two { grid-template-columns:minmax(0,1fr); }
+}
+</style></head>
 <body>
   <a class="site-skip-link" href="#main-content">Skip to content</a>
   <header class="shell">
@@ -800,7 +859,7 @@ html,body{background:#0c0c0c!important}
   <main id="main-content" class="shell wk">
     <section class="wk-hero">
       <div>
-        <h1><span class="wk-h1a">Bespoke engagement rings</span> <span class="wk-h1b">and fine jewellery in Wokingham</span></h1>
+        <h1><span class="wk-h1a">Bespoke engagement rings</span> <span class="wk-h1b">in Wokingham</span></h1>
         <p class="wk-sub"><span class="wk-s1">Designed with you,</span> <span class="wk-s2">made in Hatton Garden</span></p>
         <p class="wk-lead">LADFOX is a family-run jeweller offering free home and online consultations in and around Wokingham, so choosing your ring feels relaxed, personal and clear on price.</p>
         <div class="wk-cta">
@@ -872,9 +931,10 @@ html,body{background:#0c0c0c!important}
       </ol>
     </section>
 
-    <section class="wk-sec" aria-label="Diamond sizes and shapes">
+    <section class="wk-sec wk-stone-confidence" aria-labelledby="wk-stone-heading">
+      <h2 id="wk-stone-heading">Choose your stone with confidence</h2>
       <div class="wk-two">
-        <div class="wk-vidwrap"><video class="wk-photo wk-vid" src="/Images/diamond-tweezer.mp4" poster="/Images/diamond-tweezer-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A round diamond held in tweezers, catching the light"></video><h3 class="wk-vidtitle">Choose your stone with confidence</h3></div>
+        <div class="wk-vidwrap"><video class="wk-photo wk-vid" src="/Images/diamond-tweezer.mp4" poster="/Images/diamond-tweezer-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A round diamond held in tweezers, catching the light"></video></div>
         <div class="wk-card">
           <p>At your consultation we talk through diamond shapes, sizes and budget. You&rsquo;ll be able to see how a stone will look on the hand before anything is ordered.</p>
           <ul><li>Round, oval, emerald, pear, marquise and more</li><li>Natural or lab-grown, with IGI or GIA reports</li><li>Compare carat sizes side by side against your budget</li></ul>
@@ -901,7 +961,7 @@ html,body{background:#0c0c0c!important}
 
     <section class="wk-final">
       <h2>Start your ring in Wokingham</h2>
-      <p>Tell us what you have in mind. We will arrange a home consultation at a time that suits you. Call <a href="tel:+441182111872">0118 211 1872</a>.</p>
+      <p>Tell us what you have in mind. We&rsquo;ll arrange a consultation at your home or somewhere that suits you.</p>
       <div class="wk-cta">
         <a class="wk-btn" href="tel:+441182111872">Call us</a>
         <a class="wk-btn primary" href="https://cal.com/ladfox/in-person-ring-consultation" target="_blank" rel="noopener noreferrer">Book a consultation</a>

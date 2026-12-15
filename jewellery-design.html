@@ -960,7 +960,15 @@
   <link rel="stylesheet" href="assets/site-common.css" />
 <link rel="stylesheet" href="/assets/lfx-polish.css" />
 <link rel="stylesheet" href="/wa-logo.css">
-<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script></head>
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style>
+  .design-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:38px 20px;position:relative;z-index:1}
+  .design-actions .btn{min-width:0;min-height:44px;padding:12px 22px}
+  .design-actions .design-primary{color:#0b0c10;background:#fff;border-color:#fff;box-shadow:0 18px 36px rgba(255,255,255,.10)}
+  .design-actions .design-secondary{color:#fff;background:transparent;border-color:rgba(255,255,255,.26)}
+  .design-actions a:focus-visible,.faq summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .faq .faq-list{display:grid}
+  .faq h2{margin-bottom:18px}
+</style></head>
 
 <body>
   <a class="site-skip-link" href="#main-content">Skip to content</a>
@@ -987,65 +995,38 @@
       <img src="Images/sketch-with-ring-900.webp" alt="Ladfox ring sketch and finished ring" style="aspect-ratio:900/720" />
     </figure>
 
-    <section class="section" id="start" aria-label="Start your design">
-      <div class="copy">
-        <h2 id="start-heading">Let&rsquo;s design your jewellery</h2>
-        <p class="sub">We&rsquo;ll send a complimentary initial design</p>
-        <p class="micro">Most people start by browsing ready made jewellery. A beautifully bespoke piece is often a similar price, if not less, when it is designed properly from the start.</p>
-        <p class="micro"><a href="ring-gallery.html">Prefer to start from previous work? View the ring gallery.</a></p>
-      </div>
-    </section>
-
     <div class="design-flow">
-      <div class="form-wrap">
-        <div class="card">
-          <div class="card__actions">
-            <form id="jdStartForm" novalidate>
-              <div class="guided-form">
-                <div class="guided-form__intro">
-                  <h3 class="guided-form__question">Start your design</h3>
-                  <p class="guided-form__support">Enter your name and email to open your personal design dashboard. Tell us about your piece, track every step and message us any time.</p>
-                </div>
-                <div class="guided-form__body">
-                  <input class="guided-input" id="jdName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" aria-label="Your name" />
-                  <input class="guided-input" id="jdEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Your email address" aria-label="Your email address" required />
-                </div>
-                <p class="quick-start-status" id="jdStatus" aria-live="polite"></p>
-                <div class="guided-form__footer">
-                  <button class="btn" id="jdSubmit" type="submit">Start my design</button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
+      <section id="start" class="design-actions" aria-label="Explore rings or start a design">
+        <a class="btn design-secondary" href="https://ladfox.com/ring-gallery">View rings</a>
+        <a class="btn design-primary" href="https://ladfox.com/account?start=design&amp;type=other">Design yours</a>
+      </section>
 
-      <section class="faq" aria-label="Frequently asked questions">
+      <section class="faq" aria-labelledby="faq-heading">
         <div class="copy">
-          <button class="faq-toggle" id="faqToggle" type="button" aria-expanded="false" aria-controls="faqList">FAQ</button>
+          <h2 id="faq-heading">Frequently asked questions</h2>
 
-          <div class="faq-list" id="faqList" role="list">
-            <details>
+          <div class="faq-list" id="faqList">
+            <details open>
               <summary>How do I make sure the piece looks exceptional in real life</summary>
               <p>We guide proportions, structure, and stone pairing so the piece performs beautifully from every angle, not just in a product photo.</p>
             </details>
 
-            <details>
+            <details open>
               <summary>How do I choose a budget without guessing</summary>
               <p>Tell us your comfortable range and the style you want. We will show realistic options within that range and explain what changes the look most, such as stone size, structure, and metal choice.</p>
             </details>
 
-            <details>
+            <details open>
               <summary>Lab grown vs natural, what is the difference</summary>
               <p>Lab grown diamonds are real diamonds with the same physical properties. Natural diamonds are valued for rarity. The right choice is personal and we can guide you either way.</p>
             </details>
 
-            <details>
+            <details open>
               <summary>How long does it take</summary>
               <p>Production can take up to five weeks from final CAD approval, depending on complexity. LADFOX will discuss timing before an order is placed.</p>
             </details>
 
-            <details>
+            <details open>
               <summary>Can you keep it a surprise</summary>
               <p>Yes. Discreet packaging, discreet communication, and we never spoil surprises.</p>
             </details>
@@ -1107,40 +1088,7 @@
       }
     });
 
-    (function handleDesignStart(){
-      const form = document.getElementById("jdStartForm");
-      if (!form) return;
-      const status = document.getElementById("jdStatus"), btn = document.getElementById("jdSubmit");
-      form.addEventListener("submit", function(e){
-        e.preventDefault();
-        const email = document.getElementById("jdEmail").value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; return; }
-        btn.disabled = true; status.textContent = "One moment\u2026";
-        fetch("/.netlify/functions/account-auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "request", email: email, name: document.getElementById("jdName").value, intent: "design", type: "other" }) })
-          .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok, d: d }; }); })
-          .then(function(x){
-            btn.disabled = false;
-            if (x.ok && x.d && x.d.instant) {
-              if (typeof gtag === "function") { try { gtag("event", "generate_lead", { form_name: "jewellery-design-start" }); window.lfxFireLead && window.lfxFireLead("form","enquiry"); } catch (err) {} }
-              window.location.href = "account.html?start=design&type=other";
-              return;
-            }
-            status.textContent = x.ok ? (x.d && x.d.message) || "We have emailed you a sign-in link." : (x.d && x.d.error) || "Something went wrong. Please try again.";
-          })
-          .catch(function(){ btn.disabled = false; status.textContent = "We could not send that just now. Please try again."; });
-      });
-    })();
 
-    (function handleFaqToggle(){
-      const faqSection = document.querySelector(".faq");
-      const faqToggle = document.getElementById("faqToggle");
-      if (!faqSection || !faqToggle) return;
-
-      faqToggle.addEventListener("click", () => {
-        const isOpen = faqSection.classList.toggle("is-open");
-        faqToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-    })();
   </script>
   <div class="quick-message-callout" aria-hidden="true">
     <span>Message us for personal guidance</span>
