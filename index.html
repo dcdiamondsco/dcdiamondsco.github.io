@@ -3414,6 +3414,8 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{display:
 html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(-50%) scale(.52)!important}
 @media(max-width:720px){html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(-50%) scale(.52)!important}}
 </style>
+<style id="lfx-home-order-fix">.hero .lfx-moved-actions{order:1!important}.hero .testimonials{order:2!important}</style>
+<script>(function(){var actions=document.querySelector(".hero .lfx-moved-actions"),testimonials=document.querySelector(".hero .testimonials");if(actions&&testimonials)actions.after(testimonials)})();</script>
 </body>
 </html>
 
