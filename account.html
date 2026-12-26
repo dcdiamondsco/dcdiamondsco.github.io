@@ -630,6 +630,8 @@
   const noteMessages = (projects) => { const ids=new Set();(projects||[]).forEach((p)=>(p.updates||[]).forEach((u)=>{if(u.kind==="msg"&&u.by!=="customer")ids.add(p.id+":"+(u.id||u.at||u.text));}));if(seenMsgs){let fresh=0;ids.forEach((k)=>{if(!seenMsgs.has(k))fresh++;});if(fresh)showAlert(fresh);}seenMsgs=ids; };
 
   async function load() {
+    /* github.io preview only (not in the live site): there are no Netlify functions here, so open the request form straight away. */
+    if (/github\.io$/.test(location.hostname)) { if (window.lfxPreviewSent) return; savedFor = "Myself"; show("dash"); $("dash").classList.remove("cg-only"); $("requestForm").classList.remove("hidden"); document.querySelectorAll("#requestForm .rq-group").forEach((g) => g.style.setProperty("display", g.id === "rqGem" || g.id === "rqProp" || g.dataset.key === "type" ? "none" : "block", "important")); return; }
     const { res, data } = await api("/.netlify/functions/account");
     if (res.status === 401) { show("signin"); return; }
     if (!res.ok) { show("signin"); setMsg($("signinMsg"), "We could not load your account just now. Please try again.", "err"); return; }
@@ -1043,6 +1045,8 @@
       carat: chosen.size === "Need help" ? "" : SIZES[+$("rq-size").value], stone: chosen.stone || "", pieceType: chosen.type || "", metal: chosen.metal || ""
     };
     let res, data;
+    /* github.io preview only (not in the live site): no Netlify functions here, so pretend the details were saved. */
+    if (/github\.io$/.test(location.hostname)) { window.lfxPreviewSent = true; await new Promise((r) => setTimeout(r, 700)); res = { ok: true, status: 200 }; data = { project: { id: "preview", formPrice: { priced: !!window.lfxPriced } } }; } else
     try {
       ({ res, data } = await post("/.netlify/functions/account", reqBody));
       // a timed-out first reply is tried once more; the server ignores an identical repeat, so nothing is sent twice
@@ -1087,7 +1091,7 @@
           buy.addEventListener("click", async () => {
             buy.disabled = order.disabled = true; pmsg.textContent = "Opening secure checkout\u2026";
             try {
-              const { res: r3, data: d3 } = await post("/.netlify/functions/account", { action: "form-checkout", id: data.project.id });
+              const { res: r3, data: d3 } = /github\.io$/.test(location.hostname) ? { res: { ok: false }, data: { error: "Preview only: on the live site this opens the Stripe checkout for the price above." } } : await post("/.netlify/functions/account", { action: "form-checkout", id: data.project.id });
               if (r3.ok && d3.url) { window.location.href = d3.url; return; }
               pmsg.textContent = (d3 && d3.error) || "We could not start the payment. Please try again.";
             } catch (err) { pmsg.textContent = "We could not reach LADFOX. Please try again."; }
@@ -1100,7 +1104,7 @@
         order.addEventListener("click", async () => {
           order.disabled = true; if (buy) buy.disabled = true; pmsg.textContent = "Ordering your design\u2026";
           try {
-            const { res: r2, data: d2 } = await post("/.netlify/functions/account", { action: "order-design", id: data.project.id });
+            const { res: r2, data: d2 } = /github\.io$/.test(location.hostname) ? { res: { ok: true }, data: {} } /* preview only */ : await post("/.netlify/functions/account", { action: "order-design", id: data.project.id });
             if (r2.ok) { btns.remove(); pmsg.textContent = "Thank you, your design is ordered. We\u2019ll start on it now."; return; }
             pmsg.textContent = (d2 && d2.error) || "We could not order your design. Please try again.";
           } catch (err) { pmsg.textContent = "We could not reach LADFOX. Please try again."; }
