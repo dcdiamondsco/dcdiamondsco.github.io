@@ -1081,7 +1081,19 @@
       if (fp && data.project.id) {
         const pay = mk("div", "", ""); pay.className = "rq-pay";
         if (priceShown) { priceShown.removeAttribute("id"); priceShown.querySelectorAll("[id]").forEach((x) => { if (x.id === "rqPriceTimer") x.remove(); else x.removeAttribute("id"); }); priceShown.style.cssText = "margin:4px auto 14px;text-align:center"; priceShown.querySelectorAll("strong").forEach((x) => { x.style.cssText = "font-family:\"Cormorant Garamond\",Georgia,serif;font-size:2.1rem;font-weight:600;color:#fff"; }); priceShown.querySelectorAll("s").forEach((x) => { x.style.cssText = "color:#8b9099;font-size:1.05rem;margin-right:10px"; }); priceShown.querySelectorAll("span").forEach((x) => { if (x.hidden) x.remove(); else x.style.cssText = "font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#0b0b0d;background:#dfe3ea;border-radius:999px;padding:3px 9px;font-weight:700;margin-left:10px;vertical-align:middle"; }); priceShown.querySelectorAll("p").forEach((x) => { if (x.hidden || !x.textContent.trim()) x.remove(); else x.style.cssText = "margin:6px 0 0;color:#c8ccd4;font-size:.9rem"; }); pay.append(priceShown); } else if (fp.priced) { const pp = mk("p", ""); pp.className = "rq-pay-price"; const was = mk("s", "", gbp(fp.wasGbp)); const now = mk("strong", "font-size:1.15rem", gbp(fp.priceGbp)); if (fp.saleActive) pp.append(was, now, document.createTextNode(" \u00b7 your ring price, 20% off")); else pp.append(now, document.createTextNode(" \u00b7 your ring price")); pay.append(pp); }
-        pay.append(mk("p", "margin:0 0 12px;line-height:1.55;opacity:.9", "Your initial design will take up to 48 hours."));
+        /* Countdown to the end of the sale (midnight, New Year's Eve); then the full price takes over. */
+        if (priceShown && fp.priced && saleOn()) {
+          const cd = mk("p", "margin:0 0 16px;color:#c8ccd4;font-size:.95rem;font-variant-numeric:tabular-nums"), p2 = (v) => String(v).padStart(2, "0");
+          let tm = null;
+          const tick = () => {
+            const left = Math.floor((Date.parse(FORM_SALE_ENDS_AT) - Date.now()) / 1000);
+            if (left > 0) { cd.textContent = "Sale ends in " + Math.floor(left / 86400) + "d " + p2(Math.floor(left % 86400 / 3600)) + "h " + p2(Math.floor(left % 3600 / 60)) + "m " + p2(left % 60) + "s"; return; }
+            clearInterval(tm); cd.remove();
+            const was = priceShown.querySelector("s"), now = priceShown.querySelector("strong"), tag = priceShown.querySelector("span");
+            if (was && now) { now.textContent = was.textContent; was.remove(); } if (tag) tag.remove();
+          };
+          pay.append(cd); tm = setInterval(tick, 1000); tick();
+        }
         const btns = mk("div", ""); btns.className = "rq-pay-btns";
         const pmsg = mk("p", ""); pmsg.className = "rq-pay-msg"; pmsg.setAttribute("aria-live", "polite");
         const order = mk("button", "", "Get my design"); order.type = "button";
@@ -1177,7 +1189,7 @@
 
 
 </script>
-<style>#requestForm .rq-wait{display:none!important}/* no Sign out on the price page shown after submit */body:has(#rqSent) #logout{display:none!important}</style>
+<style>#requestForm .rq-wait{display:none!important}/* price page shown after submit: no Sign out, greeting or tagline at the top */body:has(#rqSent) :is(#logout,#hello,#helloSub,.lfx-tag){display:none!important}</style>
 <script>
 (function () {
   var form = document.getElementById("requestForm"); if (!form) return;
