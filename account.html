@@ -559,6 +559,17 @@
           pb.disabled = false; alert(data.error || "Could not start the payment.");
         });
         box.append(pb);
+        /* They left the checkout from the request form without paying: they can still have the free design first. */
+        if (pay.fromForm && p.sketchConfirmed === false) {
+          const gd = el("button", "btn ghost", "Get my design"); gd.type = "button"; gd.style.cssText = "display:block;margin:12px auto 0";
+          gd.addEventListener("click", async () => {
+            gd.disabled = true;
+            const { res, data } = await post("/.netlify/functions/account", { action: "order-design", id: p.id });
+            if (res.ok) { gd.replaceWith(el("p", "", "Thank you, your design is ordered. We\u2019ll start on it now.")); return; }
+            gd.disabled = false; alert(data.error || "We could not order your design.");
+          });
+          box.append(gd);
+        }
       }
       card.append(box);
     }
@@ -619,10 +630,7 @@
   const noteMessages = (projects) => { const ids=new Set();(projects||[]).forEach((p)=>(p.updates||[]).forEach((u)=>{if(u.kind==="msg"&&u.by!=="customer")ids.add(p.id+":"+(u.id||u.at||u.text));}));if(seenMsgs){let fresh=0;ids.forEach((k)=>{if(!seenMsgs.has(k))fresh++;});if(fresh)showAlert(fresh);}seenMsgs=ids; };
 
   async function load() {
-    /* github.io preview only (not in the live site): there are no Netlify functions here, so open the request form straight away. */
-    if (/github\.io$/.test(location.hostname)) { if (window.lfxPreviewSent) return; savedFor = "Myself"; show("dash"); $("dash").classList.remove("cg-only"); $("requestForm").classList.remove("hidden"); document.querySelectorAll("#requestForm .rq-group").forEach((g) => g.style.setProperty("display", g.id === "rqGem" || g.id === "rqProp" || g.dataset.key === "type" ? "none" : "block", "important")); return; }
-    let ownerDevice = false; try { ownerDevice = localStorage.getItem("lfx_owner") === "1"; } catch {}
-    const { res, data } = await api("/.netlify/functions/account?open=1", ownerDevice ? { headers: { "X-LFX-Owner": "1" } } : {});
+    const { res, data } = await api("/.netlify/functions/account");
     if (res.status === 401) { show("signin"); return; }
     if (!res.ok) { show("signin"); setMsg($("signinMsg"), "We could not load your account just now. Please try again.", "err"); return; }
     noteMessages(data.projects);
@@ -1035,8 +1043,6 @@
       carat: chosen.size === "Need help" ? "" : SIZES[+$("rq-size").value], stone: chosen.stone || "", pieceType: chosen.type || "", metal: chosen.metal || ""
     };
     let res, data;
-    /* github.io preview only (not in the live site): no Netlify functions here, so pretend the details were saved. */
-    if (/github\.io$/.test(location.hostname)) { window.lfxPreviewSent = true; await new Promise((r) => setTimeout(r, 700)); res = { ok: true, status: 200 }; data = { project: { id: "preview", formPrice: { priced: true } } }; } else
     try {
       ({ res, data } = await post("/.netlify/functions/account", reqBody));
       // a timed-out first reply is tried once more; the server ignores an identical repeat, so nothing is sent twice
@@ -1066,7 +1072,7 @@
       const wa = ico("WhatsApp us", "https://wa.me/447853362904", '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'); 
       row.append(wa, ico("Email us", "mailto:hello@ladfox.com", sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')), call);
       n.append(sooner, row);
-      /* Their price, and a button to order the design. Ordering is free. */
+      /* Their price, then pay for the ring now or get the free design first. */
       const fp = data && data.project && data.project.formPrice;
       if (fp && data.project.id) {
         const pay = mk("div", "", ""); pay.className = "rq-pay";
@@ -1074,15 +1080,31 @@
         pay.append(mk("p", "margin:0 0 12px;line-height:1.55;opacity:.9", "Your initial design will take up to 48 hours."));
         const btns = mk("div", ""); btns.className = "rq-pay-btns";
         const pmsg = mk("p", ""); pmsg.className = "rq-pay-msg"; pmsg.setAttribute("aria-live", "polite");
-        const order = mk("button", "", "Order design"); order.type = "button"; order.className = "pay-dep"; btns.append(order);
+        const order = mk("button", "", "Get my design"); order.type = "button";
+        const buy = fp.priced ? mk("button", "", "Check out now") : null; /* personal quotes have no price to charge */
+        if (buy) {
+          buy.type = "button"; buy.className = "pay-dep"; order.className = "pay-full"; btns.append(buy);
+          buy.addEventListener("click", async () => {
+            buy.disabled = order.disabled = true; pmsg.textContent = "Opening secure checkout\u2026";
+            try {
+              const { res: r3, data: d3 } = await post("/.netlify/functions/account", { action: "form-checkout", id: data.project.id });
+              if (r3.ok && d3.url) { window.location.href = d3.url; return; }
+              pmsg.textContent = (d3 && d3.error) || "We could not start the payment. Please try again.";
+            } catch (err) { pmsg.textContent = "We could not reach LADFOX. Please try again."; }
+            buy.disabled = order.disabled = false;
+          });
+          /* Back from Stripe: browsers can restore this page as it was left, with both buttons off. */
+          window.addEventListener("pageshow", (ev) => { if (ev.persisted) { buy.disabled = order.disabled = false; pmsg.textContent = ""; } });
+        } else order.className = "pay-dep";
+        btns.append(order);
         order.addEventListener("click", async () => {
-          order.disabled = true; pmsg.textContent = "Ordering your design\u2026";
+          order.disabled = true; if (buy) buy.disabled = true; pmsg.textContent = "Ordering your design\u2026";
           try {
-            const { res: r2, data: d2 } = /github\.io$/.test(location.hostname) ? { res: { ok: true }, data: {} } /* preview only */ : await post("/.netlify/functions/account", { action: "order-design", id: data.project.id });
+            const { res: r2, data: d2 } = await post("/.netlify/functions/account", { action: "order-design", id: data.project.id });
             if (r2.ok) { btns.remove(); pmsg.textContent = "Thank you, your design is ordered. We\u2019ll start on it now."; return; }
             pmsg.textContent = (d2 && d2.error) || "We could not order your design. Please try again.";
           } catch (err) { pmsg.textContent = "We could not reach LADFOX. Please try again."; }
-          order.disabled = false;
+          order.disabled = false; if (buy) buy.disabled = false;
         });
         pay.append(btns, pmsg);
         n.insertBefore(pay, sooner);
