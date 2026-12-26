@@ -1,0 +1,347 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap");
+/* LADFOX logo + tagline: same top-left position and size on every page, desktop and mobile */
+.lfx-pin{position:absolute!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;transform:none!important;z-index:60;display:block!important;line-height:0;width:150px!important;max-width:none!important}
+.lfx-pin img{width:150px!important;height:auto!important;max-width:none!important;aspect-ratio:auto!important;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.32))}
+.lfx-pin-tag{position:absolute!important;top:90px!important;left:12px!important;margin:0!important;padding:0 0 0 6px!important;display:flex!important;align-items:center;gap:10px;white-space:nowrap;font-size:.68rem;font-weight:800;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:#fff!important;text-align:left;z-index:60;width:auto!important;max-width:none!important}
+.lfx-pin-tag::before{content:"";width:30px;height:1px;background:rgba(255,255,255,.72);flex:0 0 auto}
+.lfx-pin-host{min-height:116px!important}
+@media (min-width:901px){.lfx-pin,.lfx-pin-tag{left:max(16px,calc(50% - 600px))!important}}
+/* Logo top-left, smaller, tagline tight underneath (home-style pages) */
+.topbar .brand-block{justify-items:start!important;width:auto}
+.topbar .brand-block .brand-logo{width:150px!important;margin:0}
+.topbar .brand-block .lfx-tag{margin-top:-20px!important}
+
+/* Smaller logo and tagline on mobile */
+@media (max-width:900px){
+  .lfx-pin,.lfx-pin img{width:110px!important}
+  .lfx-pin-tag{top:78px!important;font-size:.56rem!important;letter-spacing:.12em!important;gap:8px!important}
+  .lfx-pin-tag::before{width:22px}
+  .lfx-pin-host{min-height:102px!important}
+  .topbar .brand-block .brand-logo{width:110px!important}
+  .topbar .brand-block .lfx-tag{font-size:.56rem!important;letter-spacing:.12em!important;gap:8px!important;margin-top:-14px!important}
+  .topbar .brand-block .lfx-tag::before{width:22px!important}
+}
+@media (max-width:900px){.menu-toggle{display:none!important}}
+@media (max-width:900px){.topbar .brand-block{position:relative;top:-18px}}
+@media (max-width:720px){.hero h1 .hero-heading-line{font-size:23px!important;line-height:1.2!important}.hero h1 .hero-kicker{font-size:10.5px!important}}
+@media (min-width:721px){.hero h1 .hero-heading-line{font-size:clamp(34px,3.6vw,50px)!important;line-height:1.12!important}.hero h1 .hero-kicker{font-size:clamp(16px,1.6vw,22px)!important}}
+@media (min-width:721px){.hero h1{line-height:1.12!important}.hero h1 .hero-kicker{margin-bottom:6px}}
+@media (min-width:721px){main .hero .hero-visual .home-start-actions{margin-top:48px!important}}
+@media (max-width:720px){main .hero .hero-visual .home-start-actions{justify-content:center!important}main .hero .hero-visual .home-start-actions #ringDesignerLink{flex:0 0 auto!important;width:300px!important;min-width:0!important;max-width:300px!important}}
+
+/* Google reviews badge: same top-right spot on every page */
+.lfx-pin-review{position:absolute!important;top:10px!important;right:12px!important;left:auto!important;bottom:auto!important;margin:0!important;width:100px!important;z-index:60;display:block!important;line-height:0}
+.lfx-pin-review img{width:100px!important;height:auto!important;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.24))}
+@media (min-width:901px){.lfx-pin-review{right:max(16px,calc(50% - 600px))!important;width:124px!important}.lfx-pin-review img{width:124px!important}}
+/* Sign out button: right-hand side, under the Google badge */
+.top #logout{position:absolute!important;top:84px!important;right:12px!important;left:auto!important;margin:0!important;z-index:61;padding:7px 14px!important;font-size:.8rem!important}
+@media (min-width:901px){.top #logout{right:max(16px,calc(50% - 600px))!important;top:100px!important}}
+
+/* Smaller "Prefer WhatsApp?" toggle on mobile */
+@media (max-width:700px){#rq-email-toggle{font-size:.72rem!important;padding:6px 12px!important;min-height:0!important;line-height:1.2!important}}
+
+/* Softer, low-pressure buttons beside "Create My Ring" */
+.btn.btn-soft{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;opacity:.9}
+.btn.btn-soft:hover,.btn.btn-soft:focus-visible{background:rgba(255,255,255,.1)!important;opacity:1;border-color:#fff!important}
+@media (max-width:720px){main .hero .hero-visual .home-start-actions .btn-soft{flex:0 0 auto!important;width:300px!important;min-width:0!important}}
+/* Mobile: stack the three hero buttons vertically so all are visible */
+@media (max-width:720px){
+html body main .home-start-actions,html body .hero .home-start-actions{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+html body main .home-start-actions .btn,html body .hero .home-start-actions .btn,html body main .home-start-actions #ringDesignerLink,html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink{flex:0 0 auto!important;width:100%!important;max-width:300px!important;min-width:0!important;height:auto!important;min-height:48px!important;white-space:normal!important;padding:10px 16px!important;font-size:.95rem!important;box-sizing:border-box}
+}
+/* All three hero/style-page buttons the same size */
+html body main .home-start-actions #ringDesignerLink,html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink{box-sizing:border-box!important;width:300px!important;min-width:300px!important;max-width:300px!important;height:52px!important;min-height:52px!important;padding:0 16px!important;font-size:.95rem!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;text-align:center}
+@media (max-width:720px){html body main .home-start-actions #ringDesignerLink,html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink{width:100%!important;min-width:0!important;max-width:300px!important;height:52px!important;min-height:52px!important;padding:0 16px!important}}
+.testimonial::before{color:#fbbc04!important}
+/* Get a design: same quiet look as the other two buttons (no highlight) */
+html body main .home-start-actions #ringDesignerLink,html body main .hero .home-start-actions #ringDesignerLink{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;opacity:.9!important;font-weight:inherit!important}
+html body main .home-start-actions #ringDesignerLink:hover,html body main .home-start-actions #ringDesignerLink:focus-visible{background:rgba(255,255,255,.1)!important;opacity:1!important;border-color:#fff!important}
+/* All three buttons: identical type */
+html body main .hero .hero-visual .home-start-actions #ringDesignerLink,html body main .hero .hero-visual .home-start-actions #ringBrowseLink,html body main .hero .hero-visual .home-start-actions #ringPriceLink,html body main .home-start-actions #ringDesignerLink,html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink{font-size:.95rem!important;font-weight:800!important;letter-spacing:.01em!important;font-family:inherit!important}
+/* "Our Bespoke Process" heading: quieter, to sit with the cards beneath it */
+html body main .home-process .home-section-heading h2{font-size:clamp(1.15rem,3.4vw,1.5rem)!important;font-weight:600!important;letter-spacing:.01em!important;line-height:1.25!important}
+/* Process stages: no boxes, images blend into the black page */
+html body main .home-process .hp-step,html body main .home-process .hp-media{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html body main .home-process .hp-media img,html body main .home-process .hp-media video{background:transparent!important}
+@media (max-width:720px){html body main .home-process .hp-step{padding:8px 4px!important}}
+/* Process images a bit bigger: less empty padding around each ring (same for all three so they stay aligned) */
+html body main .home-process .hp-media img,html body main .home-process .hp-media--black img{padding:2%!important;box-sizing:border-box}
+/* Hero buttons: View rings + Get a price side by side, Get a design full width below */
+html body main .home-start-actions,html body main .hero .home-start-actions,html body main .hero .hero-visual .home-start-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:12px!important;width:100%!important;max-width:312px!important;margin-left:auto!important;margin-right:auto!important}
+html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink,html body main .hero .home-start-actions #ringBrowseLink,html body main .hero .home-start-actions #ringPriceLink,html body main .hero .hero-visual .home-start-actions #ringBrowseLink,html body main .hero .hero-visual .home-start-actions #ringPriceLink{flex:0 0 calc(50% - 6px)!important;width:calc(50% - 6px)!important;min-width:0!important;max-width:none!important;padding:0 8px!important}
+html body main .home-start-actions #ringDesignerLink,html body main .hero .home-start-actions #ringDesignerLink,html body main .hero .hero-visual .home-start-actions #ringDesignerLink{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:none!important}
+@media (max-width:720px){html body main .home-start-actions #ringBrowseLink,html body main .home-start-actions #ringPriceLink,html body main .hero .home-start-actions #ringBrowseLink,html body main .hero .home-start-actions #ringPriceLink,html body main .hero .hero-visual .home-start-actions #ringBrowseLink,html body main .hero .hero-visual .home-start-actions #ringPriceLink{width:calc(50% - 6px)!important;max-width:none!important;min-width:0!important}html body main .home-start-actions #ringDesignerLink,html body main .hero .home-start-actions #ringDesignerLink,html body main .hero .hero-visual .home-start-actions #ringDesignerLink{width:100%!important;max-width:none!important}}
+html body main #ringBrowseLink,html body main #ringDesignerLink{flex:0 0 calc(50% - 6px)!important;width:calc(50% - 6px)!important}
+html body main .home-start-actions a#ringBrowseLink,html body main .home-start-actions a#ringDesignerLink,html body main .hero-actions a#ringBrowseLink,html body main .hero-actions a#ringDesignerLink{flex:0 0 calc(50% - 6px)!important;width:calc(50% - 6px)!important;max-width:calc(50% - 6px)!important;padding:0 8px!important}
+html body main .hero .hero-visual .home-start-actions a#ringBrowseLink,html body main .hero .hero-visual .home-start-actions a#ringDesignerLink,html body main .hero .home-start-actions a#ringBrowseLink,html body main .hero .home-start-actions a#ringDesignerLink,html body main .home-start-actions a#ringBrowseLink.btn,html body main .home-start-actions a#ringDesignerLink.btn{flex:0 0 calc(50% - 6px)!important;width:calc(50% - 6px)!important;min-width:0!important;max-width:calc(50% - 6px)!important;padding:0 8px!important;height:52px!important;box-sizing:border-box!important}
+
+/* Site-wide fonts: Manrope for text and controls, Cormorant Garamond for headings */
+html body,html body button,html body input,html body select,html body textarea,html body .btn{font-family:Manrope,system-ui,sans-serif!important}
+html body h1,html body h2,html body h3,html body .ptitle{font-family:"Cormorant Garamond",Georgia,serif!important;letter-spacing:0}
+/* Quick enquiry strip: centred on mobile */
+@media(max-width:860px){html body .hero-enquiry-strip{text-align:center}html body .hero-enquiry-strip h2{text-align:center!important}html body .hero-enquiry-options{display:flex!important;flex-wrap:wrap;justify-content:center!important}html body .hero-enquiry-input,html body .hero-enquiry-strip textarea{text-align:center}html body .hero-enquiry-input::placeholder{text-align:center}html body .hero-enquiry-strip .hero-enquiry-status,html body .hero-enquiry-strip [id$="Status"],html body .hero-enquiry-strip [role="status"],html body .hero-enquiry-strip .error,html body .hero-enquiry-strip small{text-align:center!important}}
+
+/* consistent site footer */
+.lfx-footer{background:#000!important;color:#a9a9a9!important;border-top:0!important;margin:48px 0 0!important;padding:32px 20px 40px!important;text-align:center!important;font:400 .8125rem/1.7 Manrope,system-ui,sans-serif!important;position:relative!important}
+.lfx-footer *{font-family:inherit!important}
+.lfx-footer__in{max-width:720px;margin:0 auto}
+.lfx-footer p{margin:0 0 12px!important;color:#a9a9a9!important;font-size:.8125rem!important}
+.lfx-footer__co{color:#fff!important;font-weight:600}
+.lfx-footer a{color:#e6e6e6!important;text-decoration:none!important}
+.lfx-footer a:hover{text-decoration:underline!important}
+.lfx-footer__links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:6px}
+/* seamless background under the enquiry strip and footer */
+.lfx-capture{border-top:0!important;background:transparent!important}
+.lfx-footer{background:transparent!important}
+
+/*lfx-nobox*/.hero-card,.contents,.article-card,.cta-card,.related-card,.option-card,.question-card,.guide-card,.info-card,.direct-card,.supplier-card,.trust-card,.spec-card,.contact-card,.category-card,.terms-panel,.size-panel,.price-panel,.panel,.process-strip,.faq-panel,.related-panel,.card{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+
+/*lfx-stepgap*/@media(max-width:720px){html body .home-process .hp-step{top:163px!important}}
+
+/*lfx-marquee*/.proposal-showcase{width:100vw!important;max-width:100vw!important;position:relative;left:50%;margin-left:-50vw!important;margin-right:0!important}.proposal-marquee{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.proposal-marquee::before,.proposal-marquee::after{display:none!important}
+
+/*lfx-nobox2*/.hero-enquiry-strip,.article-note,.lfx-review,.similar-cta,.intro,.direct-options,.principle,.faq-item,.jump-nav,details,.wk-cmp,main .container{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}.section-card,.hero-figure{border:0!important;box-shadow:none!important}
+
+/*lfx-qm*/.hero-enquiry-strip>h2#heroQuickEnquiryHeading,.hero-enquiry-strip>.hero-enquiry-form{display:none!important}.lfx-qm{max-width:520px;margin:0 auto;padding:8px 0;text-align:center}.lfx-qm h2{margin:0 0 14px!important}.lfx-qm textarea{display:block;width:100%;min-height:110px;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:1rem;resize:vertical}.lfx-qm textarea::placeholder{color:rgba(255,255,255,.55)}.lfx-qm-go,.lfx-qm-b{display:inline-flex;align-items:center;justify-content:center;min-width:150px;margin-top:14px;padding:14px 30px;border-radius:999px;font:700 .9rem/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer}.lfx-qm-go{background:#fff;color:#000;border:0;width:100%}.lfx-qm-choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.lfx-qm-b{background:transparent;color:#fff;border:1.5px solid #fff}.lfx-qm-b:hover{background:#fff;color:#000}
+.lfx-qm-go[hidden],.lfx-qm-choices[hidden]{display:none!important}
+
+/*lfx-hz*/@media(max-width:720px){html body .home-process .hp-pin .home-section-heading{z-index:80!important;position:sticky!important}}
+.lfx-qm-choices{flex-wrap:nowrap!important;gap:10px!important}.lfx-qm-b{flex:1 1 0;min-width:0!important;padding:14px 10px!important}
+
+.lfx-qm-detail{margin-top:14px}.lfx-qm-detail input{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:1rem}.lfx-qm-detail input::placeholder{color:rgba(255,255,255,.55)}.lfx-qm-detail[hidden]{display:none!important}.lfx-qm-b.is-on{background:#fff;color:#000}.lfx-qm-status{margin:12px 0 0;font-size:.92rem;color:rgba(255,255,255,.8)}.lfx-qm-status.is-error{color:#ffb4b4}.lfx-qm-go:disabled{opacity:.6}
+
+
+.lfx-happy{text-align:center;margin:0 0 18px!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;line-height:1.2}
+
+.testimonial{display:grid!important;grid-template-columns:minmax(0,1fr) 92px;column-gap:16px;align-items:start}.testimonial::before{grid-column:1/-1;grid-row:1}.testimonial>p{grid-column:1;grid-row:2}.testimonial>strong{grid-column:1;grid-row:3}.testimonial-photo{grid-column:2;grid-row:2/4;display:block;width:92px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0;filter:grayscale(1)}
+
+.testimonials-controls{gap:8px!important;flex-wrap:wrap;justify-content:center;padding:0 16px}
+
+.testimonial{align-content:start!important;row-gap:0!important}.testimonial::before{margin-bottom:6px!important}.testimonial>strong{margin-top:8px!important}
+
+.testimonials-controls{display:none!important}
+
+html body main .hero .testimonials,html body main .testimonials{margin-top:96px!important}
+
+.lfx-qm textarea{min-height:210px!important;height:210px}
+
+html body main .hero .home-start-actions.lfx-moved-actions{display:flex!important;justify-content:center;gap:12px;margin:36px auto 0!important;padding:0 16px;order:0!important;width:100%;max-width:520px}.lfx-moved-actions .btn{flex:1 1 0;min-width:0}
+html body main .hero .home-start-actions.lfx-moved-actions{margin-bottom:64px!important}.lfx-moved-actions .btn{font-size:1rem!important;font-weight:700!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero .lfx-moved-actions a#ringBrowseLink{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0!important;font-size:.95rem!important;font-weight:800!important;white-space:nowrap}
+.testimonial{align-self:flex-start!important}html body main .hero .home-start-actions.lfx-moved-actions{margin-top:90px!important}
+
+
+.lfx-happy{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1,"onum" 0!important}
+.scroll-blackout{opacity:0;transform:translateY(32px);filter:brightness(0) saturate(0) blur(12px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.scroll-blackout.is-visible{opacity:1;transform:translateY(0);filter:none}
+@media (prefers-reduced-motion:reduce){.scroll-blackout,.scroll-blackout.is-visible{opacity:1;transform:none;filter:none;transition:none}}
+/*lfx-gallery-blend*/
+.g-item{background:transparent!important;border-radius:0!important}
+.g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+
+.hero-promise-title{margin-top:44px!important}
+/*lfx-cta-big*/
+html body main .hero .home-start-actions.lfx-moved-actions{flex-direction:column!important;gap:14px!important;max-width:520px!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{flex:none!important;width:100%!important;height:170px!important;min-height:170px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:20px!important;font-size:1.5rem!important;font-weight:800!important;letter-spacing:.02em;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.28)!important;background-color:#000!important;background-size:cover!important;background-position:center!important;overflow:hidden}
+html body main .hero .lfx-moved-actions a#ringBrowseLink{background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),url(/Images/jamie-finished-poster.jpg)!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink{background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url(/Images/josh-sketch.jpg)!important}
+/*lfx-cta-pagewidth*/
+html body main .hero .home-start-actions.lfx-moved-actions{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding:0!important;gap:0!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{width:100%!important;height:46vw!important;min-height:200px!important;max-height:420px!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;font-size:0!important;color:transparent!important;text-shadow:none!important;background-color:#000!important;background-image:var(--cta-img)!important;background-size:cover!important;background-position:center!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+html body main .hero .lfx-moved-actions a#ringBrowseLink{--cta-img:url(/Images/jamie-finished-poster.jpg)}
+html body main .hero .lfx-moved-actions a#ringDesignerLink{--cta-img:url(/Images/josh-sketch.jpg)}
+/*lfx-cta-video*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink{position:relative!important;overflow:hidden;background-image:none!important}
+.lfx-cta-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;background:#000;pointer-events:none}
+
+.hero-getit{display:none!important}
+/*lfx-cta-text-grey*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{font-size:1.6rem!important;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.9);filter:grayscale(1)}
+/*lfx-nobox3*/
+.form-card,.review-card,.trust-item,.hero-stat{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.lfx-cta-video{z-index:-1}
+html body main .hero .lfx-moved-actions a#ringBrowseLink{isolation:isolate}
+.lfx-cta-video{-webkit-mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 38% 62% at 50% 54%,#000 60%,transparent 100%)}
+/*lfx-cta-right*/
+.lfx-cta-video{transform:translateX(15%) scale(.52);transform-origin:50% 50%}
+html body main .hero .lfx-moved-actions a#ringBrowseLink{justify-content:flex-start!important;padding-left:9%!important;text-align:left}
+/*lfx-cta-hover*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringBrowseLink:active{background-image:none!important;background-color:#000!important;opacity:1!important;transform:none!important;filter:grayscale(1)!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:active{background-image:var(--cta-img)!important;background-color:#000!important;opacity:1!important;transform:none!important;filter:grayscale(1)!important}
+html body main .hero .lfx-moved-actions a:hover{color:#fff!important}
+.hero-promise-title{margin-top:90px!important}
+/*lfx-cta-onebyone*/
+html body main .hero .lfx-moved-actions a.scroll-blackout{opacity:0!important;transform:translateY(40px)!important;transition:opacity .9s ease,transform .9s ease!important}
+html body main .hero .lfx-moved-actions a.scroll-blackout.is-visible{opacity:1!important;transform:none!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout{opacity:0!important;transform:translateY(40px)!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible,html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visible:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{opacity:1!important;transform:none!important;filter:grayscale(1)!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{background-image:var(--cta-img)!important;background-color:#000!important;background-size:cover!important}
+/*lfx-cta-wobble*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible{transition:transform .25s ease,opacity .9s ease!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink.scroll-blackout.is-visible:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{transform:translateY(-4px) scale(1.012)!important}
+
+.lfx-happy{text-align:center!important}
+.testimonial::before{display:none!important;content:none!important}
+/*lfx-steps-auto*/
+@media(max-width:720px){
+html body main .home-process .hp-steps{height:auto!important;min-height:0!important}
+html body main .home-process .hp-step{position:relative!important;top:auto!important;opacity:0!important;pointer-events:none!important;transition:opacity .8s ease!important}
+html body main .home-process .hp-step.lfx-on{opacity:1!important;pointer-events:auto!important}
+html body main .home-process .hp-pin .home-section-heading{position:static!important;transform:none!important}
+html body main .home-process .hp-step .hp-step-cta{opacity:0!important;pointer-events:none!important}
+html body main .home-process .hp-step.lfx-on .hp-step-cta{opacity:1!important;pointer-events:auto!important}
+}
+/*lfx-no-quickconv*/
+.home-personal .home-enquiry{display:none!important}
+/*lfx-qm-sub*/
+.lfx-qm .lfx-qm-sub{margin:-4px 0 14px!important;text-align:center;font-size:1rem;color:rgba(255,255,255,.72)}
+/*lfx-happy-gap*/
+html body .lfx-happy{margin-bottom:40px!important}
+/*lfx-promise-gap*/
+.hero-promise-title{margin-bottom:22px!important}
+/*lfx-promise-bold*/
+.hero-promise-title,.hero-promise-title strong,.hero-promise,.hero-promise li{font-weight:800!important}
+/*lfx-design-img*/
+html body main .hero .lfx-moved-actions a#ringDesignerLink,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink.scroll-blackout.is-visible:hover{background-image:none!important;position:relative!important;isolation:isolate}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cta-img) center/72% auto no-repeat;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 30%,transparent 100%)}
+/*lfx-footer-even*/
+html body .lfx-former{margin:48px auto 0!important;padding:0 16px!important;line-height:1.7!important}
+html body .lfx-footer{margin-top:0!important;padding:14px 20px 40px!important}
+html body .lfx-footer p,html body .lfx-footer__links{margin:0 0 14px!important;line-height:1.7!important}
+html body .lfx-footer__links{justify-content:space-evenly!important;gap:10px 14px!important;margin-top:0!important}
+html body .lfx-footer__in{display:flex;flex-direction:column;gap:0}
+/*lfx-design-cta*/
+.lfx-design-cta-wrap{display:flex;justify-content:center;margin:56px 16px 0}
+html body .lfx-design-cta{display:inline-flex;align-items:center;justify-content:center;padding:15px 34px;border:1.5px solid #fff!important;border-radius:999px;background:transparent!important;color:#fff!important;font:700 1rem/1 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:none!important;transition:background .2s,color .2s}
+html body .lfx-design-cta:hover,html body .lfx-design-cta:focus-visible{background:#fff!important;color:#000!important}
+html body .lfx-design-cta-wrap+.lfx-former{margin-top:36px!important}
+/*lfx-promise-title-match*/
+html body .hero-promise-title,html body .hero-promise-title strong{font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(1.35rem,5.6vw,2rem)!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
+/*lfx-cta-fade-hover*/
+.lfx-cta-video{opacity:.55;transition:opacity .35s ease}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:opacity .35s ease}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{opacity:1}
+html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible::before{opacity:1}
+/*lfx-testimonial-feather*/
+.testimonial-photo{border-radius:0!important;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
+/*lfx-viewrings-right*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink{padding-left:16%!important}
+/*lfx-steps-cta-always*/
+@media(max-width:720px){
+html body main .home-process .hp-story .hp-step-cta.lfx-cta-fixed{position:static!important;display:flex!important;opacity:1!important;pointer-events:auto!important;margin:8px auto 0!important;left:auto!important;right:auto!important;bottom:auto!important;width:fit-content!important}
+}
+@media(max-width:720px){
+html body main .home-process .hp-story .hp-step-cta.lfx-cta-fixed{margin:34px auto 0!important}
+html body main .home-process{margin-bottom:84px!important}
+}
+/*lfx-cta-active*/
+@media(max-width:720px){
+html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{opacity:1}
+html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{opacity:1}
+}
+/*lfx-cta-text-dim*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{color:#fff!important;transition:transform .25s ease,opacity .9s ease!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover,html body main .hero .lfx-moved-actions a#ringDesignerLink:hover,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible,html body main .hero .lfx-moved-actions a.lfx-active{color:#fff!important}
+/*lfx-design-cta-space*/
+.lfx-design-cta-wrap{margin-top:110px!important}
+html body .lfx-design-cta-wrap+.lfx-former{margin-top:80px!important}
+/*lfx-testimonial-bigger*/
+.testimonial{grid-template-columns:minmax(0,1fr) 128px!important}
+.testimonial-photo{width:128px!important}
+/*lfx-cta-animate*/
+.lfx-cta-video{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important}
+html body main .hero .lfx-moved-actions a#ringDesignerLink::before{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)!important;transform:scale(.94)}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(15%) scale(.6)}
+html body main .hero .lfx-moved-actions a#ringDesignerLink:hover::before,html body main .hero .lfx-moved-actions a#ringDesignerLink:focus-visible::before{transform:scale(1.04)}
+@media(max-width:720px){
+html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(17%) scale(.6)}
+html body main .hero .lfx-moved-actions a#ringDesignerLink.lfx-active::before{transform:scale(1.04)}
+}
+/*lfx-eyebrow-all*/
+html body .lfx-tag,html body .lfx-pin-tag,html body .lfx-happy,html body main .home-process .home-section-heading h2,html body #processShowHeading,html body #faqHeading,html body .home-faq .home-section-heading h2{font-family:Manrope,system-ui,sans-serif!important;font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important;line-height:1.7!important}
+html body .topbar .brand-block .lfx-tag,html body main .home-process .home-section-heading #processShowHeading,html body main .home-process .hp-pin .home-section-heading h2{font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;font-family:Manrope,system-ui,sans-serif!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important}
+html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:.72rem!important;font-weight:400!important;letter-spacing:.16em!important;font-family:Manrope,system-ui,sans-serif!important;text-transform:uppercase!important;color:rgba(255,255,255,.82)!important;line-height:1.7!important}
+@media(min-width:721px){html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:.72rem!important}}
+/*lfx-match-promise*/
+html body main #personalHeading,html body main .home-personal p:not(.home-eyebrow),html body main .home-faq summary,html body main .home-faq details p,html body main .home-faq details a{font-family:Manrope,system-ui,sans-serif!important;font-size:.96rem!important;line-height:1.65!important;letter-spacing:0!important}
+html body main #personalHeading{font-weight:800!important}
+/*lfx-no-before-start*/
+.home-faq .home-section-heading{display:none!important}
+/*lfx-no-family-team*/
+.home-personal .home-eyebrow{display:none!important}
+/*lfx-no-process-heading*/
+/*lfx-video-grow-from-small*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink .lfx-cta-video{transform:translateX(24%) scale(.42)!important}
+html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,html body main .hero .lfx-moved-actions a#ringBrowseLink:focus-visible .lfx-cta-video{transform:translateX(24%) scale(.44)!important}
+@media(max-width:720px){html body main .hero .lfx-moved-actions a#ringBrowseLink.lfx-active .lfx-cta-video{transform:translateX(24%) scale(.44)!important}}
+/*lfx-personal-oneline*/
+html body main #personalHeading{white-space:nowrap!important}
+/*lfx-promise-list*/
+html body .hero-promise,html body .hero-promise li{font-weight:400!important}
+html body .hero-promise li{font-size:clamp(.74rem,3.55vw,.95rem)!important;white-space:nowrap!important;margin:0 0 1.15em!important;line-height:1.5!important}
+html body .hero-subcopy .hero-promise li{margin:0 0 1.15em!important}
+/*lfx-kicker-up*/
+html body .hero h1 .hero-kicker{position:relative!important;top:-14px!important}
+/*lfx-promise-gap2*/
+html body .hero-promise-title{margin-bottom:44px!important}
+/*lfx-testimonial-text-small*/
+html body .testimonials .testimonial>p,html body .testimonials .testimonial blockquote,html body .testimonials .testimonial q{font-size:.84rem!important;line-height:1.55!important}
+html body .testimonials .testimonial>strong,html body .testimonials .testimonial cite{font-size:.78rem!important}
+/*lfx-promise-ticks*/
+html body .hero-promise{list-style:none!important;padding-left:0!important;margin-left:0!important;text-align:center!important}
+html body .hero-promise li{list-style:none!important;display:block!important}
+html body .hero-promise li::marker{content:""!important}
+html body .hero-promise li::before{content:"\2713"!important;display:inline-block!important;margin-right:.6em!important;color:rgba(255,255,255,.9)!important;font-weight:400!important}
+/*lfx-promise-gap3*/
+html body .hero-promise-title{margin-bottom:68px!important}
+/*lfx-testimonial-fill*/
+html body .testimonials .testimonial>p{text-align:left!important;hyphens:manual;width:100%!important;max-width:none!important}
+html body .testimonials .testimonial{column-gap:10px!important}
+/*lfx-happy-sentence*/
+html body .lfx-happy{max-width:30em!important;margin-left:auto!important;margin-right:auto!important;line-height:1.8!important}
+/*lfx-promise-list-down*/
+html body .hero-promise{position:relative!important;top:24px!important;margin-bottom:24px!important}
+/*lfx-cta-smaller*/
+html body main .hero .lfx-moved-actions a#ringBrowseLink,html body main .hero .lfx-moved-actions a#ringDesignerLink{height:34vw!important;min-height:140px!important;max-height:300px!important}
+/*lfx-happy-fullwidth*/
+html body .lfx-happy{max-width:none!important;width:100%!important;padding:0!important;letter-spacing:.1em!important;font-size:.64rem!important}
+/*lfx-testimonial-center*/
+html body .testimonials .testimonial{align-items:stretch!important}
+html body .testimonials .testimonial>p{align-self:end!important;margin:0 0 6px!important}
+html body .testimonials .testimonial>strong{align-self:start!important;margin:0!important}
+html body .testimonials .testimonial>.testimonial-photo{align-self:center!important}
+/*lfx-happy-font*/
+html body .lfx-happy{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important;font-size:1.05rem!important;line-height:1.45!important;color:rgba(255,255,255,.92)!important}
+/*lfx-happy-bigger*/
+html body .lfx-happy{font-size:clamp(.9rem,4.35vw,1.9rem)!important;text-wrap:balance!important;line-height:1.35!important}
+/*lfx-italic-serif-lines*/
+html body .hero h1 .hero-heading-line,html body .hero-promise-title,html body .hero-promise-title strong{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important}
+/*lfx-testimonial-name-right*/
+html body .testimonials .testimonial>strong{text-align:right!important;justify-self:end!important;width:100%!important}
+/*lfx-testimonial-name-left*/
+html body .testimonials .testimonial>strong{padding-right:28px!important;box-sizing:border-box!important}
+/*lfx-process-heading-back*/
+html body main .home-process .hp-pin .home-section-heading{display:block!important}
+html body main #processShowHeading{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important;color:#fff!important;text-align:center!important;font-size:23px!important;line-height:1.2!important}
+@media(min-width:721px){html body main #processShowHeading{font-size:clamp(34px,3.6vw,50px)!important}}
+html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:.01em!important;color:#fff!important;text-align:center!important;font-size:23px!important;line-height:1.2!important}
+@media(min-width:721px){html body main section.home-process .hp-pin .home-section-heading h2#processShowHeading{font-size:clamp(34px,3.6vw,50px)!important}}
+/*lfx-heading-line-down*/
+html body .hero h1 .hero-heading-line{display:block!important;margin-top:18px!important}
+/*lfx-no-header-line*/
+html body header.topbar,html body .topbar.lfx-pin-host,html body .lfx-pin-host{border-bottom:0!important;box-shadow:none!important}
+/*lfx-gallery-blend*/
+html body .g-grid .g-item{background:#000!important}
+html body .g-grid .g-item img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+
+/* Remove decorative section eyebrow bubbles site-wide. */
+html body main .eyebrow{display:none!important}
+
+/* Match informational pages to the homepage typography. */
+html body main#main-content :is(.intro,.right-col,.section-card,.hero-card,.section-intro,.section-body) :is(h1,h2){font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:.01em!important;text-transform:none!important;font-size:23px!important;line-height:1.2!important}
+@media(min-width:721px){html body main#main-content :is(.intro,.right-col,.section-card,.hero-card,.section-intro,.section-body) :is(h1,h2){font-size:clamp(34px,3.6vw,50px)!important}}
+html body main#main-content :is(.intro,.right-col,.section-card,.section-body,.hero-card) p{font-family:Manrope,system-ui,sans-serif!important;font-size:.96rem!important;line-height:1.65!important;letter-spacing:0!important}
+html body main#main-content :is(.intro,.right-col,.section-card) .btn{font-family:Manrope,system-ui,sans-serif!important;font-size:.95rem!important;font-weight:700!important}
+/*lfx-gallery-dim*/
+html body .g-grid .g-item img{filter:brightness(.45);transition:filter .7s ease!important}
+html body .g-grid .g-item.lfx-g-on img,html body .g-grid .g-item:hover img{filter:brightness(1)}
