@@ -1,4 +1,8 @@
 [build]
+  # Netlify charges credits for every production build. Build only when the newest
+  # commit on the live branch has [deploy] in its message; all else is cancelled.
+  # Netlify reads exit 0 as "cancel the build" and exit 1 as "go ahead".
+  ignore = "if [ \"$CONTEXT\" = production ] && git log -1 --format=%B | grep -qF '[deploy]'; then exit 1; else exit 0; fi"
   publish = "."
 
 [functions]
