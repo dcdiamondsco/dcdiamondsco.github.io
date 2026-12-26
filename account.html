@@ -551,7 +551,7 @@
         const lbl = el("span", "", amount); lbl.style.cssText = "display:block;color:" + (sale ? "#c95858" : "inherit") + ";font-weight:800;font-size:1.1rem;letter-spacing:.02em";
         pb.append(lbl);
         if (sale) { const tm = el("span", "", ""); tm.style.cssText = "display:block;color:#c95858;font-weight:700;font-size:.84rem;letter-spacing:.02em;margin-top:4px"; pb.append(tm); const tk = () => { const r = saleEnd - Date.now(); if (r <= 0) { tm.textContent = "Sale ended. Refresh to see the current price."; return; } tm.textContent = "Sale ends in " + Math.floor(r / 864e5) + "d " + String(Math.floor(r % 864e5 / 36e5)).padStart(2, "0") + "h " + String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0") + "m " + String(Math.floor(r % 6e4 / 1e3)).padStart(2, "0") + "s"; }; tk(); setInterval(tk, 1000); }
-        const secure = el("span", "", "Checkout securely"); secure.style.cssText = "display:block;font-size:.78rem;font-weight:600;margin-top:6px;letter-spacing:.02em"; pb.append(secure);
+        const secure = el("span", "", pay.fromForm ? "Order" : "Checkout securely"); secure.style.cssText = "display:block;font-size:.78rem;font-weight:600;margin-top:6px;letter-spacing:.02em"; pb.append(secure);
         pb.addEventListener("click", async () => {
           pb.disabled = true;
           const { res, data } = await post("/.netlify/functions/account", { action: "pay", id: p.id, paymentId: pay.id });
@@ -1085,7 +1085,7 @@
         const btns = mk("div", ""); btns.className = "rq-pay-btns";
         const pmsg = mk("p", ""); pmsg.className = "rq-pay-msg"; pmsg.setAttribute("aria-live", "polite");
         const order = mk("button", "", "Get my design"); order.type = "button";
-        const buy = fp.priced ? mk("button", "", "Check out now") : null; /* personal quotes have no price to charge */
+        const buy = fp.priced ? mk("button", "", "Order") : null; /* personal quotes have no price to charge */
         if (buy) {
           buy.type = "button"; buy.className = "pay-dep"; order.className = "pay-full"; btns.append(buy);
           buy.addEventListener("click", async () => {
