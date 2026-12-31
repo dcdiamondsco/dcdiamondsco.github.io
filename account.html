@@ -254,9 +254,7 @@
         .cg-eye.typing::after{width:.5em;height:2px;vertical-align:baseline;margin-left:.2em}
         @keyframes cgBlink{50%{opacity:0}}
         .cg-slot{display:grid;width:100%;margin-top:24px}
-        /* fine silver line between the question and the answers */
-        .cg-slot::before{content:"";grid-area:auto;justify-self:center;width:44px;height:1px;margin-bottom:26px;background:linear-gradient(90deg,transparent,#c8ccd4,transparent)}
-        .cg-slot>*{grid-area:2/1;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+        .cg-slot>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
         .cg-slot>.on{opacity:1;visibility:visible}
         .cg-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;justify-self:center;width:100%;max-width:352px}
         .cg-namewrap{display:flex;flex-direction:column;align-items:center;align-content:flex-start;width:100%}
