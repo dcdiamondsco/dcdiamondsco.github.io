@@ -249,26 +249,29 @@
         @media (prefers-reduced-motion:reduce){.fx-in{animation:none}}
         .cg{min-height:34vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px 8px 26px;background:radial-gradient(70% 60% at 50% 0%,rgba(223,227,234,.08),transparent 70%)}
         .cg-eye{font:500 .78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;color:#9aa0aa;margin:0 0 14px;min-height:1.2em}
-        .cg-line{font-size:clamp(1.9rem,7vw,3rem);font-weight:300;letter-spacing:.01em;line-height:1.15;margin:0;color:#fff;min-height:1.2em;text-shadow:0 0 28px rgba(223,227,234,.25)}
+        .cg-line{font-size:clamp(1.8rem,7vw,2.75rem);font-weight:300;letter-spacing:.01em;line-height:1.15;margin:0;color:#fff;min-height:1.2em;text-shadow:0 0 28px rgba(223,227,234,.25)}
         .cg-line.typing::after,.cg-eye.typing::after{content:"";display:inline-block;width:.09em;height:.95em;margin-left:.12em;vertical-align:-.1em;background:#dfe3ea;animation:cgBlink .8s steps(1) infinite}
         .cg-eye.typing::after{width:.5em;height:2px;vertical-align:baseline;margin-left:.2em}
         @keyframes cgBlink{50%{opacity:0}}
-        .cg-slot{display:grid;width:100%;margin-top:26px}
-        .cg-slot>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+        .cg-slot{display:grid;width:100%;margin-top:24px}
+        /* fine silver line between the question and the answers */
+        .cg-slot::before{content:"";grid-area:auto;justify-self:center;width:44px;height:1px;margin-bottom:26px;background:linear-gradient(90deg,transparent,#c8ccd4,transparent)}
+        .cg-slot>*{grid-area:2/1;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
         .cg-slot>.on{opacity:1;visibility:visible}
-        .cg-opts{display:flex;gap:26px 30px;justify-content:center;flex-wrap:wrap;align-content:flex-start;width:100%}
+        .cg-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;justify-self:center;width:100%;max-width:352px}
         .cg-namewrap{display:flex;flex-direction:column;align-items:center;align-content:flex-start;width:100%}
-        .cg-opt{flex:1 1 200px;max-width:280px;padding:20px 22px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:transparent;color:#fff;font-size:1.05rem;font-weight:500;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
+        .cg-opt{min-height:46px;padding:10px 12px;border:1px solid rgba(223,227,234,.42);border-radius:999px;background:rgba(255,255,255,.04);color:#fff;font-size:.95rem;line-height:1.2;font-weight:500;font-family:inherit;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
         .cg-opt:hover,.cg-opt:focus-visible{background:transparent;color:#fff;border-color:#fff;box-shadow:0 0 24px rgba(255,255,255,.18);outline:none;transform:translateY(-2px)}
         @keyframes cgIn{to{opacity:1;transform:none}}
         .cg-name{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;width:100%}
-        .cg-name input{flex:1 1 220px;max-width:300px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;padding:18px 24px;font-size:1.05rem;text-align:center;letter-spacing:.04em;outline:none}
+        .cg-name input{flex:1 1 180px;min-width:0;max-width:230px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;padding:11px 20px;min-height:46px;font-size:1rem;text-align:center;letter-spacing:.02em;outline:none}
         .cg-name input:focus{background:rgba(255,255,255,.13);box-shadow:0 0 30px rgba(223,227,234,.25)}
-        .cg-name button{border:0;border-radius:999px;padding:18px 30px;background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a;font:inherit;font-weight:600;cursor:pointer}
+        .cg-name button{border:0;border-radius:999px;min-height:46px;padding:11px 22px;font-size:.95rem;background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a;font-family:inherit;font-weight:600;cursor:pointer}
         .cg-alt{display:block;width:100%;max-width:420px;margin:30px auto 0;border:0;border-radius:999px;padding:11px 24px;background:linear-gradient(180deg,#f1f3f7,#c8ccd4);color:#0a0a0a;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
         .cg-alt:hover,.cg-alt:focus-visible{box-shadow:0 0 30px rgba(223,227,234,.3);outline:none}
         .cg-msg{min-height:1.3em;margin:14px 0 0;font-size:.95rem;color:#c8ccd4;max-width:34em}.cg-msg.err{color:#f19b9b}
         .cg-skip{background:none;border:0;color:#9aa0aa;font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:14px}
+        @media (max-width:360px){.cg-opts{gap:8px}.cg-opt{padding:10px 6px;font-size:.88rem;letter-spacing:0}}
         @media (prefers-reduced-motion:reduce){.cg-slot>*{transition:none}.cg-line.typing::after,.cg-eye.typing::after{animation:none}}
       </style>
       <div class="welcome hidden" id="welcome"><h2 id="wTitle">Let&rsquo;s design your ring!</h2></div>
@@ -631,7 +634,7 @@
 
   async function load() {
     /* github.io preview only (not in the live site): there are no Netlify functions here, so open the request form straight away. */
-    if (/github\.io$/.test(location.hostname)) { if (window.lfxPreviewSent) return; savedFor = "Myself"; show("dash"); $("dash").classList.remove("cg-only"); $("requestForm").classList.remove("hidden"); document.querySelectorAll("#requestForm .rq-group").forEach((g) => g.style.setProperty("display", g.id === "rqGem" || g.id === "rqProp" || g.dataset.key === "type" ? "none" : "block", "important")); return; }
+    if (/github\.io$/.test(location.hostname)) { if (window.lfxPreviewSent) return; if (/[?&]who\b/.test(location.search)) { window.lfxPreviewSent = true; $("cgEye").style.display = "none"; show("dash"); concierge("design", true); return; } savedFor = "Myself"; show("dash"); $("dash").classList.remove("cg-only"); $("requestForm").classList.remove("hidden"); document.querySelectorAll("#requestForm .rq-group").forEach((g) => g.style.setProperty("display", g.id === "rqGem" || g.id === "rqProp" || g.dataset.key === "type" ? "none" : "block", "important")); return; }
     const { res, data } = await api("/.netlify/functions/account");
     if (res.status === 401) { show("signin"); return; }
     if (!res.ok) { show("signin"); setMsg($("signinMsg"), "We could not load your account just now. Please try again.", "err"); return; }
