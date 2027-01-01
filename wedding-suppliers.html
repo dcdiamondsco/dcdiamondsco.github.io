@@ -546,11 +546,15 @@
   <link rel="stylesheet" href="/scroll-reveal.css" />
 <link rel="stylesheet" href="/wa-logo.css">
 <link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style>/* gap under the logo tagline matches the gap under the title */html body .hero .hero-card h1{margin-top:35px!important}@media(max-width:720px){html body .hero .hero-card h1{margin-top:40px!important}}</style>
-<style>.supplier-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 6px}
+<style>.supplier-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 36px!important}
+.sx[hidden]{display:none}.sx img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.sx .pic-credit{margin:8px 0 18px;font-size:.76rem;line-height:1.4;color:#9c968b;text-align:right}.sx .sx-type{margin:0 0 6px;color:#d8dbe2;font-weight:600;font-size:.92rem}
+.sx h2{margin:0 0 10px;font:600 clamp(1.8rem,3vw,2.3rem)/1.1 "Cormorant Garamond",serif}.sx p{margin:0 0 16px;color:#b9b2a6;line-height:1.65}.sx-acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:720px){.supplier-list{grid-template-columns:minmax(0,1fr);gap:48px!important}.sx .btn{flex:1 1 130px}}
+.supplier-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 6px}
 .supplier-filter button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#d8dbe2;font:600 .92rem Manrope,sans-serif;cursor:pointer}
 .supplier-filter button[aria-pressed=true]{background:linear-gradient(180deg,#eef1f5,#c6cbd3);color:#14171c}
 .supplier-count{margin:8px 0 14px;text-align:center;color:#b9b2a6;font-size:.9rem}
-.supplier-card[hidden]{display:none!important}.supplier-card--text{grid-template-columns:1fr}
 @media(max-width:640px){.supplier-filter{gap:8px}.supplier-filter button{padding:0 14px;font-size:.86rem}}</style>
 </head>
 <body>
@@ -580,317 +584,103 @@
       <div class="container">
         <div class="supplier-filter" role="group" aria-label="Show suppliers by category"><button type="button" data-filter="" aria-pressed="true">All categories</button><button type="button" data-filter="venues" aria-pressed="false">Venues</button><button type="button" data-filter="hotels" aria-pressed="false">Hotels</button><button type="button" data-filter="restaurants" aria-pressed="false">Restaurants</button><button type="button" data-filter="catering" aria-pressed="false">Catering</button><button type="button" data-filter="photography-and-film" aria-pressed="false">Photography and film</button><button type="button" data-filter="celebrants" aria-pressed="false">Celebrants</button><button type="button" data-filter="flowers" aria-pressed="false">Flowers</button><button type="button" data-filter="drinks" aria-pressed="false">Drinks</button><button type="button" data-filter="entertainment" aria-pressed="false">Entertainment</button><button type="button" data-filter="lighting-and-production" aria-pressed="false">Lighting and production</button><button type="button" data-filter="marquees" aria-pressed="false">Marquees</button><button type="button" data-filter="honeymoons" aria-pressed="false">Honeymoons</button></div><p class="supplier-count" aria-live="polite"></p>
         <div class="supplier-list">
-          <article class="supplier-card supplier-card--text" data-category="venues">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding venue</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Reading Town Hall</h2></div></div>
-              <h2>Reading Town Hall</h2>
-              <p>Reading, Berkshire</p>
-              <p>Three historic rooms in the middle of Reading for weddings of 30 to 300 guests, with food cooked on site.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/reading-town-hall/">See more about Reading Town Hall</a><a class="btn btn-secondary" href="https://whatsonreading.com/venues/town-hall/venue-hire/plan-your-wedding" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="venues">
+            <img src="/Images/suppliers/type-venues.jpg" alt="The Queen&#x27;s House in Greenwich" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Greenwich_Queens_House_from_north.jpg" target="_blank" rel="noopener">Michael Coppins</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</p>
+            <p class="sx-type">Wedding venue, Greenwich, London</p>
+            <h2>Royal Museums Greenwich</h2>
+            <p>Weddings for up to 120 in the Queen&#x27;s House, smaller ceremonies aboard Cutty Sark, and private proposals on the ship&#x27;s top deck after hours.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/royal-museums-greenwich/">See more</a><a class="btn btn-secondary" href="https://www.rmg.co.uk/venue-hire/weddings-special-occasions/classic-weddings" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="venues">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding venue</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Royal Museums Greenwich</h2></div></div>
-              <h2>Royal Museums Greenwich</h2>
-              <p>Greenwich, London</p>
-              <p>Weddings for up to 120 in the Queen&#x27;s House, smaller ceremonies aboard Cutty Sark, and private proposals on the ship&#x27;s top deck after hours.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/royal-museums-greenwich/">See more about Royal Museums Greenwich</a><a class="btn btn-secondary" href="https://www.rmg.co.uk/venue-hire/weddings-special-occasions/classic-weddings" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="hotels">
+            <img src="/Images/suppliers/type-hotels.jpg" alt="Cliveden House seen across its formal gardens" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Cliveden_-_Afternoon_view_over_the_Parterres_-_panoramio.jpg" target="_blank" rel="noopener">Adrian Farwell</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped</p>
+            <p class="sx-type">Country house hotel, Near Maidenhead</p>
+            <h2>Cliveden House</h2>
+            <p>A grand country house above formal gardens, with wedding packages for 8 to 60 guests. Larger weddings can take the whole house, by arrangement.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="https://www.clivedenhouse.co.uk/weddings/" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="hotels">
-            <div class="supplier-copy">
-              <span class="supplier-type">Hotel and wedding venue</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Beaverbrook</h2></div></div>
-              <h2>Beaverbrook</h2>
-              <p>Leatherhead, Surrey</p>
-              <p>A Victorian country house on a 470 acre estate, hosting one wedding at a time for up to 120 guests.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/beaverbrook/">See more about Beaverbrook</a><a class="btn btn-secondary" href="https://beaverbrook.co.uk/meet-celebrate/weddings-2/" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="restaurants">
+            <img src="/Images/suppliers/the-waterside-inn.jpg" alt="The Waterside Inn seen from the River Thames, with its landing stage" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Waterside_Inn,_Bray,_Berkshire_(Nancy).JPG" target="_blank" rel="noopener">Nancy, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, resized</p>
+            <p class="sx-type">Restaurant for small weddings, Bray, Berkshire</p>
+            <h2>The Waterside Inn</h2>
+            <p>Small riverside weddings in Bray, with a wedding breakfast from a kitchen that has held three Michelin stars since 1985.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/the-waterside-inn/">See more</a><a class="btn btn-secondary" href="https://www.waterside-inn.co.uk/private_parties_weddings/weddings/" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="hotels">
-            <div class="supplier-copy">
-              <span class="supplier-type">Inn and wedding venue</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>The Olde Bell</h2></div></div>
-              <h2>The Olde Bell</h2>
-              <p>Hurley, Berkshire</p>
-              <p>A village inn dating from 1135, with a 16th century Tithe Barn for weddings of up to 110 guests.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/the-olde-bell/">See more about The Olde Bell</a><a class="btn btn-secondary" href="https://www.theoldebell.co.uk/wedding-ceremonies/" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="catering">
+            <img src="/Images/suppliers/type-catering.jpg" alt="A wedding menu on a plate beside bright flowers" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Kari Bjorn on Unsplash, not from Create Food</p>
+            <p class="sx-type">Wedding and event caterer, Wimbledon, London</p>
+            <h2>Create Food</h2>
+            <p>Seasonal wedding menus from a caterer that works at Kew Gardens, Syon Park, Kensington Palace and other London venues.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/create-food/">See more</a><a class="btn btn-secondary" href="https://createfood.co.uk/private-events-and-weddings" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="hotels">
-            <div class="supplier-copy">
-              <span class="supplier-type">Hotel and wedding venue</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>The Retreat at Elcot Park</h2></div></div>
-              <h2>The Retreat at Elcot Park</h2>
-              <p>Newbury, Berkshire</p>
-              <p>A country house hotel and spa with a garden marquee, an Orangery and a small drawing room for weddings of up to 120 seated.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/the-retreat-at-elcot-park/">See more about The Retreat at Elcot Park</a><a class="btn btn-secondary" href="https://retreatelcotpark.com/wedding-events/weddings/" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="photography-and-film">
+            <img src="/Images/suppliers/type-photography-and-film.jpg" alt="A vintage Rolleiflex camera" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Alexander Andrews on Unsplash, not from Barrie Downie Photography</p>
+            <p class="sx-type">Wedding photographer, Marylebone, London</p>
+            <h2>Barrie Downie Photography</h2>
+            <p>Natural, documentary wedding photography from a London studio, with weddings at Claridge&#x27;s and The Ritz among more than 500 over twenty years.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="https://barriedownie.com/" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="restaurants">
-            <div class="supplier-copy">
-              <span class="supplier-type">Restaurant for small weddings</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Pied à Terre</h2></div></div>
-              <h2>Pied à Terre</h2>
-              <p>Fitzrovia, London</p>
-              <p>Private rooms for 10, or the whole ground floor for 45, at a Michelin-starred restaurant on Charlotte Street.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/pied-a-terre/">See more about Pied à Terre</a><a class="btn btn-secondary" href="https://www.pied-a-terre.co.uk/private-dining" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="celebrants">
+            <img src="/Images/suppliers/type-celebrants.jpg" alt="An aisle of lights between rows of chairs at night" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Junior REIS on Unsplash, not from Charlotte Elizabeth Ceremonies</p>
+            <p class="sx-type">Wedding celebrant, West London</p>
+            <h2>Charlotte Elizabeth Ceremonies</h2>
+            <p>Elegant, warm ceremonies with a touch of wit, written for each couple. Religious, non-religious or somewhere in between.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="https://www.charlotteelizabethceremonies.co.uk/" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card" data-category="restaurants">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding venue</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>The Waterside Inn</h2></div><figure class="gallery-image"><img src="/Images/suppliers/the-waterside-inn.jpg" alt="The Waterside Inn seen from the River Thames, with its landing stage" loading="lazy"></figure></div>
-              <h2>The Waterside Inn</h2>
-              <p>Bray, Berkshire</p>
-              <p>Small riverside weddings in Bray, with a wedding breakfast from a kitchen that has held three Michelin stars since 1985.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/the-waterside-inn/">See more about The Waterside Inn</a><a class="btn btn-secondary" href="https://www.waterside-inn.co.uk/private_parties_weddings/weddings/" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            <aside class="supplier-gallery" aria-label="The Waterside Inn image"><figure class="gallery-image"><img src="/Images/suppliers/the-waterside-inn.jpg" alt="The Waterside Inn seen from the River Thames, with its landing stage" loading="lazy"></figure></aside>
+          <article class="sx" data-category="flowers">
+            <img src="/Images/suppliers/type-flowers.jpg" alt="Peach and white flowers" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Rebecca on Unsplash, not from Simon Lycett</p>
+            <p class="sx-type">Wedding and event florist, South London</p>
+            <h2>Simon Lycett</h2>
+            <p>Generous, theatrical wedding flowers from a South London workshop, for a few tables or a whole venue.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/simon-lycett/">See more</a><a class="btn btn-secondary" href="https://www.simonlycett.co.uk" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="catering">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding and event caterer</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Create Food</h2></div></div>
-              <h2>Create Food</h2>
-              <p>Wimbledon, London</p>
-              <p>Seasonal wedding menus from a caterer that works at Kew Gardens, Syon Park, Kensington Palace and other London venues.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/create-food/">See more about Create Food</a><a class="btn btn-secondary" href="https://createfood.co.uk/private-events-and-weddings" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="drinks">
+            <img src="/Images/suppliers/type-drinks.jpg" alt="Rows of champagne glasses" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Vlad Deep on Unsplash, not from Berry Bros. &amp; Rudd</p>
+            <p class="sx-type">Wine merchant, St James&#x27;s, London</p>
+            <h2>Berry Bros. &amp; Rudd</h2>
+            <p>Wine chosen around your menu, taste and budget, with wedding tastings in the St James&#x27;s cellars or at the Basingstoke shop.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="https://www.bbr.com/about/london" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="flowers">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding and event florist</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Simon Lycett</h2></div></div>
-              <h2>Simon Lycett</h2>
-              <p>South London</p>
-              <p>Generous, theatrical wedding flowers from a South London workshop, for a few tables or a whole venue.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/simon-lycett/">See more about Simon Lycett</a><a class="btn btn-secondary" href="https://www.simonlycett.co.uk" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="entertainment">
+            <img src="/Images/suppliers/type-entertainment.jpg" alt="The Royal Academy of Music on Marylebone Road" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Royal_Academy_of_Music,_London_W1.jpg" target="_blank" rel="noopener">Philafrenzy</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped</p>
+            <p class="sx-type">Live wedding music, Marylebone, London</p>
+            <h2>Royal Academy of Music</h2>
+            <p>Hire a harpist, string quartet, organist, singer or jazz group for the ceremony or the party.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/royal-academy-of-music/">See more</a><a class="btn btn-secondary" href="https://www.ram.ac.uk/about-us/hire-musicians" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="entertainment">
-            <div class="supplier-copy">
-              <span class="supplier-type">Live wedding music</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Royal Academy of Music</h2></div></div>
-              <h2>Royal Academy of Music</h2>
-              <p>Marylebone, London</p>
-              <p>Hire a harpist, string quartet, organist, singer or jazz group for the ceremony or the party.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/royal-academy-of-music/">See more about Royal Academy of Music</a><a class="btn btn-secondary" href="https://www.ram.ac.uk/about-us/hire-musicians" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="lighting-and-production">
+            <img src="/Images/suppliers/type-lighting-and-production.jpg" alt="Strings of small lights glowing at night" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Christina Victoria Craft on Unsplash, not from Fisher Productions</p>
+            <p class="sx-type">Event production, Wimbledon, London</p>
+            <h2>Fisher Productions</h2>
+            <p>Styling, staging, lighting and full event production, from a London team with over 40 years of experience.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/fisher-productions/">See more</a><a class="btn btn-secondary" href="https://fisherproductions.co.uk" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="lighting-and-production">
-            <div class="supplier-copy">
-              <span class="supplier-type">Event production</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Fisher Productions</h2></div></div>
-              <h2>Fisher Productions</h2>
-              <p>Wimbledon, London</p>
-              <p>Styling, staging, lighting and full event production, from a London team with over 40 years of experience.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/fisher-productions/">See more about Fisher Productions</a><a class="btn btn-secondary" href="https://fisherproductions.co.uk" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="marquees">
+            <img src="/Images/suppliers/type-marquees.jpg" alt="Tables laid inside a white marquee" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Jacques Dillies on Unsplash, not from Berry Marquees</p>
+            <p class="sx-type">Wedding marquees, Theale, Berkshire</p>
+            <h2>Berry Marquees</h2>
+            <p>Wedding marquees designed around your garden or venue, across London, Surrey, Berkshire and the South East.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/berry-marquees/">See more</a><a class="btn btn-secondary" href="https://www.berrymarquees.com/luxury-wedding-marquee-hire/" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="lighting-and-production">
-            <div class="supplier-copy">
-              <span class="supplier-type">Lighting and AV</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>White Light</h2></div></div>
-              <h2>White Light</h2>
-              <p>Merton, London</p>
-              <p>Lighting and AV for live events since 1971, including hire, installation and advice.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/white-light/">See more about White Light</a><a class="btn btn-secondary" href="https://www.whitelight.ltd.uk" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
+          <article class="sx" data-category="honeymoons">
+            <img src="/Images/suppliers/type-honeymoons.jpg" alt="Overwater villas above a turquoise lagoon" width="1200" height="900" loading="lazy">
+            <p class="pic-credit">Illustrative photo by Ishan on Unsplash, not from Turquoise Holidays</p>
+            <p class="sx-type">Honeymoon specialists, Beaconsfield and London</p>
+            <h2>Turquoise Holidays</h2>
+            <p>Tailor-made honeymoons from a family-run company, with a free gift list so guests can contribute.</p>
+            <div class="sx-acts"><a class="btn btn-primary" href="/suppliers/turquoise-holidays/">See more</a><a class="btn btn-secondary" href="https://www.turquoiseholidays.co.uk/honeymoons" target="_blank" rel="noopener">View website</a></div>
           </article>
-
-          <article class="supplier-card supplier-card--text" data-category="marquees">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding marquees</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Berry Marquees</h2></div></div>
-              <h2>Berry Marquees</h2>
-              <p>Theale, Berkshire</p>
-              <p>Wedding marquees designed around your garden or venue, across London, Surrey, Berkshire and the South East.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/berry-marquees/">See more about Berry Marquees</a><a class="btn btn-secondary" href="https://www.berrymarquees.com/luxury-wedding-marquee-hire/" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
-          </article>
-
-          <article class="supplier-card supplier-card--text" data-category="honeymoons">
-            <div class="supplier-copy">
-              <span class="supplier-type">Honeymoon specialists</span>
-              <div class="supplier-header-mobile"><div class="supplier-header-mobile-copy"><h2>Turquoise Holidays</h2></div></div>
-              <h2>Turquoise Holidays</h2>
-              <p>Beaconsfield and London</p>
-              <p>Tailor-made honeymoons from a family-run company, with a free gift list so guests can contribute.</p>
-              <div class="supplier-actions"><a class="btn btn-primary" href="/suppliers/turquoise-holidays/">See more about Turquoise Holidays</a><a class="btn btn-secondary" href="https://www.turquoiseholidays.co.uk/honeymoons" target="_blank" rel="noopener">View website</a></div>
-            </div>
-            
-          </article>
-
-          
-          <article class="supplier-card" data-category="photography-and-film">
-            <div class="supplier-copy">
-              <span class="supplier-type">Photographer &amp; Videographer</span>
-              <div class="supplier-header-mobile">
-                <div class="supplier-header-mobile-copy">
-                  <h2>Cassidy Storytelling</h2>
-                </div>
-                <figure class="gallery-image">
-                  <img src="Images/Cassidy%20Storytelling.jpg" alt="Cassidy Storytelling wedding photography" style="aspect-ratio:1898/827" />
-                </figure>
-              </div>
-              <h2>Cassidy Storytelling</h2>
-              <p>Born and raised in North Yorkshire, Christian Cassidy built Cassidy Storytelling around a love of imagination, art, history and travel, then shaped that creative background through studies in electronic media and film production.</p>
-              <p>Since launching the business in spring 2017, he has produced wedding, commercial, theatre, sporting and charity work, with a clear focus on storytelling through photography and film. By 2024, Cassidy Storytelling had covered more than 400 weddings across the UK, Ireland and destination locations including New York, Amsterdam, Cyprus and Italy.</p>
-              <p>For couples who want wedding imagery that feels personal rather than formulaic, Cassidy Storytelling offers a thoughtful, experienced and visually driven approach.</p>
-              <div class="supplier-actions">
-                <a class="btn btn-primary" href="https://www.cassidystorytelling.co.uk/contact" target="_blank" rel="noopener">Contact Christian</a>
-                <a class="btn btn-secondary" href="https://www.cassidystorytelling.co.uk" target="_blank" rel="noopener">View website</a>
-              </div>
-            </div>
-
-            <aside class="supplier-gallery" aria-label="Cassidy Storytelling gallery">
-              <figure class="gallery-image carousel-image">
-                <img
-                  src="Images/Cassidy%20Storytelling.jpg"
-                  alt="Cassidy Storytelling wedding photography" style="aspect-ratio:1898/827" />
-              </figure>
-            </aside>
-          </article>
-
-          <article class="supplier-card" data-category="celebrants">
-            <div class="supplier-copy">
-              <span class="supplier-type">Celebrant</span>
-              <div class="supplier-header-mobile">
-                <div class="supplier-header-mobile-copy">
-                  <h2>Julie Bisacre</h2>
-                </div>
-                <figure class="gallery-image">
-                  <img src="Images/Julie%20Bisacre.webp" alt="Julie Bisacre officiating a ceremony outdoors" style="aspect-ratio:736/1104" />
-                </figure>
-              </div>
-              <h2>Julie Bisacre</h2>
-              <p>Julie Bisacre is a Bristol and Somerset celebrant whose approach centres on making each ceremony feel personal, intimate, relaxed and fun, while still carrying the elegance and sense of occasion the day deserves.</p>
-              <p>Her style is warm, professional and light-hearted, helping couples feel genuinely at ease while she guides them through the moments that matter most. The emphasis is always on creating a celebration that feels unmistakably like your day and your love story.</p>
-              <p>For couples who want a ceremony that is thoughtful, heartfelt and never stiff or formulaic, Julie brings the calm presence and personal care that helps everyone relax into it properly.</p>
-              <div class="supplier-actions">
-                <a class="btn btn-primary" href="https://www.celebrantjuliebisacre.com/contact" target="_blank" rel="noopener">Contact Julie</a>
-                <a class="btn btn-secondary" href="https://www.celebrantjuliebisacre.com/" target="_blank" rel="noopener">View website</a>
-              </div>
-            </div>
-
-            <aside class="supplier-gallery" aria-label="Julie Bisacre image">
-              <figure class="gallery-image gallery-image--portrait">
-                <img src="Images/Julie%20Bisacre.webp" alt="Julie Bisacre officiating a ceremony outdoors" style="aspect-ratio:736/1104" />
-              </figure>
-            </aside>
-          </article>
-
-          <article class="supplier-card" data-category="flowers">
-            <div class="supplier-copy">
-              <span class="supplier-type">Florist</span>
-              <div class="supplier-header-mobile">
-                <div class="supplier-header-mobile-copy">
-                  <h2>Nova Fleur Floristry</h2>
-                </div>
-                <figure class="gallery-image">
-                  <img src="Images/Nova%20Fleur.webp" alt="Nova Fleur Floristry bouquet and branding image" style="aspect-ratio:500/500" />
-                </figure>
-              </div>
-              <h2>Nova Fleur Floristry</h2>
-              <p>Nova Fleur Floristry is led by founder and florist Maddie, who brings more than a decade of floristry experience to bespoke wedding flowers shaped by a romantic, whimsical design style.</p>
-              <p>The studio focuses on natural, considered arrangements built with lush foliage and premium blooms, creating floral work that feels effortless while still being carefully tailored to the couple, setting and atmosphere of the day.</p>
-              <p>For couples who want wedding flowers that feel personal rather than off the shelf, Nova Fleur offers a bespoke approach grounded in craftsmanship, softness and a strong eye for detail.</p>
-              <div class="supplier-actions">
-                <a class="btn btn-primary" href="https://www.novafleur.co.uk/contact" target="_blank" rel="noopener">Contact Maddie</a>
-                <a class="btn btn-secondary" href="https://www.novafleur.co.uk/home" target="_blank" rel="noopener">View website</a>
-              </div>
-            </div>
-
-            <aside class="supplier-gallery" aria-label="Nova Fleur Floristry image">
-              <figure class="gallery-image gallery-image--wide">
-                <img src="Images/Nova%20Fleur.webp" alt="Nova Fleur Floristry bouquet and branding image" style="aspect-ratio:500/500" />
-              </figure>
-            </aside>
-          </article>
-
-          <article class="supplier-card" data-category="drinks">
-            <div class="supplier-copy">
-              <span class="supplier-type">Drinks Service</span>
-              <div class="supplier-header-mobile">
-                <div class="supplier-header-mobile-copy">
-                  <h2>The Champagne Donkey</h2>
-                </div>
-                <figure class="gallery-image">
-                  <img src="Images/Champagne%20Donkey-cropped.avif" alt="The Champagne Donkey at a wedding event" style="aspect-ratio:945/677" />
-                </figure>
-              </div>
-              <h2>The Champagne Donkey</h2>
-              <p>The Champagne Donkey offers something genuinely different for weddings and events through Mrs Durrell, a Mediterranean miniature donkey who serves drinks from custom saddle baskets while moving through the celebration.</p>
-              <p>Her calm, friendly nature makes her a natural talking point as well as a memorable photo opportunity, adding a playful and distinctive layer to the guest experience rather than a standard drinks service.</p>
-              <p>After four years exclusively delighting guests at Hillfields Farm wedding venue, Mrs Durrell is now available more widely for couples who want a whimsical detail their guests are unlikely to forget.</p>
-              <div class="supplier-actions">
-                <a class="btn btn-primary" href="https://www.thechampagnedonkey.co.uk/" target="_blank" rel="noopener">Contact via website</a>
-                <a class="btn btn-secondary" href="https://www.thechampagnedonkey.co.uk/" target="_blank" rel="noopener">View website</a>
-              </div>
-            </div>
-
-            <aside class="supplier-gallery" aria-label="The Champagne Donkey image">
-              <figure class="gallery-image gallery-image--wide">
-                <img src="Images/Champagne%20Donkey-cropped.avif" alt="The Champagne Donkey at a wedding event" style="aspect-ratio:945/677" />
-              </figure>
-            </aside>
-          </article>
-
-          <article class="supplier-card" data-category="entertainment">
-            <div class="supplier-copy">
-              <span class="supplier-type">Wedding Entertainment</span>
-              <div class="supplier-header-mobile">
-                <div class="supplier-header-mobile-copy">
-                  <h2>Singing Waiters</h2>
-                </div>
-                <figure class="gallery-image">
-                  <img src="Images/Singing%20Waiters.png" alt="Singing Waiters Official logo" style="aspect-ratio:218/218" />
-                </figure>
-              </div>
-              <h2>Singing Waiters</h2>
-              <p>Singing Waiters is a surprise entertainment act for weddings and corporate events. Their performers dress as venue staff, serve food and drinks alongside the real waiting team, then burst into song at a moment you choose.</p>
-              <p>The main show is an interactive 40-minute set. A live evening set and a DJ package are available as extras. They handle the planning with you and your venue, pulling timings, uniforms, songs and special requests into one function sheet that everyone works from, and singers are usually on site for five to seven hours.</p>
-              <p>The team has over 12 years of experience and takes bookings across the UK, as well as overseas destination weddings. For couples who want a surprise that keeps guests talking long after the dancing ends, this is a lively choice. Prices aren't listed, so you'll need to request a quote.</p>
-              <div class="supplier-actions">
-                <a class="btn btn-primary" href="https://www.singingwaitersofficial.com" target="_blank" rel="noopener">Contact via website</a>
-                <a class="btn btn-secondary" href="https://www.singingwaitersofficial.com" target="_blank" rel="noopener">View website</a>
-              </div>
-            </div>
-
-            <aside class="supplier-gallery" aria-label="Singing Waiters image">
-              <figure class="gallery-image gallery-image--wide gallery-image--logo">
-                <img src="Images/Singing%20Waiters.png" alt="Singing Waiters Official logo" style="aspect-ratio:218/218" />
-              </figure>
-            </aside>
-          </article>
-        </div>
+          </div>
       </div>
     </section>
 
@@ -907,7 +697,7 @@
   <script src="/scroll-reveal.js" defer></script>
 <a class="quick-message-bubble" id="quickMessageToggle" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"></a>
 <script>document.getElementById("quickMessageToggle").addEventListener("click",function(){try{if(window.gtag){gtag("event","whatsapp_click",{link_url:"wa.me"});}}catch(e){}});</script>
-<script>(function(){var b=[].slice.call(document.querySelectorAll('.supplier-filter button')),c=[].slice.call(document.querySelectorAll('.supplier-card')),n=document.querySelector('.supplier-count');
+<script>(function(){var b=[].slice.call(document.querySelectorAll('.supplier-filter button')),c=[].slice.call(document.querySelectorAll('.sx')),n=document.querySelector('.supplier-count');
 function show(f){if(!b.some(function(x){return x.dataset.filter===f}))f='';var k=0;b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.filter===f))});c.forEach(function(x){x.hidden=!!f&&x.dataset.category!==f;if(!x.hidden)k++;if(f){x.classList.add('is-visible');[].forEach.call(x.querySelectorAll('.scroll-blackout'),function(y){y.classList.add('is-visible')})}});n.textContent=k+(k===1?' supplier':' suppliers')}
 b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.filter;history.replaceState(null,'',f?'#'+f:location.pathname);show(f)})});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});show(location.hash.slice(1))})();</script>

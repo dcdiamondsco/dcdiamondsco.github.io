@@ -23,7 +23,7 @@ h1{font-size:clamp(2.7rem,7vw,4.8rem)}h2{font-size:clamp(1.9rem,4vw,2.6rem);marg
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.1);color:var(--silver)}
 .b.main{background:linear-gradient(180deg,#eef1f5,#c6cbd3);color:#14171c}
 figure{margin:0}figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
-figure.small{max-width:640px;margin:0 auto}figcaption{margin-top:8px;color:#9c968b;font-size:.8rem;text-align:right}
+figure.square{max-width:560px;margin:0 auto}figure.square img{aspect-ratio:1/1}figure.small{max-width:640px;margin:0 auto}figcaption{margin-top:8px;color:#9c968b;font-size:.8rem;text-align:right}
 .out{margin:44px auto 0;max-width:720px;text-align:center}.out p{font-size:1.1rem}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;padding:58px 0 10px}
 section+section{margin-top:44px}p{margin:0 0 14px}.cols p,.cols li{color:var(--muted)}
@@ -49,14 +49,14 @@ html body main.wrap .intro h1{font-size:clamp(2.5rem,7vw,4.4rem)!important;line-
 <div class="cols"><div><section><h2>What they do</h2><p>Create Food caters for weddings, private parties and company events across London. Menus follow the seasons, using local and sustainable suppliers where they can and keeping waste down.</p><p>If you have not chosen a venue, the team can help you find one.</p></section><section><h2>Where they cook</h2><p>Their venue list includes Kew Gardens, Chiswick House, Syon Park, Kensington Palace, Porchester Hall, Trinity House and RHS Garden Wisley.</p></section><section><h2>Questions couples ask</h2><h3>Can they help us find a venue?</h3><p>Yes. The team can suggest places that suit the size and style of your day.</p><h3>Which venues do they work in?</h3><p>Their website lists over 20, from Chelsea Physic Garden to Old Billingsgate.</p></section></div>
 <div><section><h2>Good to know</h2><ul><li>Ask whether staff, tables, glasses and linen are included in the price per head.</li><li>Ask about a tasting before you commit to a menu.</li><li>Check with your venue that they are on its approved list.</li></ul></section>
 <section><h2>Contact</h2><address>Create Food<br>24 Endeavour Way<br>London SW19 8UH</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Create+Food%2C+24+Endeavour+Way%2C+London+SW19+8UH" target="_blank" rel="noopener">Open in Google Maps</a></section></div></div>
-<section class="ring"><h2>Still choosing the ring?</h2><p>LADFOX is a family jeweller in Hatton Garden. We design engagement and wedding rings for couples across the UK and around the world.</p><div class="acts"><a class="b main" href="/index.html">Design your ring</a><a class="b" href="/wedding-suppliers.html">More wedding suppliers</a></div></section>
+<section class="ring"><h2>Still choosing the ring?</h2><p>LADFOX is a family jeweller in Hatton Garden. We design engagement and wedding rings for couples across the UK and around the world.</p><div class="acts"><a class="b main" href="/index.html">Design your ring</a></div></section>
 <p class="fine">Details come from Create Food's own website, checked 1 January 2027. Prices and availability can change, so please confirm with them directly. Create Food is an independent business.</p>
 </main>
 <script>var OWN={"w": 1600, "h": 900, "alt": "A white wedding table with flowers, bread and blue napkins", "credit": "Photo from Create Food's own website. Only people with this private link can see it"};(async function(){var k=(location.hash.match(/k=([\w-]+)/)||[])[1];if(!k||!window.crypto||!crypto.subtle)return;try{
 var r=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)}),b=await(await fetch('photo.bin')).arrayBuffer(),
 y=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},y,b.slice(12)),
 f=document.querySelector('main figure');if(!f){f=document.createElement('figure');document.querySelector('.intro').after(f)}
-f.className=OWN.w<700?'small':'';f.innerHTML='<img width="'+OWN.w+'" height="'+OWN.h+'"><figcaption></figcaption>';f.firstChild.alt=OWN.alt;f.firstChild.src=URL.createObjectURL(new Blob([d],{type:'image/jpeg'}));f.lastChild.textContent=OWN.credit}catch(e){}})()</script>
+f.className=(OWN.w<700?'small ':'')+(OWN.w<=OWN.h?'square':'');f.innerHTML='<img width="'+OWN.w+'" height="'+OWN.h+'"><figcaption></figcaption>';f.firstChild.alt=OWN.alt;f.firstChild.src=URL.createObjectURL(new Blob([d],{type:'image/jpeg'}));f.lastChild.textContent=OWN.credit}catch(e){}})()</script>
 <footer class="wrap"><p>&copy; 2027 LADFOX Ltd. <a href="mailto:hello@ladfox.com">hello@ladfox.com</a></p><nav class="legal-links" aria-label="Legal information"><a href="/privacy-policy.html">Privacy</a> <a href="/terms-and-conditions.html">Terms</a></nav></footer>
 <a class="quick-message-bubble" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"></a>
 </body></html>

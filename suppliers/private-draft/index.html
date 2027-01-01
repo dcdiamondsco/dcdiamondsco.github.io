@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18572715513"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18572715513');
+  </script>
+  <title>Private draft | LADFOX</title><meta name="robots" content="noindex, nofollow, noarchive"><base href="/">
+  
+  
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/Images/Logo%20Inverted.png" />
+  <link rel="apple-touch-icon" href="/Images/Logo%20Inverted.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #0d0d0d;
+      --panel-2: #111111;
+      --text: #f5f2eb;
+      --muted: #b9b2a6;
+      --line: rgba(255,255,255,0.08);
+      --silver: #d8dbe2;
+      --silver-soft: rgba(216, 219, 226, 0.16);
+      --silver-line: rgba(216, 219, 226, 0.34);
+      --max: 1140px;
+      --radius: 22px;
+      --shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: #000;
+      scroll-behaviour: smooth;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      background: #050505;
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container,
+    .shell {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 18px 0 6px;
+    }
+
+    .brand-lockup {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+    }
+
+    .brand-logo {
+      width: min(205px, 44vw);
+      height: auto;
+      display: block;
+    }
+
+    .brand-review-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-review-badge {
+      width: 138px;
+      height: auto;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--silver-line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 12px 24px rgba(0,0,0,0.2);
+      color: var(--silver);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .footer-links a,
+    .inline-link,
+    .supplier-link {
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(216,219,226,0.32);
+      text-underline-offset: 4px;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(216, 219, 226, 0.58);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      color: #f3f5f8;
+    }
+
+    .footer-links a:hover,
+    .inline-link:hover,
+    .supplier-link:hover {
+      color: var(--text);
+      text-decoration-color: rgba(216,219,226,0.6);
+    }
+
+    .hero,
+    .supplier-wrap {
+      padding: 6px 0 24px;
+    }
+
+    .hero {
+      padding-bottom: 8px;
+    }
+
+    .supplier-wrap {
+      padding-top: 0;
+    }
+
+    .supplier-list {
+      display: grid;
+      gap: 22px;
+    }
+
+    .hero-card,
+    .supplier-card,
+    .stat-card {
+      background: #050505;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 20px 54px 10px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--silver-soft);
+      color: var(--silver);
+      background: rgba(216,219,226,0.06);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-fancy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: none;
+      color: #e1e5ec;
+      white-space: nowrap;
+    }
+
+    .hero-card .eyebrow-fancy {
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-fancy::before,
+    .eyebrow-fancy::after {
+      content: "";
+      width: clamp(36px, 7vw, 72px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(216,219,226,0), rgba(216,219,226,0.75), rgba(216,219,226,0));
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 18px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+    }
+
+    h1 { font-size: clamp(2.7rem, 5vw, 4.4rem); }
+    h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+    h3 {
+      font-size: 1.22rem;
+      font-family: "Manrope", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-card h1 span {
+      display: block;
+    }
+
+    .supplier-copy h2 {
+      margin-bottom: 24px;
+    }
+
+    .lead {
+      max-width: 770px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .supplier-card {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .supplier-type {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--silver-soft);
+      color: var(--silver);
+      background: rgba(216,219,226,0.06);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .supplier-header-mobile {
+      display: none;
+    }
+
+    .supplier-copy p,
+    .stat-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .supplier-copy p:last-child,
+    .stat-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .supplier-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #eef1f5 0%, #c6cbd3 100%);
+      border-color: rgba(255,255,255,0.32);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 14px 24px rgba(0,0,0,0.18);
+      color: #14171c;
+    }
+
+    .btn-secondary {
+      border-color: var(--silver-line);
+      color: var(--silver);
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .supplier-stats {
+      display: grid;
+      gap: 16px;
+    }
+
+    .supplier-gallery {
+      display: grid;
+      gap: 16px;
+    }
+
+    .gallery-image {
+      position: relative;
+      overflow: hidden;
+      min-height: 180px;
+      border-radius: 18px;
+      background: #050505;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-image--hero {
+      min-height: 250px;
+    }
+
+    .gallery-image--wide {
+      min-height: 360px;
+    }
+
+    .gallery-image--portrait {
+      min-height: 390px;
+    }
+
+    .gallery-image--portrait img {
+      object-position: center top;
+    }
+
+    .gallery-image.gallery-image--logo img {
+      object-fit: contain;
+    }
+
+    .gallery-image--wide.gallery-image--logo img {
+      padding: 32px;
+      box-sizing: border-box;
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-image {
+      min-height: 300px;
+    }
+
+    .carousel-image img {
+      transition: opacity 0.8s ease;
+    }
+
+    .stat-card {
+      padding: 22px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .site-footer {
+      padding: 10px 0 34px;
+    }
+
+    .site-footer .shell {
+      padding-top: 18px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .footer-meta {
+      margin: 0;
+      color: rgba(245,242,235,0.62);
+      font-size: 0.95rem;
+    }
+
+    .footer-meta a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(216,219,226,0.28);
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 920px) {
+      .brand-lockup {
+        grid-template-columns: 1fr;
+      }
+
+      .supplier-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 8px 28px 2px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .shell {
+        width: min(calc(100% - 28px), var(--max));
+      }
+
+      .nav,
+      .brand-review-link {
+        display: none;
+      }
+
+      .brand-lockup {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .hero-card,
+      .supplier-card {
+        padding: 26px 20px;
+      }
+
+      .hero-card {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      .hero-card .eyebrow-fancy {
+        transform: translateY(-6px);
+      }
+
+      .hero-card .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .hero-card h1 {
+        font-size: clamp(1.2rem, 5.1vw, 1.65rem);
+        line-height: 1.14;
+        max-width: none;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-card h1 span:first-child {
+        white-space: nowrap;
+      }
+
+      .nav,
+      .footer-links,
+      .supplier-actions {
+        gap: 10px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .supplier-header-mobile {
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .supplier-header-mobile h2 {
+        margin: 0;
+      }
+
+      .supplier-header-mobile .gallery-image {
+        float: right;
+        width: 116px;
+        height: 116px;
+        min-height: 116px;
+        margin: 10px 0 8px 14px;
+      }
+
+      .supplier-list > .supplier-card .supplier-copy > h2 {
+        display: none;
+      }
+
+      .supplier-list > .supplier-card .supplier-gallery {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/site-common.css" />
+  <link rel="stylesheet" href="assets/privacy-controls.css?v=20261020-2" />
+<link rel="stylesheet" href="/assets/lfx-polish.css" />
+  <link rel="stylesheet" href="/scroll-reveal.css" />
+<link rel="stylesheet" href="/wa-logo.css">
+<link rel="stylesheet" href="/brand-fixed.css"><script src="/brand-fixed.js" defer></script><style>.draft-note{margin:28px auto;text-align:center;color:#d8dbe2}</style></head>
+<body>
+  <a class="site-skip-link" href="#main-content">Skip to content</a>
+  <header class="shell">
+    <div class="brand-lockup">
+      <a class="brand" href="index.html" aria-label="Ladfox home">
+        <img class="brand-logo" src="Images/ladfox-logo-420.webp" alt="Ladfox private Hatton Garden jeweller logo" style="aspect-ratio:420/280" />
+      </a>
+      
+      <a class="brand-review-link" href="https://www.google.com/search?q=ladfox+london&amp;oq=ladfox+londo&amp;gs_lcrp=EgZjaHJvbWUqCQgAEEUYOxigATIJCAAQRRg7GKABMgYIARBFGDkyBggCEEUYPDIGCAMQRRg8MgYIBBBFGDzSAQg1OTg1ajBqN6gCALACAA&amp;sourceid=chrome&amp;ie=UTF-8#lrd=0x48761b9ead271775:0xc2d0822fe5763a31,1,,,," aria-label="Read Ladfox Google reviews" target="_blank" rel="noopener">
+        <img class="brand-review-badge" src="Images/google-reviews-logo-240.webp" alt="Ladfox Google reviews badge" style="aspect-ratio:240/160" />
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content"></main><script>(async function(){var M=document.getElementById('main-content'),k=(location.hash.match(/k=([\w-]+)/)||[])[1];if(k)try{var r=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)}),b=await(await fetch('/suppliers/private-draft/page.bin')).arrayBuffer(),y=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']);M.innerHTML=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},y,b.slice(12)));return}catch(e){}M.innerHTML='<p class="draft-note">This page is private. Please open it with the full link you were sent.</p>'})()</script>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="shell">
+      <p class="footer-meta">&copy; 2026 LADFOX Ltd Company No. 17071630. Registered office: 6 High Street, Maidenhead SL6 1QJ. Wokingham office: Broad Street, Wokingham RG40 1AS. All rights reserved. <a href="mailto:hello@ladfox.com">hello@ladfox.com</a></p>
+    </div>
+    <p class="footer-legal"><a href="/terms-and-conditions.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></p>
+  <nav class="legal-links" aria-label="Legal information"><a href="privacy-policy.html">Privacy</a><a href="returns-cancellations.html">Returns &amp; cancellations</a><a href="company-information.html">Company information</a></nav>
+  </footer>
+  <script src="assets/privacy-controls.js?v=20261031-1" defer></script>
+  
+<a class="quick-message-bubble" id="quickMessageToggle" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"></a>
+<script>document.getElementById("quickMessageToggle").addEventListener("click",function(){try{if(window.gtag){gtag("event","whatsapp_click",{link_url:"wa.me"});}}catch(e){}});</script>
+</body>
+</html>
