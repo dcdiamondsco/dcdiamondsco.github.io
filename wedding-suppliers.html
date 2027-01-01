@@ -551,10 +551,9 @@
 .sx .pic-credit{margin:8px 0 18px;font-size:.76rem;line-height:1.4;color:#9c968b;text-align:right}.sx .sx-type{margin:0 0 6px;color:#d8dbe2;font-weight:600;font-size:.92rem}
 .sx h2{margin:0 0 10px;font:600 clamp(1.8rem,3vw,2.3rem)/1.1 "Cormorant Garamond",serif}.sx p{margin:0 0 16px;color:#b9b2a6;line-height:1.65}.sx-acts{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:720px){.supplier-list{grid-template-columns:minmax(0,1fr);gap:48px!important}.sx .btn{flex:1 1 130px}}
-.supplier-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 6px}
+.supplier-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 40px}
 .supplier-filter button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#d8dbe2;font:600 .92rem Manrope,sans-serif;cursor:pointer}
 .supplier-filter button[aria-pressed=true]{background:linear-gradient(180deg,#eef1f5,#c6cbd3);color:#14171c}
-.supplier-count{margin:8px 0 14px;text-align:center;color:#b9b2a6;font-size:.9rem}
 @media(max-width:640px){.supplier-filter{gap:8px}.supplier-filter button{padding:0 14px;font-size:.86rem}}</style>
 </head>
 <body>
@@ -582,7 +581,7 @@
 
     <section class="supplier-wrap">
       <div class="container">
-        <div class="supplier-filter" role="group" aria-label="Show suppliers by category"><button type="button" data-filter="" aria-pressed="true">All categories</button><button type="button" data-filter="venues" aria-pressed="false">Venues</button><button type="button" data-filter="hotels" aria-pressed="false">Hotels</button><button type="button" data-filter="restaurants" aria-pressed="false">Restaurants</button><button type="button" data-filter="catering" aria-pressed="false">Catering</button><button type="button" data-filter="photography-and-film" aria-pressed="false">Photography and film</button><button type="button" data-filter="celebrants" aria-pressed="false">Celebrants</button><button type="button" data-filter="flowers" aria-pressed="false">Flowers</button><button type="button" data-filter="drinks" aria-pressed="false">Drinks</button><button type="button" data-filter="entertainment" aria-pressed="false">Entertainment</button><button type="button" data-filter="lighting-and-production" aria-pressed="false">Lighting and production</button><button type="button" data-filter="marquees" aria-pressed="false">Marquees</button><button type="button" data-filter="honeymoons" aria-pressed="false">Honeymoons</button></div><p class="supplier-count" aria-live="polite"></p>
+        <div class="supplier-filter" role="group" aria-label="Show suppliers by category"><button type="button" data-filter="" aria-pressed="true">All categories</button><button type="button" data-filter="venues" aria-pressed="false">Venues</button><button type="button" data-filter="hotels" aria-pressed="false">Hotels</button><button type="button" data-filter="restaurants" aria-pressed="false">Restaurants</button><button type="button" data-filter="catering" aria-pressed="false">Catering</button><button type="button" data-filter="photography-and-film" aria-pressed="false">Photography and film</button><button type="button" data-filter="celebrants" aria-pressed="false">Celebrants</button><button type="button" data-filter="flowers" aria-pressed="false">Flowers</button><button type="button" data-filter="drinks" aria-pressed="false">Drinks</button><button type="button" data-filter="entertainment" aria-pressed="false">Entertainment</button><button type="button" data-filter="lighting-and-production" aria-pressed="false">Lighting and production</button><button type="button" data-filter="marquees" aria-pressed="false">Marquees</button><button type="button" data-filter="honeymoons" aria-pressed="false">Honeymoons</button></div>
         <div class="supplier-list">
           <article class="sx" data-category="venues">
             <img src="/Images/suppliers/type-venues.jpg" alt="The Queen&#x27;s House in Greenwich" width="1200" height="900" loading="lazy">
@@ -697,8 +696,8 @@
   <script src="/scroll-reveal.js" defer></script>
 <a class="quick-message-bubble" id="quickMessageToggle" href="https://wa.me/447853362904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us"></a>
 <script>document.getElementById("quickMessageToggle").addEventListener("click",function(){try{if(window.gtag){gtag("event","whatsapp_click",{link_url:"wa.me"});}}catch(e){}});</script>
-<script>(function(){var b=[].slice.call(document.querySelectorAll('.supplier-filter button')),c=[].slice.call(document.querySelectorAll('.sx')),n=document.querySelector('.supplier-count');
-function show(f){if(!b.some(function(x){return x.dataset.filter===f}))f='';var k=0;b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.filter===f))});c.forEach(function(x){x.hidden=!!f&&x.dataset.category!==f;if(!x.hidden)k++;if(f){x.classList.add('is-visible');[].forEach.call(x.querySelectorAll('.scroll-blackout'),function(y){y.classList.add('is-visible')})}});n.textContent=k+(k===1?' supplier':' suppliers')}
+<script>(function(){var b=[].slice.call(document.querySelectorAll('.supplier-filter button')),c=[].slice.call(document.querySelectorAll('.sx'));
+function show(f){if(!b.some(function(x){return x.dataset.filter===f}))f='';b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.filter===f))});c.forEach(function(x){x.hidden=!!f&&x.dataset.category!==f;if(f){x.classList.add('is-visible');[].forEach.call(x.querySelectorAll('.scroll-blackout'),function(y){y.classList.add('is-visible')})}});}
 b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.filter;history.replaceState(null,'',f?'#'+f:location.pathname);show(f)})});
 window.addEventListener('hashchange',function(){show(location.hash.slice(1))});show(location.hash.slice(1))})();</script>
 </body>
