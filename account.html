@@ -56,15 +56,10 @@
     .proj-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
     .tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
     .badge{background:#fff;color:#000;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:600;white-space:nowrap}
-    ol.steps{list-style:none;margin:20px 0 6px;padding:0}
-    ol.steps li{position:relative;padding:0 0 16px 34px;color:var(--mute);font-size:.95rem}
-    ol.steps li::before{content:"";position:absolute;left:8px;top:22px;bottom:0;width:2px;background:var(--line)}
-    ol.steps li:last-child::before{display:none}
-    ol.steps li .dot{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:#000}
-    ol.steps li.done{color:#fff}
-    ol.steps li.done .dot{background:#fff;border-color:#fff}
-    ol.steps li.current{color:#fff;font-weight:600}
-    ol.steps li.current .dot{background:#000;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+    .spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:20px 0 6px}
+    .spec div{background:var(--soft);border-radius:12px;padding:11px 14px;min-width:0}
+    .spec dt{font-size:.78rem;color:var(--mute);margin:0 0 3px}
+    .spec dd{margin:0;color:#fff;font-weight:600;overflow-wrap:anywhere}
     .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0 6px;align-items:start}
     .files figure{margin:0;background:#0b0b0b;border:1px solid var(--line);border-radius:12px;overflow:hidden}
     .files img{display:block;width:100%;height:auto;background:#000}
@@ -192,6 +187,7 @@
 @media (prefers-reduced-motion:reduce){.welcome.w-seq #wTitle,.welcome.w-seq ol.w-steps>li,.rq-seq>*{animation:none}}
 </style>
 <style>/* Account page ends with the content: no footer, no extra scroll */footer,.site-footer{display:none!important}html,body{min-height:0!important;height:auto!important}body{padding-bottom:76px!important}main{padding-bottom:0!important;margin-bottom:0!important}</style>
+<script src="/assets/click-ids.js"></script>
 </head>
 <body>
   <a class="site-skip-link" href="#main-content">Skip to main content</a>
@@ -281,6 +277,9 @@
       <style>.opt-grid{display:grid;gap:10px}.opt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 14px;border:1px solid #3a3e46;border-radius:14px;background:#0b0b0d;color:#fff;font:inherit;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer}.opt:hover,.opt:focus-visible{border-color:#dfe3ea;outline:none}.opt-beat{text-align:center;margin:16px 0 0}.opt-beat a{color:#c8ccd4;text-decoration:none}.opt-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;font-size:.85rem;color:#c8ccd4}</style>
 
       <form id="requestForm" class="card hidden" style="margin-top:18px" novalidate>
+        <input type="hidden" name="gclid" id="rq-gclid" />
+        <input type="hidden" name="gbraid" id="rq-gbraid" />
+        <input type="hidden" name="wbraid" id="rq-wbraid" />
         <div class="rq-progress" aria-hidden="true"><i id="rqBar"></i></div><p class="rq-count" id="rqCount" hidden style="display:none">Step 1 of 4 &middot; 0 of 6 chosen</p>
         <style>#requestForm .rq-chips,#requestForm .rs-row{justify-content:center}#requestForm .bud-row{text-align:center}#requestForm .rq-upload{text-align:left}#requestForm button[type=submit]{display:block;margin:22px auto 0}#requestForm #requestMsg{text-align:center}#requestForm .row{display:block}#requestForm .bud{margin:0 0 26px}#requestForm #rqRs{margin:0 0 28px}#requestForm #rq-details{margin-top:0}#requestForm .miss{animation:rqMiss 1.2s ease}@keyframes rqMiss{0%,60%{background:rgba(255,255,255,.1)}100%{background:transparent}}#requestForm .rq-upload span{flex:0 1 auto;max-width:15.5em}</style><div class="rq-group" data-key="type"><div class="rq-label">Type of piece</div><div class="rq-chips"><button type="button" class="chip" data-v="Engagement ring">Engagement ring</button><button type="button" class="chip" data-v="Other ring">Other ring</button><button type="button" class="chip" data-v="Necklace">Necklace</button><button type="button" class="chip" data-v="Bracelet">Bracelet</button><button type="button" class="chip" data-v="Wedding band">Wedding band</button><button type="button" class="chip" data-v="Earrings">Earrings</button><button type="button" class="chip" data-v="Pendant">Pendant</button><button type="button" class="chip" data-v="Something else">Something else</button></div></div>
         <div class="rq-group" data-key="stone"><div class="rq-label">Stone</div><style>.stone-choice{position:relative;min-width:0}.stone-choice>.chip{width:100%;padding-right:38px!important}.stone-info{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:2;width:24px;height:24px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:#c8ccd4;font:700 .78rem/1 Manrope,system-ui,sans-serif;cursor:pointer}.stone-info:hover,.stone-info:focus-visible{background:#dfe3ea;color:#0b0b0d;outline:none}.stone-info-box{position:relative;margin:12px 0 18px;padding:16px 44px 16px 18px;border:1px solid #3a3e46;border-radius:14px;background:#14161a;color:#dfe3ea;line-height:1.55}.stone-info-box h3{margin:0 0 6px;font:700 1rem/1.3 Manrope,system-ui,sans-serif;color:#fff}.stone-info-box p{margin:0}.stone-info-close{position:absolute;right:12px;top:10px;border:0;background:none;color:#c8ccd4;font:400 1.5rem/1 Arial,sans-serif;cursor:pointer}</style><div class="rq-chips two"><div class="stone-choice"><button type="button" class="chip" data-v="Lab-grown diamond">Lab-grown diamond</button><button type="button" class="stone-info" data-stone-info="lab" aria-label="What is a lab-grown diamond?" aria-expanded="false">i</button></div><div class="stone-choice"><button type="button" class="chip" data-v="Natural diamond">Natural diamond</button><button type="button" class="stone-info" data-stone-info="natural" aria-label="What is a natural diamond?" aria-expanded="false">i</button></div><button type="button" class="chip" data-v="Gemstone">Gemstone</button><button type="button" class="chip" data-v="Lab gemstone">Lab gemstone</button></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
@@ -316,13 +315,13 @@
         <textarea id="rq-details" maxlength="2000" placeholder="Anything else you&rsquo;d like us to know?"></textarea>
         <input id="rq-photos" type="file" accept="image/*" multiple hidden />
         <label class="rq-upload" for="rq-photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg><span id="rq-photo-label">Would you like to attach a photo or inspiration image?</span></label>
-        <div id="rqContact" style="margin:14px 0 18px"><div class="google-auth" id="googleEnquiry" hidden></div><div class="auth-divider" id="googleEnquiryDivider" hidden><span>or enter your details</span></div><p id="googleAccount" class="google-account" hidden></p><label for="rq-phone" style="display:block;white-space:nowrap;font-size:clamp(11px,3.3vw,15px)">What email address should we send your design and quote to?</label>
+        <div id="rqContact" style="margin:14px 0 18px"><div class="google-auth" id="googleEnquiry" hidden></div><div class="auth-divider" id="googleEnquiryDivider" hidden><span>or enter your details</span></div><p id="googleAccount" class="google-account" hidden></p><label for="rq-phone" style="display:block;white-space:normal;text-wrap:balance;font-size:clamp(11px,3.3vw,15px)">What email address should we send your design and quote to?</label>
           <input id="rq-phone" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Your email address" aria-label="Email address" required />
           <button type="button" class="chip" id="rq-email-toggle" data-on="true" style="margin:10px auto 0;display:block">Prefer WhatsApp?</button></div>
         <select id="rq-type" class="hidden" aria-hidden="true" tabindex="-1"><option>Engagement ring</option><option>Other ring</option><option>Necklace</option><option>Bracelet</option><option>Wedding band</option><option>Earrings</option><option>Pendant</option><option>Something else</option></select>
         <style>#rqPrice{margin:18px auto 0;text-align:center}#rqPrice .rq-price-row{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}#rqPriceWas{color:#8b9099;font-size:1.05rem;text-decoration:line-through}#rqPriceNow{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;font-weight:600;color:#fff;letter-spacing:.01em}#rqPriceTag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#0b0b0d;background:#dfe3ea;border-radius:999px;padding:3px 9px;font-weight:700}#rqPriceTimer{color:#c8ccd4;font-size:.88rem;letter-spacing:.02em}#rqPriceTimer[hidden]{display:none}#rqPriceClock{font-variant-numeric:tabular-nums;font-weight:700}#rqPriceNote{margin:6px 0 0;color:#c8ccd4;font-size:.9rem;line-height:1.5}.rq-pay{margin:18px 0 6px}.rq-pay .rq-pay-price{margin:0 0 12px;line-height:1.5}.rq-pay .rq-pay-price s{color:#8b9099;margin-right:8px}.rq-pay-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.rq-pay-btns button{min-width:190px;padding:13px 20px;border-radius:999px;font:700 .95rem Manrope,system-ui,sans-serif;cursor:pointer;border:1px solid #dfe3ea}.rq-pay-btns .pay-dep{background:#fff;color:#0b0b0d}.rq-pay-btns .pay-full{background:transparent;color:#fff}.rq-pay-btns button:disabled{opacity:.6;cursor:wait}.rq-pay-msg{margin:10px 0 0;font-size:.9rem;color:#c8ccd4}</style>
           <div id="rqPrice" aria-live="polite"><div class="rq-price-row"><s id="rqPriceWas"></s><strong id="rqPriceNow"></strong><span id="rqPriceTag">20% off</span><span id="rqPriceTimer" hidden><span id="rqPriceClock"></span></span></div><p id="rqPriceNote"></p></div>
-        <button class="btn" type="submit">Calculate price</button>
+        <button class="btn" type="submit">Request a Design</button>
         <style>#requestForm #rqPrice{display:none!important}</style>
         <div id="requestMsg" class="msg" role="status" aria-live="polite"></div>
         <style>.rq-sub{margin:0 0 14px;opacity:.8}.rq-group{margin:0 0 16px}.rq-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 8px}.rq-chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3a3e46;background:#0b0b0d;color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer}.rq-chips.two{display:grid;grid-template-columns:1fr 1fr}.rq-chips.three{display:grid;grid-template-columns:repeat(3,1fr)}.rq-chips.two .chip,.rq-chips.three .chip{text-align:center;padding:10px 6px;white-space:nowrap}.chip:hover{border-color:#dfe3ea}.chip[aria-pressed="true"]{background:#dfe3ea;color:#0b0b0d;border-color:#dfe3ea;font-weight:600}.google-auth{display:flex;justify-content:center;min-height:44px;margin:0 auto 14px}.auth-divider{display:flex;align-items:center;gap:12px;margin:14px 0 22px;color:#8b9099;font-size:.78rem}.auth-divider::before,.auth-divider::after{content:"";height:1px;background:#33363d;flex:1}.google-account{margin:0 0 16px;padding:11px 14px;border:1px solid #3a3e46;border-radius:12px;text-align:center;color:#dfe3ea;font-size:.9rem}</style>
@@ -438,6 +437,18 @@
     document.body.append(box); lbBox = box; x.focus();
   };
 
+  /* The ring's spec, read from the "Label: value" lines the request form saves. Contact details and budget are left out. */
+  const SPEC_LABELS = ["Piece", "Stone", "Gemstone", "Stone shape", "Proportions", "Stone size", "Metal", "Style", "Ring size"];
+  const specOf = (details) => {
+    const found = {};
+    for (const line of String(details || "").split("\n")) {
+      const m = line.match(/^([A-Za-z ]+):\s*(.*\S)/);
+      if (m && SPEC_LABELS.includes(m[1]) && !(m[1] in found)) found[m[1]] = m[2];
+    }
+    if (/^[a-z]½?$/.test(found["Ring size"] || "")) found["Ring size"] = found["Ring size"].toUpperCase();
+    return SPEC_LABELS.filter((k) => found[k]).map((k) => [k, found[k]]);
+  };
+
   const renderProject = (p) => {
     const card = el("article", "card");
     card.dataset.pid = p.id; card.dataset.sig = JSON.stringify(p);
@@ -457,15 +468,12 @@
       if (p.stage === 7 && p.trackingUrl && /^https:\/\//.test(p.trackingUrl)) { const a2 = el("a", "btn", "Track your parcel"); a2.href = p.trackingUrl; a2.target = "_blank"; a2.rel = "noopener noreferrer"; sp.append(a2); }
       card.append(sp);
     }
-    const steps = el("ol", "steps");
-    STAGES.forEach((label, i) => {
-      // Standard website orders are paid up front and skip the enquiry and design steps.
-      if (p.standard && p.stage >= 2 && (i <= 1 || i === 3 || i === 4)) return;
-      const li = el("li", i < p.stage ? "done" : i === p.stage ? "current" : "");
-      li.append(el("span", "dot"), document.createTextNode(label));
-      steps.append(li);
-    });
-    card.append(steps);
+    const spec = p.type === "design-request" ? specOf(p.details) : [];
+    if (spec.length) {
+      const dl = el("dl", "spec");
+      for (const [k, v] of spec) { const d = el("div"); d.append(el("dt", "", k), el("dd", "", v)); dl.append(d); }
+      card.append(dl);
+    }
     if (p.estimate && p.stage < 7) { const ed = el("p", "", "Estimated delivery: " + p.estimate); ed.style.cssText = "text-align:center;margin:14px 0;color:#dfe3ea;font-weight:600"; card.append(ed); }
 
     if (!window.__lfxVideoWake) {
@@ -552,7 +560,7 @@
         const lbl = el("span", "", amount); lbl.style.cssText = "display:block;color:" + (sale ? "#c95858" : "inherit") + ";font-weight:800;font-size:1.1rem;letter-spacing:.02em";
         pb.append(lbl);
         if (sale) { const tm = el("span", "", ""); tm.style.cssText = "display:block;color:#c95858;font-weight:700;font-size:.84rem;letter-spacing:.02em;margin-top:4px"; pb.append(tm); const tk = () => { const r = saleEnd - Date.now(); if (r <= 0) { tm.textContent = "Sale ended. Refresh to see the current price."; return; } tm.textContent = "Sale ends in " + Math.floor(r / 864e5) + "d " + String(Math.floor(r % 864e5 / 36e5)).padStart(2, "0") + "h " + String(Math.floor(r % 36e5 / 6e4)).padStart(2, "0") + "m " + String(Math.floor(r % 6e4 / 1e3)).padStart(2, "0") + "s"; }; tk(); setInterval(tk, 1000); }
-        const secure = el("span", "", pay.fromForm ? "Pay now" : "Checkout securely"); secure.style.cssText = "display:block;font-size:.78rem;font-weight:600;margin-top:6px;letter-spacing:.02em"; pb.append(secure);
+        const secure = el("span", "", "Checkout securely"); secure.style.cssText = "display:block;font-size:.78rem;font-weight:600;margin-top:6px;letter-spacing:.02em"; pb.append(secure);
         pb.addEventListener("click", async () => {
           pb.disabled = true;
           const { res, data } = await post("/.netlify/functions/account", { action: "pay", id: p.id, paymentId: pay.id });
@@ -560,17 +568,6 @@
           pb.disabled = false; alert(data.error || "Could not start the payment.");
         });
         box.append(pb);
-        /* They left the checkout from the request form without paying: they can still have the free design first. */
-        if (pay.fromForm && p.sketchConfirmed === false) {
-          const gd = el("button", "btn ghost", "Get my design"); gd.type = "button"; gd.style.cssText = "display:block;margin:12px auto 0";
-          gd.addEventListener("click", async () => {
-            gd.disabled = true;
-            const { res, data } = await post("/.netlify/functions/account", { action: "order-design", id: p.id });
-            if (res.ok) { gd.replaceWith(el("p", "", "Thank you, your design is ordered. We\u2019ll start on it now.")); return; }
-            gd.disabled = false; alert(data.error || "We could not order your design.");
-          });
-          box.append(gd);
-        }
       }
       card.append(box);
     }
@@ -599,7 +596,6 @@
     return card;
   };
 
-  const SAFE_RESUME = /^\/(classic-solitaire|signature-solitaire|trilogy-ring)\.html\?[A-Za-z0-9%_.=&+~-]*$/;
   async function loadDesigns() {
     const { res, data } = await api("/.netlify/functions/save-design");
     const list = $("designsList"); list.replaceChildren();
@@ -612,7 +608,6 @@
       const sm = el("p", "", d.summary || ""); sm.style.cssText = "margin:4px 0 8px;opacity:.8;font-size:.9rem";
       const meta = el("p", "", (d.price ? d.price + " \u00b7 " : "") + "Saved " + new Date(d.createdAt).toLocaleDateString("en-GB")); meta.style.cssText = "margin:0 0 10px;opacity:.65;font-size:.82rem";
       const actions = el("div", ""); actions.style.cssText = "display:flex;gap:10px;flex-wrap:wrap";
-      if (SAFE_RESUME.test(d.resumeUrl || "")) { const go = el("a", "btn", "Continue this design"); go.href = d.resumeUrl; actions.append(go); }
       const del = el("button", "btn", "Remove"); del.type = "button"; del.style.opacity = ".7";
       del.addEventListener("click", async () => { if (!confirm("Remove this saved design?")) return; await post("/.netlify/functions/save-design", { action: "delete", id: d.id }); loadDesigns(); });
       actions.append(del);
@@ -897,8 +892,9 @@
   })();
   const SIZES = []; for (let v = 3; v <= 30; v++) SIZES.push(v / 10); for (let v = 3.5; v <= 10; v += 0.5) SIZES.push(v);
   const sizeLabel = (v) => (v >= 10 ? "10ct+" : v.toFixed(1) + "ct");
-  /* Instant price. Keep FORM_PRICE_LADDER in step with netlify/functions/form-pricing.mjs (a test checks). */
+  /* Instant price. Keep FORM_PRICE_LADDER and FORM_DEPOSIT_GBP in step with netlify/functions/form-pricing.mjs (a test checks). */
   const FORM_PRICE_LADDER = [[0.3, 1999], [1.0, 2099], [1.5, 2299], [2.0, 2599], [3.0, 2795], [4.0, 3399], [5.0, 3999], [6.0, 4599], [7.0, 5199], [8.0, 5799], [9.0, 6399], [10.0, 6999]];
+  const FORM_DEPOSIT_GBP = 149;
   const FORM_METAL_ADDONS = {"Platinum": 250};
   const FORM_SALE_ENDS_AT = "2027-01-01T00:00:00Z";
   const saleOn = () => Date.now() < Date.parse(FORM_SALE_ENDS_AT);
@@ -964,7 +960,7 @@
     inp.required = on && req;
     inp.placeholder = on ? "Your email address" : "Your WhatsApp number";
     inp.setAttribute("aria-label", on ? "Email address" : "WhatsApp number");
-    const dq = window.lfxPriced ? "design" : "design and quote"; /* no "quote" when the form already shows a price */
+    const dq = "design and quote";
     if (lab) lab.textContent = on ? (req ? "What email address should we send your " + dq + " to?" : "Send your " + dq + " by email?") : "Send your " + dq + " over WhatsApp?";
   };
   window.lfxSyncContactCopy = syncContactCopy;
@@ -1040,9 +1036,9 @@
         return;
       }
     }
-    const btn = e.target.querySelector("button[type=submit]"); busy(btn, true, "Calculating…");
+    const btn = e.target.querySelector("button[type=submit]"); busy(btn, true, "Sending…");
     const reqBody = {
-      action: "request", attribution: (() => { try { return JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { return {}; } })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: ($("rqPriceNow") && $("rqPriceNow").textContent) || "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), photos: photoFiles.length,
+      action: "request", attribution: (() => { let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { saved = {}; } const ids = (typeof window.lfxClickIds === "function") ? window.lfxClickIds() : {}; return Object.assign({}, saved, ids); })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: (window.lfxBudTouched && typeof window.lfxBudget === "function") ? window.lfxBudget() : "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), photos: photoFiles.length,
       carat: chosen.size === "Need help" ? "" : SIZES[+$("rq-size").value], stone: chosen.stone || "", pieceType: chosen.type || "", metal: chosen.metal || ""
     };
     let res, data;
@@ -1054,8 +1050,6 @@
       if (res.status >= 500) { setMsg($("requestMsg"), "Still sending\u2026", "ok"); await new Promise((r) => setTimeout(r, 1500)); ({ res, data } = await post("/.netlify/functions/account", reqBody)); }
     } catch (err) { busy(btn, false); setMsg($("requestMsg"), "We could not reach LADFOX. Please check your connection and try again.", "err"); return; }
     if (!res.ok) { busy(btn, false); setMsg($("requestMsg"), data.error || "Could not send your request.", "err"); return; }
-    /* Calculate price: the price stays hidden on the form and is shown once their details are saved. */
-    const priceShown = $("rqPrice").cloneNode(true);
     if (photoFiles.length && data.project) { setMsg($("requestMsg"), "Uploading your photos\u2026", "ok"); busy(btn, true, "Uploading photos\u2026"); try { await uploadPhotos(data.project.id); } catch (err) { /* the request is saved; photos can be added from the dashboard */ } }
     
     busy(btn, false);
@@ -1070,62 +1064,14 @@
       const who = ringName ? ringName : "you";
       const mk = (tag, css, txt) => { const x = document.createElement(tag); x.style.cssText = css; if (txt) x.textContent = txt; return x; };
       const ico = (label, href, inner) => { const a = document.createElement("a"); a.href = href; a.setAttribute("aria-label", label); a.title = label; a.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:4px 8px;border-radius:50%;background:#000;color:#fff;border:1px solid rgba(255,255,255,.55);transition:transform .15s"; a.innerHTML = inner; if (/^https/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
-      const sooner = mk("p", "margin:14px 0 4px;line-height:1.5;opacity:.85", "Want to speak to us sooner?");
+      const h = mk("strong", "display:block;font-size:1.3rem;margin-bottom:10px", "Thank you");
+      const t = mk("p", "margin:0 0 8px;line-height:1.6;opacity:.9", "Your free design, a photo-realistic render of your ring, and your personal quote will arrive within 2 working days, from Lydia.");
+      const sooner = mk("p", "margin:14px 0 4px;line-height:1.5;opacity:.85", "If you would like to talk sooner, WhatsApp +44 7853 362904 or email hello@ladfox.com.");
       const row = mk("div", "display:flex;flex-wrap:wrap;justify-content:center");
       const sv = (d) => '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-      const call = ico("Call us", "tel:+447853362904", sv('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'));
-      const wa = ico("WhatsApp us", "https://wa.me/447853362904", '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'); 
-      row.append(wa, ico("Email us", "mailto:hello@ladfox.com", sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')), call);
-      n.append(sooner, row);
-      /* Their price, then pay for the ring now or get the free design first. */
-      const fp = data && data.project && data.project.formPrice;
-      if (fp && data.project.id) {
-        const pay = mk("div", "", ""); pay.className = "rq-pay";
-        if (priceShown) { priceShown.removeAttribute("id"); priceShown.querySelectorAll("[id]").forEach((x) => { if (x.id === "rqPriceTimer") x.remove(); else x.removeAttribute("id"); }); priceShown.style.cssText = "margin:4px auto 14px;text-align:center"; priceShown.querySelectorAll("strong").forEach((x) => { x.style.cssText = "font-family:\"Cormorant Garamond\",Georgia,serif;font-size:2.1rem;font-weight:600;color:#fff"; }); priceShown.querySelectorAll("s").forEach((x) => { x.style.cssText = "color:#8b9099;font-size:1.05rem;margin-right:10px"; }); priceShown.querySelectorAll("span").forEach((x) => { if (x.hidden) x.remove(); else x.style.cssText = "font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#0b0b0d;background:#dfe3ea;border-radius:999px;padding:3px 9px;font-weight:700;margin-left:10px;vertical-align:middle"; }); priceShown.querySelectorAll("p").forEach((x) => { if (x.hidden || !x.textContent.trim()) x.remove(); else x.style.cssText = "margin:6px 0 0;color:#c8ccd4;font-size:.9rem"; }); pay.append(priceShown); } else if (fp.priced) { const pp = mk("p", ""); pp.className = "rq-pay-price"; const was = mk("s", "", gbp(fp.wasGbp)); const now = mk("strong", "font-size:1.15rem", gbp(fp.priceGbp)); if (fp.saleActive) pp.append(was, now, document.createTextNode(" \u00b7 your ring price, 20% off")); else pp.append(now, document.createTextNode(" \u00b7 your ring price")); pay.append(pp); }
-        /* Countdown to the end of the sale (midnight, New Year's Eve); then the full price takes over. */
-        if (priceShown && fp.priced && saleOn()) {
-          const cd = mk("p", "margin:0 0 16px;color:#c8ccd4;font-size:.95rem;font-variant-numeric:tabular-nums"), p2 = (v) => String(v).padStart(2, "0");
-          let tm = null;
-          const tick = () => {
-            const left = Math.floor((Date.parse(FORM_SALE_ENDS_AT) - Date.now()) / 1000);
-            if (left > 0) { cd.textContent = "Sale ends in " + Math.floor(left / 86400) + "d " + p2(Math.floor(left % 86400 / 3600)) + "h " + p2(Math.floor(left % 3600 / 60)) + "m " + p2(left % 60) + "s"; return; }
-            clearInterval(tm); cd.remove();
-            const was = priceShown.querySelector("s"), now = priceShown.querySelector("strong"), tag = priceShown.querySelector("span");
-            if (was && now) { now.textContent = was.textContent; was.remove(); } if (tag) tag.remove();
-          };
-          pay.append(cd); tm = setInterval(tick, 1000); tick();
-        }
-        const btns = mk("div", ""); btns.className = "rq-pay-btns";
-        const pmsg = mk("p", ""); pmsg.className = "rq-pay-msg"; pmsg.setAttribute("aria-live", "polite");
-        const order = mk("button", "", "Get my design"); order.type = "button";
-        const buy = fp.priced ? mk("button", "", "Pay now") : null; /* personal quotes have no price to charge */
-        if (buy) {
-          buy.type = "button"; buy.className = "pay-dep"; order.className = "pay-full"; btns.append(buy);
-          buy.addEventListener("click", async () => {
-            buy.disabled = order.disabled = true; pmsg.textContent = "Opening secure checkout\u2026";
-            try {
-              const { res: r3, data: d3 } = /github\.io$/.test(location.hostname) ? { res: { ok: false }, data: { error: "Preview only: on the live site this opens the Stripe checkout for the price above." } } : await post("/.netlify/functions/account", { action: "form-checkout", id: data.project.id });
-              if (r3.ok && d3.url) { window.location.href = d3.url; return; }
-              pmsg.textContent = (d3 && d3.error) || "We could not start the payment. Please try again.";
-            } catch (err) { pmsg.textContent = "We could not reach LADFOX. Please try again."; }
-            buy.disabled = order.disabled = false;
-          });
-          /* Back from Stripe: browsers can restore this page as it was left, with both buttons off. */
-          window.addEventListener("pageshow", (ev) => { if (ev.persisted) { buy.disabled = order.disabled = false; pmsg.textContent = ""; } });
-        } else order.className = "pay-dep";
-        btns.append(order);
-        order.addEventListener("click", async () => {
-          order.disabled = true; if (buy) buy.disabled = true; pmsg.textContent = "Ordering your design\u2026";
-          try {
-            const { res: r2, data: d2 } = /github\.io$/.test(location.hostname) ? { res: { ok: true }, data: {} } /* preview only */ : await post("/.netlify/functions/account", { action: "order-design", id: data.project.id });
-            if (r2.ok) { btns.remove(); pmsg.textContent = "Thank you, your design is ordered. We\u2019ll start on it now."; return; }
-            pmsg.textContent = (d2 && d2.error) || "We could not order your design. Please try again.";
-          } catch (err) { pmsg.textContent = "We could not reach LADFOX. Please try again."; }
-          order.disabled = false; if (buy) buy.disabled = false;
-        });
-        pay.append(btns, pmsg);
-        n.insertBefore(pay, sooner);
-      }
+      const wa = ico("WhatsApp us", "https://wa.me/447853362904", '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>');
+      row.append(wa, ico("Email us", "mailto:hello@ladfox.com", sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')));
+      n.append(h, t, sooner, row);
       /* Google reviews carousel: swipe, drag, dots, auto-advance */
       const REVIEWS = ["Got my wife’s engagement ring and our wedding bands from here. They did free engraving and gave us a lifetime warranty on their work. Service was personal, didn’t feel pressured into buying anything and the rings came out mint.", "Ladfox created my 1 carat lab grown diamond engagement ring. They hand selected the most perfect diamond for me and hand made a custom designed setting from an inspiration picture I sent them. I particularly like that I could track the progress on my dashboard. Thank you so much for your personal service from enquiry to hand delivery.", "Was originally going to go with another local jeweller however Ladfox were able to not only beat the price but create the most perfect engagement ring for my now fiancé. Thank you so much. She said yes and loves it. She can’t stop staring at it!", "I honestly couldn’t be happier with Lad Fox. Having an engagement ring made for my partner was a really special purchase, and they exceeded all my expectations. The service was fantastic and the finished ring is absolutely stunning. The quality is exceptional, and I’m genuinely over the moon with the result.", "Absolutely exceptional experience with LADFOX! I was looking for a bespoke engagement ring and wanted something a little more personal than the usual high street jewellers. The attention to detail was incredible, and I felt involved throughout without ever being pressured. The finished diamond engagement ring was absolutely stunning, and the quality exceeded my expectations.", "Ladfox are a pleasure to deal with. I had an engagement ring designed and made by them and they’ve made the experience enjoyable and smooth. They’ve provided multiple quotes for my ideas, changed the design so I’m 100% happy with it and offered advice. While the process was happening they kept me updated on the progress of the work. The ring is perfect, thank you Ladfox.", "LadFox offers an amazing bespoke experience from start to finish. If you’re looking for a ring that’s completely unique and made just for you, I couldn’t recommend them more. They take the time to understand your ideas and turn them into a beautiful, one-of-a-kind piece that you’ll treasure forever. The whole process feels personal, professional, and genuinely exciting.", "Extremely good service, I was very impressed with the ring I bought, my wife loved it. It came rather quick too, I will definitely be buying more jewellery from here. One very happy customer 5/5", "LADFOX are an amazing company that have just made our dreams come true. Thanks to their care and attention to details, my partner was able to discuss, choose and design my diamond necklace. My fiancé’s vision, thanks to LADFOX work, was truly made possible. I will be making more design with you from now onwards! Thank you"];
       const rv = mk("div", "margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)");
@@ -1190,7 +1136,7 @@
 
 
 </script>
-<style>#requestForm .rq-wait{display:none!important}/* price page shown after submit: no Sign out, greeting or tagline at the top */body:has(#rqSent) :is(#logout,#hello,#helloSub,.lfx-tag){display:none!important}</style>
+<style>#requestForm .rq-wait{display:none!important}/* page shown after submit: no Sign out, greeting or tagline at the top */body:has(#rqSent) :is(#logout,#hello,#helloSub,.lfx-tag){display:none!important}</style>
 <script>
 (function () {
   var form = document.getElementById("requestForm"); if (!form) return;
