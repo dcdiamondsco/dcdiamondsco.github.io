@@ -3434,13 +3434,17 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,ht
 /* The Perfect Ring link: phones only, because the menu is hidden there */
 .lfx-phone-ring,.lfx-phone-ring-title{display:none!important}
 /* The three homepage buttons share the italic serif of the line below them */
+/* Pictures sized up to fill the tight boxes */
+html body main .hero .home-start-actions.lfx-moved-actions a#ringBrowseLink#ringBrowseLink .lfx-cta-video{transform:translateX(-50%) scale(.78)!important}
+html body main .hero .home-start-actions.lfx-moved-actions a#ringBrowseLink#ringBrowseLink:is(:hover,:focus-visible,.lfx-active) .lfx-cta-video{transform:translateX(-50%) scale(.84)!important}
+html body main .hero .home-start-actions.lfx-moved-actions a#ringDesignerLink#ringDesignerLink::before{transform:scale(1.35)!important}
 /* Thin silver box around each picture button */
 html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink):is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink){border:1px solid rgba(255,255,255,.5)!important;border-radius:0!important;box-sizing:border-box!important;overflow:hidden!important;-webkit-mask:none!important;mask:none!important}
 html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink){font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:2rem!important;letter-spacing:.01em!important}
-@media(min-width:721px){html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink):is(#ringBrowseLink,#ringDesignerLink){flex:0 0 calc(50% - 8px)!important}}
+@media(min-width:721px){html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink):is(#ringBrowseLink,#ringDesignerLink){flex:0 0 300px!important;width:300px!important;height:108px!important;min-height:0!important;max-height:none!important}html body main .hero .home-start-actions.lfx-moved-actions{justify-content:center!important}}
 @media(max-width:720px){
 html body main .hero .home-start-actions.lfx-moved-actions{gap:0!important}
-html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink):is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink){width:calc(100% - 40px)!important;min-width:0!important;margin-left:20px!important;margin-right:20px!important}
+html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink):is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink){width:254px!important;min-width:0!important;height:88px!important;min-height:0!important;max-height:none!important;margin-left:auto!important;margin-right:auto!important}
 html body main .hero .home-start-actions.lfx-moved-actions a#ringDesignerLink#ringDesignerLink{margin-top:16px!important}
 html body main .hero .lfx-moved-actions .lfx-phone-ring-title{display:block!important;width:100%!important;margin:84px 0 14px!important;padding:0!important;color:#fff!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-size:1.12rem!important;font-weight:500!important;line-height:1.2!important;letter-spacing:.01em!important;text-align:center!important;text-transform:none!important;text-decoration:none!important}
 html body main .hero .lfx-moved-actions a.lfx-phone-ring{display:flex!important;position:relative!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;height:100px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font-size:1.6rem!important;font-weight:700!important;text-align:center!important;text-decoration:none!important;isolation:isolate}
