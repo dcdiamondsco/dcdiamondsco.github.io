@@ -2451,6 +2451,7 @@
         <div class="home-start-actions lfx-moved-actions">
                   <a class="btn btn-soft" id="ringBrowseLink" href="/ring-gallery.html">View our work</a>
                   <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design">Design my ring</a>
+                  <h2 class="lfx-phone-ring-title">Signature Collection</h2>
                   <a class="lfx-phone-ring" id="perfectRingLink" href="/the-perfect-ring">The Perfect Ring</a>
                 </div>
 
@@ -3419,8 +3420,9 @@ html body main .hero .lfx-moved-actions a#ringBrowseLink:hover .lfx-cta-video,ht
 <script>(function(){var actions=document.querySelector('.hero .lfx-moved-actions'),testimonials=document.querySelector('.hero .testimonials');if(actions&&testimonials)actions.after(testimonials)})();</script>
 <style id="lfx-phone-ring">
 /* The Perfect Ring link: phones only, because the menu is hidden there */
-.lfx-phone-ring{display:none!important}
+.lfx-phone-ring,.lfx-phone-ring-title{display:none!important}
 @media(max-width:720px){
+html body main .hero .lfx-moved-actions .lfx-phone-ring-title{display:block!important;width:100%!important;margin:36px 0 14px!important;padding:0!important;color:#fff!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-size:1.7rem!important;font-weight:500!important;line-height:1.2!important;letter-spacing:.01em!important;text-align:center!important;text-transform:none!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:7px!important}
 html body main .hero .lfx-moved-actions a.lfx-phone-ring{display:flex!important;position:relative!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;height:100px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font-size:1.6rem!important;font-weight:700!important;text-align:center!important;text-decoration:none!important;isolation:isolate}
 html body main .hero .lfx-moved-actions a.lfx-phone-ring::before{content:"";position:absolute;inset:0;z-index:-1;background:url("/Images/perfect-ring-platinum-front.webp") center 46%/200px auto no-repeat;filter:grayscale(1);opacity:.6}
 }

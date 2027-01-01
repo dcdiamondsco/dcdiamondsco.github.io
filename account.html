@@ -892,9 +892,8 @@
   })();
   const SIZES = []; for (let v = 3; v <= 30; v++) SIZES.push(v / 10); for (let v = 3.5; v <= 10; v += 0.5) SIZES.push(v);
   const sizeLabel = (v) => (v >= 10 ? "10ct+" : v.toFixed(1) + "ct");
-  /* Instant price. Keep FORM_PRICE_LADDER and FORM_DEPOSIT_GBP in step with netlify/functions/form-pricing.mjs (a test checks). */
+  /* Instant price. Keep FORM_PRICE_LADDER in step with netlify/functions/form-pricing.mjs (a test checks). */
   const FORM_PRICE_LADDER = [[0.3, 1999], [1.0, 2099], [1.5, 2299], [2.0, 2599], [3.0, 2795], [4.0, 3399], [5.0, 3999], [6.0, 4599], [7.0, 5199], [8.0, 5799], [9.0, 6399], [10.0, 6999]];
-  const FORM_DEPOSIT_GBP = 149;
   const FORM_METAL_ADDONS = {"Platinum": 250};
   const FORM_SALE_ENDS_AT = "2027-01-01T00:00:00Z";
   const saleOn = () => Date.now() < Date.parse(FORM_SALE_ENDS_AT);
