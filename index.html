@@ -2451,7 +2451,7 @@
         <div class="home-start-actions lfx-moved-actions">
                   <a class="btn btn-soft" id="ringBrowseLink" href="/ring-gallery.html">View our work</a>
                   <a class="btn btn-primary" id="ringDesignerLink" href="/account?start=design">Design my ring</a>
-                  <h2 class="lfx-phone-ring-title">Our Signature Collection</h2>
+                  <h2 class="lfx-phone-ring-title" id="signatureTitle">Our Signature Collection</h2>
                   <a class="lfx-phone-ring" id="perfectRingLink" href="/the-perfect-ring">The Perfect Ring</a>
                 </div>
 
@@ -3354,24 +3354,36 @@ fetch("/.netlify/functions/account-auth",{method:"POST",headers:{"Content-Type":
 <style>@media (max-width:720px){.hero .hero-visual{padding-bottom:0!important}.hero .testimonials{margin-top:48px!important}}</style>
 <script src="/assets/journey-events.js?v=20261205-1" defer></script>
 <script>(function(){function f(){var a=document.querySelector(".hero-heading-line"),b=document.getElementById("processShowHeading");if(!a||!b)return;b.style.setProperty("font-size",getComputedStyle(a).fontSize,"important");b.style.setProperty("line-height","1.25","important");b.style.setProperty("font-weight",getComputedStyle(a).fontWeight,"important")}addEventListener("load",f);addEventListener("resize",f);document.addEventListener("DOMContentLoaded",f);document.fonts&&document.fonts.ready&&document.fonts.ready.then(f);f()})();</script><style>
+/* Homepage fades: "Our promise to you" with its three lines, and the three picture buttons with their subtitle.
+   Hidden only once the script below adds lfx-fade, so everything shows if it does not run or motion is reduced. */
 @media (prefers-reduced-motion: no-preference){
-  .hero-promise[data-promise-reveal].promise-ready > li{opacity:0;transform:translateY(32px);filter:brightness(0) saturate(0) blur(12px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
-  .hero-promise[data-promise-reveal].promise-ready.promise-visible > li{opacity:1;transform:none;filter:none}
-  .hero-promise.promise-visible > li:nth-child(2){transition-delay:.12s}
-  .hero-promise.promise-visible > li:nth-child(3){transition-delay:.24s}
+  html body main .hero .lfx-promise-fade{opacity:0!important;transform:translateY(32px)!important;filter:brightness(0) blur(12px)!important;transition:opacity .7s ease,transform .7s ease,filter .7s ease!important}
+  html body main .hero .lfx-promise-fade.lfx-in{opacity:1!important;transform:none!important;filter:none!important}
+  html body main .hero .hero-promise>li.lfx-in:nth-child(2){transition-delay:.15s!important}
+  html body main .hero .hero-promise>li.lfx-in:nth-child(3){transition-delay:.3s!important}
+  html body main .hero .lfx-moved-actions :is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink,#signatureTitle):is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink,#signatureTitle).lfx-fade{transition:opacity .7s ease,transform .7s ease,filter .7s ease!important}
+  html body main .hero .lfx-moved-actions :is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink,#signatureTitle):is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink,#signatureTitle).lfx-fade:not(.lfx-in){opacity:0!important;transform:translateY(32px)!important;filter:grayscale(1) brightness(0) blur(12px)!important}
+  html body main .hero .lfx-moved-actions :is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink,#signatureTitle):is(#ringBrowseLink,#ringDesignerLink,#perfectRingLink,#signatureTitle).lfx-fade.lfx-in{opacity:1!important;filter:grayscale(1) brightness(1) blur(0)!important}
 }
 </style>
 <script>
 (function(){
-  var list=document.querySelector('[data-promise-reveal]');
-  if(!list||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.hasAttribute('data-reveal-none'))return;
-  list.classList.add('scroll-blackout','is-visible','promise-ready');
-  var io=new IntersectionObserver(function(entries){
-    if(entries.some(function(e){return e.isIntersecting})){
-      list.classList.add('promise-visible');io.disconnect();
-    }
-  },{threshold:0,rootMargin:'0px 0px 0px 0px'});
-  io.observe(list);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.hasAttribute('data-reveal-none')||!window.DOMMatrixReadOnly)return;
+  var $=function(id){return document.getElementById(id)},scrolled=window.scrollY>2;
+  /* each group fades together; "at" is how much of its first element must be on screen */
+  var groups=[].slice.call(document.querySelectorAll('.hero-promise-title,[data-promise-reveal]>li')).map(function(el){return {els:[el],cls:'lfx-promise-fade',at:.16}});
+  [[$('ringBrowseLink')],[$('ringDesignerLink')],[$('perfectRingLink'),$('signatureTitle')]].forEach(function(els){els=els.filter(Boolean);if(els.length)groups.push({els:els,cls:'lfx-fade',at:.45})});
+  groups.forEach(function(g){g.els.forEach(function(el){el.classList.add(g.cls)})});
+  function update(){
+    if(window.scrollY>2)scrolled=true;
+    var h=window.innerHeight;
+    groups.map(function(g){
+      var el=g.els[0],r=el.getBoundingClientRect(),t=getComputedStyle(el).transform,y=t&&t!=='none'?new DOMMatrixReadOnly(t).m42:0;
+      return scrolled&&Math.min(r.bottom-y,h)-Math.max(r.top-y,0)>r.height*g.at;
+    }).forEach(function(seen,i){groups[i].els.forEach(function(el){el.classList.toggle('lfx-in',seen)})});
+  }
+  update();
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);
 })();
 </script>
 <style>
