@@ -3451,6 +3451,32 @@ html body main .hero .lfx-moved-actions a.lfx-phone-ring{display:flex!important;
 html body main .hero .lfx-moved-actions a.lfx-phone-ring::before{content:"";position:absolute;inset:0;z-index:-1;background:url("/Images/perfect-ring-platinum-front.webp") center 46%/200px auto no-repeat;filter:grayscale(1);opacity:.6}
 }
 </style>
+<style>
+/* Design my ring and The Perfect Ring: short silent loops made from the same pictures. The still picture stays until the loop is playing. */
+html body main .hero .home-start-actions.lfx-moved-actions a:is(#ringDesignerLink,#perfectRingLink){position:relative!important;isolation:isolate!important}
+html body main .hero .lfx-moved-actions a .lfx-turn{position:absolute!important;left:50%!important;right:auto!important;bottom:auto!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;border:0!important;object-fit:fill!important;pointer-events:none!important;z-index:-1!important;opacity:0;transform:translateX(-50%)!important;mix-blend-mode:screen}
+html body main .hero .lfx-moved-actions a#ringDesignerLink .lfx-turn{top:-25%!important;height:150%!important;width:auto!important;aspect-ratio:2/1!important}
+html body main .hero .lfx-moved-actions a#perfectRingLink .lfx-turn{top:-52px!important;width:200px!important;height:200px!important}
+html body main .hero .lfx-moved-actions a.lfx-turning .lfx-turn{opacity:.75}
+html body main .hero .home-start-actions.lfx-moved-actions a#ringDesignerLink#ringDesignerLink.lfx-turning::before,html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink.lfx-turning::before{opacity:0!important}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver||(navigator.connection&&navigator.connection.saveData))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var a=e.target,v=a.querySelector('.lfx-turn');
+    if(!e.isIntersecting){if(v)v.pause();return}
+    if(!v){
+      v=document.createElement('video');v.className='lfx-turn';v.muted=v.defaultMuted=v.loop=v.playsInline=true;
+      v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=true;
+      v.addEventListener('playing',function(){a.classList.add('lfx-turning')});
+      v.src=a.id==='ringDesignerLink'?'/Images/sketches-turn.mp4':'/Images/perfect-ring-turn.mp4';a.appendChild(v);
+    }
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  })},{rootMargin:'150px 0px'});
+  ['ringDesignerLink','perfectRingLink'].forEach(function(id){var a=document.getElementById(id);if(a)io.observe(a)});
+})();
+</script>
 </body>
 </html>
 
