@@ -287,7 +287,7 @@
         <div class="rq-group" data-key="gem" id="rqGem" style="display:none"><div class="rq-label">Which gemstone?</div><select id="rq-gem" aria-label="Gemstone" style="width:100%;max-width:320px;display:block;margin:0 auto;padding:12px 14px;border:1px solid #3a3e46;border-radius:12px;background:#0b0b0d;color:#fff;font:inherit"><option value="">Choose a gemstone</option><option>Sapphire</option><option>Emerald</option><option>Ruby</option><option>Moissanite</option><option>Morganite</option><option>Aquamarine</option><option>Spinel</option><option>Tourmaline</option><option>Alexandrite</option><option>Moss agate</option><option>Other</option><option>Not sure yet</option></select><input id="rq-gem-other" maxlength="40" placeholder="Which stone?" aria-label="Other gemstone" style="display:none;width:100%;max-width:320px;margin:10px auto 0;padding:12px 14px;border:1px solid #3a3e46;border-radius:12px;background:#0b0b0d;color:#fff;font:inherit" /></div>
         <div class="rq-group" data-key="shape"><div class="rq-label">Stone shape</div><div class="rq-chips three"><button type="button" class="chip" data-v="Round">Round</button><button type="button" class="chip" data-v="Oval">Oval</button><button type="button" class="chip" data-v="Emerald">Emerald</button><button type="button" class="chip" data-v="Cushion">Cushion</button><button type="button" class="chip" data-v="Pear">Pear</button><button type="button" class="chip" data-v="Radiant">Radiant</button><button type="button" class="chip" data-v="Marquise">Marquise</button><button type="button" class="chip" data-v="Princess">Princess</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><button type="button" class="chip need-help" data-v="Need help">Need help</button></div>
         <div class="rq-group" data-key="prop" id="rqProp" style="display:none"><div class="rq-label">Proportions</div><div class="rq-chips three"><button type="button" class="chip" data-v="Standard">Standard</button><button type="button" class="chip" data-v="Elongated">Elongated</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div></div>
-        <div class="rq-group bud untouched" data-key="size" id="rqSize"><div class="rq-label">Stone size</div>
+        <div class="rq-group bud" data-key="size" id="rqSize"><div class="rq-label">Stone size</div>
           <div class="bud-row"><output id="rq-size-out" for="rq-size">1.0ct</output></div>
           <input id="rq-size" type="range" min="0" max="41" step="1" value="7" aria-label="Stone size in carats" />
           <div class="bud-scale"><span>0.3ct</span><span>10ct+</span></div></div>
@@ -827,7 +827,7 @@
     const pr = $("rqProp"), wants = /^(Radiant|Cushion|Oval|Emerald)$/.test(chosen.shape || "");
     if (wants && pr.style.display === "none") { pr.style.display = ""; pr.classList.remove("fx-in"); void pr.offsetWidth; pr.classList.add("fx-in"); }
     if (!wants && pr.style.display !== "none") { pr.style.display = "none"; delete chosen.prop; pr.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); }
-    const n = Object.keys(chosen).filter((k) => k !== "prop" && k !== "gem" && (asksType || k !== "type")).length; $("rqBar").style.width = Math.round(n / stepTotal * 100) + "%";
+    const n = Object.keys(chosen).filter((k) => k !== "prop" && k !== "gem" && (k !== "size" || chosen.shape) && (asksType || k !== "type")).length; $("rqBar").style.width = Math.round(n / stepTotal * 100) + "%";
     $("rqCount").textContent = "Step 1 of 4 \u00b7 " + n + " of " + stepTotal + " chosen" + (n >= 3 ? " \u00b7 great, nearly there" : "");
   }));
   const gemSel = $("rq-gem"), gemOther = $("rq-gem-other");
@@ -944,8 +944,11 @@
   setInterval(tickSale, 1000);
   window.lfxPaintPrice = paintPrice;
   paintPrice();
+  /* The slider starts on 1ct and that counts as chosen, so nobody has to move it */
+  const startSize = () => { $("rq-size").value = 7; chosen.size = sizeLabel(SIZES[7]); $("rq-size-out").textContent = chosen.size; $("rqSize").classList.remove("untouched"); };
+  startSize(); paintPrice();
   const updateCount = () => {
-    const n = Object.keys(chosen).filter((k) => k !== "prop" && (asksType || k !== "type")).length; $("rqBar").style.width = Math.round(n / stepTotal * 100) + "%";
+    const n = Object.keys(chosen).filter((k) => k !== "prop" && (k !== "size" || chosen.shape) && (asksType || k !== "type")).length; $("rqBar").style.width = Math.round(n / stepTotal * 100) + "%";
     $("rqCount").textContent = "Step 1 of 4 \u00b7 " + n + " of " + stepTotal + " chosen" + (n >= 3 ? " \u00b7 great, nearly there" : "");
   };
   $("rq-size").addEventListener("input", (e) => {
@@ -1053,7 +1056,7 @@
     
     busy(btn, false);
     $("rq-photo-label").textContent = "Would you like to attach a photo or inspiration image?";
-    e.target.reset(); forWho = savedFor; ringName = savedName; Object.keys(chosen).forEach((k) => delete chosen[k]); if (!asksType) chosen.type = "Engagement ring"; e.target.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); $("rqProp").style.display = "none"; $("rqGem").style.display = "none"; $("rq-gem-other").style.display = "none"; $("rq-budget").dispatchEvent(new Event("input")); $("rqRs"); $("rqSize").classList.add("untouched"); if (window.lfxWhenReset) window.lfxWhenReset(); $("rq-size").value = 7; $("rq-size-out").textContent = "1.0ct"; paintPrice(); e.target.classList.add("hidden"); setMsg($("requestMsg"), "");
+    e.target.reset(); forWho = savedFor; ringName = savedName; Object.keys(chosen).forEach((k) => delete chosen[k]); if (!asksType) chosen.type = "Engagement ring"; e.target.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); $("rqProp").style.display = "none"; $("rqGem").style.display = "none"; $("rq-gem-other").style.display = "none"; $("rq-budget").dispatchEvent(new Event("input")); $("rqRs"); if (window.lfxWhenReset) window.lfxWhenReset(); startSize(); paintPrice(); e.target.classList.add("hidden"); setMsg($("requestMsg"), "");
     if (window.gtag) gtag("event", "generate_lead", { currency: "GBP", value: 1 }); if (window.lfxFireLead) lfxFireLead("account"); else if (window.gtag) gtag("event","conversion",{send_to:"AW-18572715513/53DJCMWnn7gdEPnLlJhF",value:1,currency:"GBP",transport_type:"beacon"});
     load();
     {
@@ -1161,7 +1164,9 @@
     var open = true, fresh = null;
     steps.forEach(function (st) {
       var applicable = st[2] ? st[2]() : true;
-      var visible = open || !applicable;
+      /* Once a section has appeared it stays, so changing an earlier answer never hides later ones */
+      if (open && applicable) st.opened = true;
+      var visible = open || st.opened || !applicable;
       st[0].forEach(function (el) {
         var wasWait = el.classList.contains("rq-wait");
         el.classList.toggle("rq-wait", !visible && applicable);
@@ -1177,7 +1182,7 @@
   form.addEventListener("click", function (e) { later(!!e.target.closest(".chip")); });
   form.addEventListener("change", function () { later(true); });
   form.addEventListener("input", function () { later(false); });
-  form.addEventListener("reset", function () { setTimeout(function () { gate(false); }, 50); });
+  form.addEventListener("reset", function () { steps.forEach(function (st) { st.opened = false; }); setTimeout(function () { gate(false); }, 50); });
   ["rq-size", "rq-budget"].forEach(function (id) {
     var r = document.getElementById(id); if (!r) return;
     var done = function () { if (!r.closest(".untouched")) { later(false); return; } r.dispatchEvent(new Event("input", { bubbles: true })); later(true); };
