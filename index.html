@@ -3456,6 +3456,8 @@ html body main .hero .home-start-actions.lfx-moved-actions a#ringBrowseLink#ring
 html body main .hero .home-start-actions.lfx-moved-actions a#ringDesignerLink#ringDesignerLink::before,html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink::before{transform:none!important;transform-origin:center!important}
 html body main .hero .home-start-actions.lfx-moved-actions a#ringBrowseLink#ringBrowseLink:is(:hover,:focus-visible,.lfx-mid) .lfx-cta-video,html body main .hero .home-start-actions.lfx-moved-actions a#ringDesignerLink#ringDesignerLink:is(:hover,:focus-visible,.lfx-mid)::before,html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink:is(:hover,:focus-visible,.lfx-mid)::before{opacity:1!important}
 html body main .hero .home-start-actions.lfx-moved-actions a#ringDesignerLink#ringDesignerLink:is(:hover,:focus-visible,.lfx-mid)::before,html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink:is(:hover,:focus-visible,.lfx-mid)::before{transform:scale(1.083)!important}
+/* The whole box lifts on hover, as the other two do (brand-fixed.css, lfx-cta-wobble) */
+@media(min-width:721px){html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink:hover{transform:translateY(-4px) scale(1.012)!important}}
 /* This photo is much brighter than the other two, so it lightens over a lower range to keep the words readable */
 html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink{text-shadow:0 0 3px #000,0 1px 10px rgba(0,0,0,.9)!important}
 html body main .hero .home-start-actions.lfx-moved-actions a#perfectRingLink#perfectRingLink::before{opacity:.4!important}
