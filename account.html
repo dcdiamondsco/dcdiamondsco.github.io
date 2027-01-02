@@ -949,13 +949,14 @@
      The server works out the amount from the saved enquiry, never from this page. */
   $("rqCheckout").addEventListener("click", () => { if (sending) return; setPriceReply(""); sendWith($("rqCheckoutLabel")); });
   window.addEventListener("pageshow", (e) => { if (e.persisted && sending) location.reload(); });
+  /* What they pressed last. It goes into the enquiry, so LADFOX can see how far they got. */
+  const STEPS = { calculated: "Calculate price", design: "Get complimentary design", cheap: "That seems too cheap", budget: "That’s out of my budget", checkout: "Checkout" };
+  let stepNow = "";
   const priceLines = () => {
-    if (!window.lfxPriced) return [];
-    const out = ["Price shown: " + $("rqPriceNow").textContent + ($("rqPriceWas").textContent ? " (20% off " + $("rqPriceWas").textContent + ")" : "")];
-    if (pressed === $("rqCheckoutLabel")) out.push("About the price: Pressed Checkout");
-    if (priceReply) out.push("About the price: " + (priceReply === "budget" ? "Out of my budget" : "That seems too cheap"));
+    const out = window.lfxPriced ? ["Price shown: " + $("rqPriceNow").textContent + ($("rqPriceWas").textContent ? " (20% off " + $("rqPriceWas").textContent + ")" : "")] : ["Price shown: Personal quote"];
+    if (stepNow) out.push("They pressed: " + STEPS[stepNow]);
     const n = $("rq-spend").value.trim();
-    if (priceReply === "budget" && n) out.push("Would like to spend: " + (/^\d/.test(n) ? "\u00a3" + n : n));
+    if (stepNow === "budget" && n) out.push("Would like to spend: " + (/^\d/.test(n) ? "\u00a3" + n : n));
     return out;
   };
   const paintPrice = () => {
@@ -1095,12 +1096,37 @@
     return true;
   };
   /* The price and the buttons under it stay hidden until they have filled everything in and pressed Calculate price.
-     Nothing is sent at this point. */
+     That press saves the enquiry, so LADFOX has their details even if they leave at the price. Whatever they press
+     next updates the same enquiry. Changing the ring hides the price again, and recalculating updates it too. */
   const priceOpen = () => !$("requestForm").classList.contains("calc-wait");
-  const openPrice = () => {
-    setMsg($("requestMsg"), ""); paintPrice(); $("requestForm").classList.remove("calc-wait");
-    $("rqPrice").focus({ preventScroll: true }); $("rqPrice").scrollIntoView({ behavior: "smooth", block: "center" });
+  const ringNow = () => JSON.stringify(chosen);
+  let enquiryId = "", saving = Promise.resolve(), leadFired = false, pricedRing = "";
+  const fireLead = () => { if (window.gtag) gtag("event", "generate_lead", { currency: "GBP", value: 1 }); if (window.lfxFireLead) lfxFireLead("account"); else if (window.gtag) gtag("event","conversion",{send_to:"AW-18572715513/53DJCMWnn7gdEPnLlJhF",value:1,currency:"GBP",transport_type:"beacon"}); };
+  const buildBody = (step) => { stepNow = step; return {
+      action: "request", attribution: (() => { let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { saved = {}; } const ids = (typeof window.lfxClickIds === "function") ? window.lfxClickIds() : {}; return Object.assign({}, saved, ids); })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: (window.lfxBudTouched && typeof window.lfxBudget === "function") ? window.lfxBudget() : "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), photos: photoFiles.length, priceStep: step,
+      carat: chosen.size === "Need help" ? "" : SIZES[+$("rq-size").value], stone: chosen.stone || "", pieceType: chosen.type || "", metal: chosen.metal || ""
+    }; };
+  const saveEnquiry = async (body) => {
+    /* github.io preview only (not in the live site): no Netlify functions here, so pretend the details were saved. */
+    if (/github\.io$/.test(location.hostname)) { window.lfxPreviewSent = true; await new Promise((r) => setTimeout(r, 400)); enquiryId = "preview"; photoFiles = []; return { res: { ok: true, status: 200 }, data: { project: { id: "preview" } } }; }
+    body.enquiryId = enquiryId;
+    let { res, data } = await post("/.netlify/functions/account", body);
+    // a timed-out first reply is tried once more; the server ignores an identical repeat, so nothing is sent twice
+    if (res.status >= 500) { await new Promise((r) => setTimeout(r, 1500)); ({ res, data } = await post("/.netlify/functions/account", body)); }
+    if (!res.ok) return { res, data };
+    enquiryId = data.project.id;
+    if (!leadFired) { leadFired = true; fireLead(); document.dispatchEvent(new Event("lfx-enquiry-saved")); } // counted by assets/ad-journey.js
+    return { res, data };
   };
+  const openPrice = () => {
+    setMsg($("requestMsg"), ""); paintPrice(); pricedRing = ringNow(); $("requestForm").classList.remove("calc-wait");
+    $("rqPrice").focus({ preventScroll: true }); $("rqPrice").scrollIntoView({ behavior: "smooth", block: "center" });
+    /* saved behind the scenes: if it fails, the button they press next sends the whole enquiry */
+    const body = buildBody("calculated");
+    saving = saving.then(() => saveEnquiry(body)).then(async ({ res }) => { if (res.ok && photoFiles.length) await uploadPhotos(enquiryId); }).catch(() => {});
+  };
+  const ringChanged = () => setTimeout(() => { if (!sending && priceOpen() && ringNow() !== pricedRing) { setPriceReply(""); $("requestForm").classList.add("calc-wait"); } });
+  ["click", "input", "change"].forEach((t) => $("requestForm").addEventListener(t, ringChanged));
   $("rqCalcBtn").addEventListener("click", () => { if (formOk()) openPrice(); });
   $("requestForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1109,27 +1135,21 @@
     /* Enter in a box before the price is showing counts as Calculate price */
     if (!priceOpen()) { openPrice(); return; }
     const wantPay = pressed === $("rqCheckoutLabel"), btn = pressed || e.target.querySelector("button[type=submit]"); sending = true; busy(btn, true, "Sending…");
-    const reqBody = {
-      action: "request", attribution: (() => { let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { saved = {}; } const ids = (typeof window.lfxClickIds === "function") ? window.lfxClickIds() : {}; return Object.assign({}, saved, ids); })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: (window.lfxBudTouched && typeof window.lfxBudget === "function") ? window.lfxBudget() : "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), photos: photoFiles.length,
-      carat: chosen.size === "Need help" ? "" : SIZES[+$("rq-size").value], stone: chosen.stone || "", pieceType: chosen.type || "", metal: chosen.metal || ""
-    };
+    const reqBody = buildBody(wantPay ? "checkout" : priceReply || "design");
     let res, data;
-    /* github.io preview only (not in the live site): no Netlify functions here, so pretend the details were saved. */
-    if (/github\.io$/.test(location.hostname)) { window.lfxPreviewSent = true; await new Promise((r) => setTimeout(r, 700)); res = { ok: true, status: 200 }; data = { project: { id: "preview", formPrice: { priced: !!window.lfxPriced } } }; if (wantPay) { sending = false; busy(btn, false); setMsg($("requestMsg"), "Preview only: on the live site the secure card checkout opens here.", "ok"); return; } } else
     try {
-      ({ res, data } = await post("/.netlify/functions/account", reqBody));
-      // a timed-out first reply is tried once more; the server ignores an identical repeat, so nothing is sent twice
-      if (res.status >= 500) { setMsg($("requestMsg"), "Still sending\u2026", "ok"); await new Promise((r) => setTimeout(r, 1500)); ({ res, data } = await post("/.netlify/functions/account", reqBody)); }
+      await saving;
+      ({ res, data } = await saveEnquiry(reqBody));
     } catch (err) { sending = false; busy(btn, false); setMsg($("requestMsg"), "We could not reach LADFOX. Please check your connection and try again.", "err"); return; }
     if (!res.ok) { sending = false; busy(btn, false); setMsg($("requestMsg"), data.error || "Could not send your request.", "err"); return; }
-    if (photoFiles.length && data.project) { setMsg($("requestMsg"), "Uploading your photos\u2026", "ok"); busy(btn, true, "Uploading photos\u2026"); try { await uploadPhotos(data.project.id); } catch (err) { /* the request is saved; photos can be added from the dashboard */ } }
-    const fireLead = () => { if (window.gtag) gtag("event", "generate_lead", { currency: "GBP", value: 1 }); if (window.lfxFireLead) lfxFireLead("account"); else if (window.gtag) gtag("event","conversion",{send_to:"AW-18572715513/53DJCMWnn7gdEPnLlJhF",value:1,currency:"GBP",transport_type:"beacon"}); };
+    if (photoFiles.length && data.project) { setMsg($("requestMsg"), "Uploading your photos…", "ok"); busy(btn, true, "Uploading photos…"); try { await uploadPhotos(data.project.id); } catch (err) { /* the request is saved; photos can be added from the dashboard */ } }
     let payFailed = false; const saidCheap = priceReply === "cheap"; // read before the form is cleared
+    if (wantPay && /github\.io$/.test(location.hostname)) { sending = false; busy(btn, false); setMsg($("requestMsg"), "Preview only: on the live site the secure card checkout opens here.", "ok"); return; }
     if (wantPay) {
       busy(btn, true, "Opening checkout\u2026");
       try {
         const { res: r2, data: d2 } = await post("/.netlify/functions/account", { action: "form-checkout", id: data.project.id });
-        if (r2.ok && d2.url) { fireLead(); location.href = d2.url; return; }
+        if (r2.ok && d2.url) { location.href = d2.url; return; }
       } catch (err) { /* their enquiry is saved, so carry on to the thank-you page */ }
       payFailed = true;
     }
@@ -1137,7 +1157,7 @@
     $("rq-photo-label").textContent = "Would you like to attach a photo or inspiration image?";
     e.target.reset(); forWho = savedFor; ringName = savedName; Object.keys(chosen).forEach((k) => delete chosen[k]); if (!asksType) chosen.type = "Engagement ring"; e.target.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); $("rqProp").style.display = "none"; $("rqGem").style.display = "none"; $("rq-gem-other").style.display = "none"; $("rq-budget").dispatchEvent(new Event("input")); $("rqRs"); if (window.lfxWhenReset) window.lfxWhenReset(); startSize(); paintPrice(); e.target.classList.add("hidden", "calc-wait"); setMsg($("requestMsg"), "");
     if (payFailed) setTimeout(() => { const p = document.createElement("p"); p.style.cssText = "margin:0 0 12px;line-height:1.5;color:#ffb4b4"; p.textContent = "We could not open the checkout, so you have not been charged. Your enquiry is saved and we will be in touch."; if ($("rqSent")) $("rqSent").prepend(p); });
-    fireLead();
+    enquiryId = ""; leadFired = false; pricedRing = "";
     load();
     {
       let n = $("rqSent");
