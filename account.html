@@ -325,7 +325,7 @@
         <div class="pa" id="rqPriceAsk">
           <button class="pa-b" type="button" data-price-reply="budget" aria-pressed="false">That&rsquo;s out of my budget</button>
           <button class="btn" type="submit">Get design</button>
-          <button class="pa-b" type="button" data-price-reply="cheap" aria-pressed="false">Seems too cheap</button>
+          <button class="pa-b" type="button" data-price-reply="cheap" aria-pressed="false">That seems too cheap</button>
           <div class="pa-panel" id="rqPricePanel" aria-live="polite" hidden>
             <div id="rqPriceBudget" hidden><label for="rq-spend">How much are you looking to spend?</label><input id="rq-spend" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="&pound;" /><button class="btn" type="button" id="rqSpendOk">Confirm</button></div>
           </div>
@@ -929,7 +929,7 @@
   $("rqPriceAsk").addEventListener("click", (e) => {
     const b = e.target.closest("[data-price-reply]"); if (!b) return;
     if (sending) return;
-    /* "Seems too cheap" sends the enquiry like Get design does, and the enquiry says so. */
+    /* "That seems too cheap" sends the enquiry like Get design does, and the enquiry says so. */
     if (b.dataset.priceReply === "cheap") { setPriceReply("cheap"); sendWith(b); return; }
     setPriceReply(priceReply === "budget" ? "" : "budget");
     if (priceReply) { $("rq-spend").focus({ preventScroll: true }); $("rqPriceAsk").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -946,7 +946,7 @@
   const priceLines = () => {
     if (!window.lfxPriced) return [];
     const out = ["Price shown: " + $("rqPriceNow").textContent];
-    if (priceReply) out.push("About the price: " + (priceReply === "budget" ? "Out of my budget" : "Seems too cheap"));
+    if (priceReply) out.push("About the price: " + (priceReply === "budget" ? "Out of my budget" : "That seems too cheap"));
     const n = $("rq-spend").value.trim();
     if (priceReply === "budget" && n) out.push("Would like to spend: " + (/^\d/.test(n) ? "\u00a3" + n : n));
     return out;
