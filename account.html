@@ -276,7 +276,7 @@
       <button id="newRequestBtn" class="btn ghost hidden" type="button" style="display:none!important" hidden>Start a new request</button>
       <style>.opt-grid{display:grid;gap:10px}.opt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 14px;border:1px solid #3a3e46;border-radius:14px;background:#0b0b0d;color:#fff;font:inherit;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer}.opt:hover,.opt:focus-visible{border-color:#dfe3ea;outline:none}.opt-beat{text-align:center;margin:16px 0 0}.opt-beat a{color:#c8ccd4;text-decoration:none}.opt-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;font-size:.85rem;color:#c8ccd4}</style>
 
-      <form id="requestForm" class="card hidden" style="margin-top:18px" novalidate>
+      <form id="requestForm" class="calc-wait card hidden" style="margin-top:18px" novalidate>
         <input type="hidden" name="gclid" id="rq-gclid" />
         <input type="hidden" name="gbraid" id="rq-gbraid" />
         <input type="hidden" name="wbraid" id="rq-wbraid" />
@@ -320,7 +320,8 @@
           <button type="button" class="chip" id="rq-email-toggle" data-on="true" style="margin:10px auto 0;display:block">Prefer WhatsApp?</button></div>
         <select id="rq-type" class="hidden" aria-hidden="true" tabindex="-1"><option>Engagement ring</option><option>Other ring</option><option>Necklace</option><option>Bracelet</option><option>Wedding band</option><option>Earrings</option><option>Pendant</option><option>Something else</option></select>
         <style>#rqPrice{margin:18px auto 0;text-align:center}#rqPrice .rq-price-row{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap}#rqPriceWas{color:#8b9099;font-size:1.05rem;text-decoration:line-through}#rqPriceNow{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;font-weight:600;color:#fff;letter-spacing:.01em}#rqPriceTag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#0b0b0d;background:#dfe3ea;border-radius:999px;padding:3px 9px;font-weight:700}#rqPriceTimer{color:#c8ccd4;font-size:.88rem;letter-spacing:.02em}#rqPriceTimer[hidden]{display:none}#rqPriceClock{font-variant-numeric:tabular-nums;font-weight:700}#rqPriceNote{margin:6px 0 0;color:#c8ccd4;font-size:.9rem;line-height:1.5}.rq-pay{margin:18px 0 6px}.rq-pay .rq-pay-price{margin:0 0 12px;line-height:1.5}.rq-pay .rq-pay-price s{color:#8b9099;margin-right:8px}.rq-pay-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.rq-pay-btns button{min-width:190px;padding:13px 20px;border-radius:999px;font:700 .95rem Manrope,system-ui,sans-serif;cursor:pointer;border:1px solid #dfe3ea}.rq-pay-btns .pay-dep{background:#fff;color:#0b0b0d}.rq-pay-btns .pay-full{background:transparent;color:#fff}.rq-pay-btns button:disabled{opacity:.6;cursor:wait}.rq-pay-msg{margin:10px 0 0;font-size:.9rem;color:#c8ccd4}</style>
-          <div id="rqPrice" aria-live="polite"><button type="button" id="rqCheckout"><span class="rq-price-row"><s id="rqPriceWas"></s><strong id="rqPriceNow"></strong><span id="rqPriceTag">20% off</span><span id="rqPriceTimer" hidden><span id="rqPriceClock"></span></span></span><span id="rqCheckoutLabel">Checkout</span></button><p id="rqPriceNote"></p></div>
+          <div id="rqCalc"><button class="btn" type="button" id="rqCalcBtn">Calculate price</button></div>
+          <div id="rqPrice" aria-live="polite" tabindex="-1"><button type="button" id="rqCheckout"><span class="rq-price-row"><s id="rqPriceWas"></s><strong id="rqPriceNow"></strong><span id="rqPriceTag">20% off</span><span id="rqPriceTimer" hidden><span id="rqPriceClock"></span></span></span><span id="rqCheckoutLabel">Checkout</span></button><p id="rqPriceNote"></p></div>
         <style>#requestForm #rqPrice{margin:40px auto 36px}#rqCheckout{display:block;width:100%;max-width:320px;margin:0 auto;padding:12px 18px 14px;border:1px solid #dfe3ea;border-radius:24px;background:#0b0b0d;color:#fff;font:inherit;text-align:center;cursor:pointer;transition:background .15s}#rqCheckout:not(:disabled):hover,#rqCheckout:not(:disabled):focus-visible{background:#1b1d22}#rqCheckoutLabel{display:block;margin-top:4px;font-weight:700;font-size:1rem;letter-spacing:.02em}#rqCheckout:disabled{border:0;padding:0;background:none;color:inherit;cursor:default;opacity:1;max-width:none}#rqCheckout:disabled #rqCheckoutLabel{display:none}#requestForm .pa{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:0 auto;max-width:760px}#requestForm .pa>button{margin:0}#requestForm .pa-b{min-height:48px;padding:11px 20px;border:1px solid #3a3e46;border-radius:999px;background:#0b0b0d;color:#fff;font:inherit;font-size:.95rem;cursor:pointer;order:1}#requestForm .pa-b:hover,#requestForm .pa-b:focus-visible{border-color:#dfe3ea}#requestForm .pa-b[aria-pressed="true"]{border-color:#dfe3ea;background:#1b1d22}#requestForm .pa>button[type=submit]{order:2}#requestForm .pa-b[data-price-reply="cheap"]{order:3}#requestForm .pa-panel{order:4;flex:1 1 100%;margin:4px 0;text-align:center}#requestForm .pa-panel label{text-align:center;font-size:.95rem;margin:0 0 8px}#requestForm .pa-panel input{max-width:200px;text-align:center;margin:0 auto 10px;display:block}#requestForm .pa.none>.pa-b,#requestForm .pa [hidden]{display:none!important}@media(max-width:600px){#requestForm .pa-panel{order:1;margin:4px 0 14px}#requestForm .pa{flex-direction:column;max-width:320px}#requestForm .pa>button{width:100%}#requestForm .pa-panel{flex:0 0 auto;width:100%}}</style>
         <div class="pa" id="rqPriceAsk">
           <button class="pa-b" type="button" data-price-reply="budget" aria-pressed="false">That&rsquo;s out of my budget</button>
@@ -330,7 +331,7 @@
             <div id="rqPriceBudget" hidden><label for="rq-spend">How much are you looking to spend?</label><input id="rq-spend" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="&pound;" /><button class="btn" type="button" id="rqSpendOk">Confirm</button></div>
           </div>
         </div>
-        <style>#requestForm #rqPrice[hidden],#rqPriceTag[hidden],#rqPriceWas:empty,#rqPriceNote[hidden]{display:none!important}body:has(#requestForm:not(.hidden)) #hello{display:none!important}#requestForm #rqSpendOk{margin:4px 0 0}#rq-email-toggle[data-on="true"],#rq-email-toggle[data-on="true"]:hover{border-color:#25d366;color:#25d366}</style>
+        <style>#requestForm.calc-wait #rqPrice,#requestForm.calc-wait #rqPriceAsk,#requestForm:not(.calc-wait) #rqCalc{display:none!important}#rqCalc{margin:32px auto 0;text-align:center}#requestForm #rqCalcBtn{margin:0}#rqPrice:focus{outline:none}@media(max-width:600px){#requestForm #rqCalcBtn{width:100%;max-width:320px}}#requestForm #rqPrice[hidden],#rqPriceTag[hidden],#rqPriceWas:empty,#rqPriceNote[hidden]{display:none!important}body:has(#requestForm:not(.hidden)) #hello{display:none!important}#requestForm #rqSpendOk{margin:4px 0 0}#rq-email-toggle[data-on="true"],#rq-email-toggle[data-on="true"]:hover{border-color:#25d366;color:#25d366}</style>
         <div id="requestMsg" class="msg" role="status" aria-live="polite"></div>
         <style>.rq-sub{margin:0 0 14px;opacity:.8}.rq-group{margin:0 0 16px}.rq-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:0 0 8px}.rq-chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3a3e46;background:#0b0b0d;color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer}.rq-chips.two{display:grid;grid-template-columns:1fr 1fr}.rq-chips.three{display:grid;grid-template-columns:repeat(3,1fr)}.rq-chips.two .chip,.rq-chips.three .chip{text-align:center;padding:10px 6px;white-space:nowrap}.chip:hover{border-color:#dfe3ea}.chip[aria-pressed="true"]{background:#dfe3ea;color:#0b0b0d;border-color:#dfe3ea;font-weight:600}.google-auth[hidden],.auth-divider[hidden]{display:none!important}/* same space above and below the photo box */#requestForm .rq-upload{margin-top:43px}#requestForm #rqContact{margin-top:48px!important}#requestForm #rqContact>label{margin-top:0}.google-auth{display:flex;justify-content:center;min-height:44px;margin:0 auto 14px}.auth-divider{display:flex;align-items:center;gap:12px;margin:14px 0 22px;color:#8b9099;font-size:.78rem}.auth-divider::before,.auth-divider::after{content:"";height:1px;background:#33363d;flex:1}.google-account{margin:0 0 16px;padding:11px 14px;border:1px solid #3a3e46;border-radius:12px;text-align:center;color:#dfe3ea;font-size:.9rem}</style>
       </form>
@@ -1064,9 +1065,7 @@
       await post("/.netlify/functions/account-upload", { id: projectId, name: files[i].name.replace(/\.[^.]+$/, "") + ".jpg", data: b64, last: i === files.length - 1 });
     }
   };
-  $("requestForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (sending) return;
+  const formOk = () => {
     const need = [];
     const need1 = (ok, label, el) => { if (!ok) need.push([label, el]); };
     need1(chosen.type, "type of piece", document.querySelector('[data-key="type"]'));
@@ -1081,7 +1080,7 @@
       setMsg($("requestMsg"), "Please choose: " + need.map((n) => n[0]).join(", ") + ".", "err");
       need.forEach(([, el]) => { el.classList.remove("miss"); void el.offsetWidth; el.classList.add("miss"); });
       need[0][1].scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
+      return false;
     }
     if (window.lfxNeedsContact || $("rq-phone").value.trim()) {
       const cv = $("rq-phone").value.trim();
@@ -1090,9 +1089,25 @@
         setMsg($("requestMsg"), emailMode() ? "Please add a valid email address so we can reply to you." : "Please add your WhatsApp number, or tap \u201cPrefer email?\u201d and add your email instead, so we can reply to you.", "err");
         $("rqContact").classList.remove("miss"); void $("rqContact").offsetWidth; $("rqContact").classList.add("miss");
         $("rqContact").scrollIntoView({ behavior: "smooth", block: "center" }); $("rq-phone").focus();
-        return;
+        return false;
       }
     }
+    return true;
+  };
+  /* The price and the buttons under it stay hidden until they have filled everything in and pressed Calculate price.
+     Nothing is sent at this point. */
+  const priceOpen = () => !$("requestForm").classList.contains("calc-wait");
+  const openPrice = () => {
+    setMsg($("requestMsg"), ""); paintPrice(); $("requestForm").classList.remove("calc-wait");
+    $("rqPrice").focus({ preventScroll: true }); $("rqPrice").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("rqCalcBtn").addEventListener("click", () => { if (formOk()) openPrice(); });
+  $("requestForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    if (!formOk()) return;
+    /* Enter in a box before the price is showing counts as Calculate price */
+    if (!priceOpen()) { openPrice(); return; }
     const wantPay = pressed === $("rqCheckoutLabel"), btn = pressed || e.target.querySelector("button[type=submit]"); sending = true; busy(btn, true, "Sending…");
     const reqBody = {
       action: "request", attribution: (() => { let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { saved = {}; } const ids = (typeof window.lfxClickIds === "function") ? window.lfxClickIds() : {}; return Object.assign({}, saved, ids); })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: (window.lfxBudTouched && typeof window.lfxBudget === "function") ? window.lfxBudget() : "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), photos: photoFiles.length,
@@ -1120,7 +1135,7 @@
     }
     sending = false; busy(btn, false);
     $("rq-photo-label").textContent = "Would you like to attach a photo or inspiration image?";
-    e.target.reset(); forWho = savedFor; ringName = savedName; Object.keys(chosen).forEach((k) => delete chosen[k]); if (!asksType) chosen.type = "Engagement ring"; e.target.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); $("rqProp").style.display = "none"; $("rqGem").style.display = "none"; $("rq-gem-other").style.display = "none"; $("rq-budget").dispatchEvent(new Event("input")); $("rqRs"); if (window.lfxWhenReset) window.lfxWhenReset(); startSize(); paintPrice(); e.target.classList.add("hidden"); setMsg($("requestMsg"), "");
+    e.target.reset(); forWho = savedFor; ringName = savedName; Object.keys(chosen).forEach((k) => delete chosen[k]); if (!asksType) chosen.type = "Engagement ring"; e.target.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); $("rqProp").style.display = "none"; $("rqGem").style.display = "none"; $("rq-gem-other").style.display = "none"; $("rq-budget").dispatchEvent(new Event("input")); $("rqRs"); if (window.lfxWhenReset) window.lfxWhenReset(); startSize(); paintPrice(); e.target.classList.add("hidden", "calc-wait"); setMsg($("requestMsg"), "");
     if (payFailed) setTimeout(() => { const p = document.createElement("p"); p.style.cssText = "margin:0 0 12px;line-height:1.5;color:#ffb4b4"; p.textContent = "We could not open the checkout, so you have not been charged. Your enquiry is saved and we will be in touch."; if ($("rqSent")) $("rqSent").prepend(p); });
     fireLead();
     load();
@@ -1213,7 +1228,7 @@
   var q = function (sel) { return form.querySelector(sel); };
   var pressed = function (key) { return !!q('.rq-group[data-key="' + key + '"] .chip[aria-pressed="true"]'); };
   var shown = function (el) { return el && el.style.display !== "none"; };
-  var tail = [q("#rq-details"), q(".rq-upload"), q("#rqContact"), q("#rqPrice"), q("#rqPriceAsk"), q("#requestMsg")].filter(Boolean);
+  var tail = [q("#rq-details"), q(".rq-upload"), q("#rqContact"), q("#rqCalc"), q("#rqPrice"), q("#rqPriceAsk"), q("#requestMsg")].filter(Boolean);
   /* Ordered sections: [element(s), isAnswered, isApplicable] */
   var steps = [
     [[q('[data-key="stone"]')], function () { return pressed("stone"); }],
