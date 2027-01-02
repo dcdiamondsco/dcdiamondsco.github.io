@@ -929,7 +929,7 @@
   $("rqPriceAsk").addEventListener("click", (e) => {
     const b = e.target.closest("[data-price-reply]"); if (!b) return;
     if (sending) return;
-    /* "Seems too cheap" sends the enquiry like Get design does; the email they get explains the price. */
+    /* "Seems too cheap" sends the enquiry like Get design does, and the enquiry says so. */
     if (b.dataset.priceReply === "cheap") { setPriceReply("cheap"); sendWith(b); return; }
     setPriceReply(priceReply === "budget" ? "" : "budget");
     if (priceReply) { $("rq-spend").focus({ preventScroll: true }); $("rqPriceAsk").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
@@ -1091,7 +1091,7 @@
     }
     const btn = pressed || e.target.querySelector("button[type=submit]"); sending = true; busy(btn, true, "Sending…");
     const reqBody = {
-      action: "request", attribution: (() => { let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { saved = {}; } const ids = (typeof window.lfxClickIds === "function") ? window.lfxClickIds() : {}; return Object.assign({}, saved, ids); })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: (window.lfxBudTouched && typeof window.lfxBudget === "function") ? window.lfxBudget() : "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), priceReply: window.lfxPriced ? priceReply : "", photos: photoFiles.length,
+      action: "request", attribution: (() => { let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("lfx_attr") || "{}"); } catch (err) { saved = {}; } const ids = (typeof window.lfxClickIds === "function") ? window.lfxClickIds() : {}; return Object.assign({}, saved, ids); })(), title: $("rq-title").value.trim() || [String(chosen.style || "").split(", ")[0], chosen.shape, chosen.type || "ring"].filter((x) => x && x !== "Not sure" && x !== "Need help").join(" ") || "My ring", ringType: chosen.style || chosen.type || "", budget: (window.lfxBudTouched && typeof window.lfxBudget === "function") ? window.lfxBudget() : "", phone: emailMode() ? "" : $("rq-phone").value.trim(), contactEmail: emailMode() ? $("rq-phone").value.trim() : "", contactMode: emailMode() ? "email" : "whatsapp", details: composeDetails(), photos: photoFiles.length,
       carat: chosen.size === "Need help" ? "" : SIZES[+$("rq-size").value], stone: chosen.stone || "", pieceType: chosen.type || "", metal: chosen.metal || ""
     };
     let res, data;
